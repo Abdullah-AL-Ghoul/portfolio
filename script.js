@@ -125,7 +125,7 @@
 
       'hero.status': 'Open to opportunities',
       'hero.title': 'I build full-stack',
-      'profile.role': 'Full-Stack Developer',
+      'profile.role': 'Full-Stack Developer · CS Student',
       'profile.education': 'B.Sc. Computer Science · Al-Azhar University · Expected 2028',
       'profile.focus': 'Web Engineering & AI Integrations',
       'hero.greet': 'Welcome to my Portfolio',
@@ -478,7 +478,7 @@
 
       'hero.status': 'متاح للفرص',
       'hero.title': 'أبني تطبيقات ويب',
-      'profile.role': 'مطوّر Full-Stack',
+      'profile.role': 'مطوّر Full-Stack · طالب علوم حاسوب',
       'profile.education': 'علوم الحاسوب · جامعة الأزهر · متوقع 2028',
       'profile.focus': 'هندسة الويب وتكاملات الذكاء الاصطناعي',
       'hero.greet': 'مرحبًا بك في موقعي',
