@@ -1640,3 +1640,100 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
   .cert-card { min-height:0; }
   .cert-preview-wrap { aspect-ratio:1.6 / 1; }
 }
+
+
+/* ===== Reference comparison polish: Hero glass profile and project hierarchy ===== */
+.profile-card {
+  border-color:rgba(255,255,255,.13);
+  background:rgba(28,28,31,.74);
+  color:#f4f4f5;
+  box-shadow:0 18px 48px rgba(0,0,0,.24);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.profile-info h2 { color:#f4f4f5; }
+.profile-info .job-title { color:#a1a1aa; }
+.profile-details { color:#a1a1aa; }
+.profile-details i,.profile-details svg { color:#c084fc; }
+.profile-card .status-indicator { border-color:#1c1c22; }
+:root[data-theme="light"] .profile-card {
+  border-color:rgba(24,24,27,.12);
+  background:rgba(255,255,255,.9);
+  color:#18181b;
+}
+:root[data-theme="light"] .profile-info h2 { color:#18181b; }
+:root[data-theme="light"] .profile-info .job-title,
+:root[data-theme="light"] .profile-details { color:#52525b; }
+:root[data-theme="light"] .profile-details i,
+:root[data-theme="light"] .profile-details svg { color:#9333ea; }
+:root[data-theme="light"] .profile-card .status-indicator { border-color:#fff; }
+
+.text-features h1 { text-transform:uppercase; }
+.text-features ul {
+  margin:0;
+  padding:0;
+  list-style:none;
+  color:#52525b;
+  font-size:.82rem;
+  line-height:1.65;
+}
+.text-features li {
+  position:relative;
+  margin:.55rem 0;
+  padding-inline-start:1.45rem;
+  color:#52525b;
+}
+.text-features li::before {
+  content:"✓";
+  position:absolute;
+  inset-inline-start:0;
+  top:0;
+  color:#a855f7;
+  font-weight:900;
+}
+.details-column > h3 {
+  order:1;
+  margin:0 0 .1rem;
+  color:var(--text);
+  font-size:clamp(1.85rem,3vw,2.8rem);
+  font-weight:850;
+  line-height:1.12;
+  letter-spacing:-.045em;
+}
+.details-column > .project-status-row {
+  order:2;
+  justify-content:flex-end;
+  gap:.55rem;
+  margin:0 0 .3rem;
+}
+.details-column > .project-tags { order:3; margin:0 0 .9rem; }
+.details-column > .description-box { order:4; }
+.details-column > .project-status { order:5; }
+.details-column > .project-links { order:6; }
+.details-column > .project-status-row .project-tag {
+  padding:.16rem .48rem;
+  border:1px solid rgba(74,222,128,.18);
+  border-radius:999px;
+  color:var(--success);
+  background:rgba(74,222,128,.07);
+  font-size:.68rem;
+  font-weight:750;
+}
+.details-column > .project-status-row .project-tier-badge {
+  font-size:.64rem;
+}
+.live-indicator {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin-inline-end:.32rem;
+  border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 0 3px rgba(74,222,128,.12);
+}
+@media (max-width:992px) {
+  .details-column > .project-status-row { justify-content:center; }
+}
+@media (max-width:767px) {
+  .details-column > h3 { font-size:1.8rem; }
+}
