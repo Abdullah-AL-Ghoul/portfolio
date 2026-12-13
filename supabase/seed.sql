@@ -88,7 +88,7 @@ insert into public.skills (name, name_ar, category, tier, related_projects, enab
   ('Windows',               'ويندوز',           'tools',       3, '{}', true, 2),
   ('Linux (basics)',        'لينكس (أساسيات)',   'tools',       2, '{}', true, 2),
   ('React',                 'ريأكت',            'frontend',    null, '{al-azher-it-hub}', true, 1),
-  ('Firebase',              'فايربيس',          'tools',       null, '{al-azher-it-hub}', true, 2),
+  ('Supabase',              'Supabase',          'tools',       null, '{al-azher-it-hub}', true, 2),
   ('Frontend Development',  'تطوير الواجهات',   'learning',    null, '{}', true, 1),
   ('Java OOP',              'البرمجة الكائنية بـ Java', 'learning', null, '{}', true, 2),
   ('Data Structures',       'هياكل البيانات',   'learning',    null, '{}', true, 3),
@@ -99,11 +99,11 @@ on conflict do nothing;
 -- ---------- projects ----------
 insert into public.projects (slug, legacy_key, title_en, title_ar, badge_en, badge_ar, summary_en, summary_ar, stack, tags, cover_path, live_url, repo_url, extra_url, extra_url_label_en, extra_url_label_ar, case_study, status, is_featured, featured_rank, sort_order, published_at) values
 ('al-azher-it-hub', 'p4', 'AL-Azher IT Hub', 'AL-Azher IT Hub', 'Live', 'مباشر',
- 'Bilingual educational platform for Al-Azhar University IT students — lectures, resources, and study materials. Built with React, Tailwind CSS, and Firebase, with PWA support for offline access.',
- 'منصة تعليمية ثنائية اللغة لطلبة تكنولوجيا المعلومات في جامعة الأزهر — محاضرات وموارد ومواد دراسية، مبنية بـ React وTailwind CSS وFirebase مع دعم PWA للوصول بدون إنترنت.',
- array['React','Tailwind CSS','Firebase','PWA'], '{education}',
+ 'Bilingual learning platform for Al-Azhar University IT students, built with React, Vite, Tailwind CSS, and Supabase. It brings courses, lectures, and study resources together in one place.',
+ 'منصة تعليمية ثنائية اللغة لطلبة تكنولوجيا المعلومات في جامعة الأزهر، مبنية باستخدام React وVite وTailwind CSS وSupabase، وتجمع المساقات والمحاضرات والموارد الدراسية في مكان واحد.',
+ array['React','Vite','Tailwind CSS','Supabase'], '{education}',
  null, 'https://al-azher-it-hub.vercel.app/', null, null, '', '',
- '{"problem":{"en":"Students needed a centralized platform to organize lectures, resources, and study materials.","ar":"احتاج الطلاب منصة مركزية لتنظيم المحاضرات والموارد والمواد الدراسية."},"approach":{"en":"Developed a bilingual educational platform using React, Tailwind CSS, and Firebase.","ar":"طوّرت منصة تعليمية ثنائية اللغة باستخدام React وTailwind CSS وFirebase."},"outcome":{"en":"Created an accessible digital hub that improves students'' access to academic resources.","ar":"أنشأت مركزاً رقمياً سهل الوصول يحسّن وصول الطلاب إلى الموارد الأكاديمية."}}',
+ '{"problem":{"en":"Students needed a centralized platform to organize lectures, resources, and study materials.","ar":"احتاج الطلاب منصة مركزية لتنظيم المحاضرات والموارد والمواد الدراسية."},"approach":{"en":"Developed a bilingual educational platform using React, Vite, Tailwind CSS, and Supabase.","ar":"طوّرت منصة تعليمية ثنائية اللغة باستخدام React وVite وTailwind CSS وSupabase."},"outcome":{"en":"Created an accessible digital hub that improves students'' access to academic resources.","ar":"أنشأت مركزاً رقمياً سهل الوصول يحسّن وصول الطلاب إلى الموارد الأكاديمية."}}',
  'published', true, 1, 1, now()),
 
  ('personal-portfolio-website', 'p1', 'Personal Portfolio Website', 'موقع التعريف الشخصي', 'Live · This Site', 'مباشر · هذا الموقع',
