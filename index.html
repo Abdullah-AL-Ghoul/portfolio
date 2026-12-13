@@ -121,9 +121,7 @@
   <link rel="preload" as="image" href="assets/profile-600.jpg" fetchpriority="high" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  </noscript>
+  <noscript></noscript>
 
   <link rel="stylesheet" href="styles.css" />
   <noscript>
@@ -517,8 +515,15 @@
         <div class="projects-grid">
           <article class="project-card featured featured-primary reveal-scale project-showcase-grid" data-project="p8" data-slug="nexora" data-category="fullstack">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Next.js 16 / React 19</li>
+                  <li>Stripe Test Mode</li>
+                  <li>Prisma 7 / Postgres</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="portfolio">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -544,14 +549,10 @@
               </div>
               <div class="project-icon"><i data-lucide="sparkles" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</h3>
-              <p data-i18n="proj.p8d">
+              <div class="description-box glass-card"><p data-i18n="proj.p8d">
                 Full-stack luxury e-commerce platform built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL (Prisma 7), Stripe checkout with webhook idempotency, server-authoritative cart pricing, and role-based admin dashboard.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="zap" aria-hidden="true"></i> <span>Next.js 16 / React 19</span></span>
-                <span class="metric-chip"><i data-lucide="shield-check" aria-hidden="true"></i> <span>Stripe Test Mode</span></span>
-                <span class="metric-chip"><i data-lucide="database" aria-hidden="true"></i> <span>Prisma 7 / Postgres</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Stripe</span><span>Tailwind CSS</span>
               </div>
@@ -572,8 +573,15 @@
 
           <article class="project-card featured featured-primary reveal-scale project-showcase-grid" data-project="p4" data-slug="alazher" data-category="fullstack">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p4t">AL-Azher IT Hub</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p4t">AL-Azher IT Hub</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Bilingual Interface</li>
+                  <li>Supabase Backend</li>
+                  <li>Courses & Resources</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="edu">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -599,14 +607,10 @@
               </div>
               <div class="project-icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p4t">AL-Azher IT Hub</h3>
-              <p data-i18n="proj.p4d">
+              <div class="description-box glass-card"><p data-i18n="proj.p4d">
                 Bilingual learning platform for Al-Azhar University IT students, built with React, Vite, Tailwind CSS, and Supabase. It brings courses, lectures, and study resources together in one place.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="languages" aria-hidden="true"></i> <span>Bilingual Interface</span></span>
-                <span class="metric-chip"><i data-lucide="database" aria-hidden="true"></i> <span>Supabase Backend</span></span>
-                <span class="metric-chip"><i data-lucide="book-open" aria-hidden="true"></i> <span>Courses &amp; Resources</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Supabase</span>
               </div>
@@ -627,8 +631,15 @@
 
           <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p1" data-slug="portfolio" data-category="fullstack">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p1t">Personal Portfolio Website</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p1t">Personal Portfolio Website</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Bilingual AR / EN</li>
+                  <li>RTL / LTR Support</li>
+                  <li>Responsive Layout</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="portfolio">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -654,14 +665,10 @@
               </div>
               <div class="project-icon"><i data-lucide="globe" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p1t">Personal Portfolio Website</h3>
-              <p data-i18n="proj.p1d">
+              <div class="description-box glass-card"><p data-i18n="proj.p1d">
                 A responsive, modern, bilingual portfolio showcasing my skills, projects, and educational milestones. Built with semantic HTML, modern CSS, and vanilla JavaScript. Includes dark/light theme and full RTL support.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="languages" aria-hidden="true"></i> <span>Bilingual AR / EN</span></span>
-                <span class="metric-chip"><i data-lucide="text-cursor-input" aria-hidden="true"></i> <span>RTL / LTR Support</span></span>
-                <span class="metric-chip"><i data-lucide="smartphone" aria-hidden="true"></i> <span>Responsive Layout</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>i18n</span><span>RTL</span>
               </div>
@@ -678,8 +685,15 @@
 
           <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p2" data-slug="network" data-category="network">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p2t">Enterprise Network Design</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p2t">Enterprise Network Design</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>5 Segments</li>
+                  <li>Isolated VLAN</li>
+                  <li>DHCP/NAT Sec</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="network">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -698,14 +712,10 @@
               </div>
               <div class="project-icon"><i data-lucide="network" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p2t">Enterprise Network Design</h3>
-              <p data-i18n="proj.p2d">
+              <div class="description-box glass-card"><p data-i18n="proj.p2d">
                 Designed and implemented a segmented business network using VLANs, DHCP, DNS, NAT, subnetting, and Router-on-a-Stick architecture in Cisco Packet Tracer.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="network" aria-hidden="true"></i> <span>5 Segments</span></span>
-                <span class="metric-chip"><i data-lucide="lock" aria-hidden="true"></i> <span>Isolated VLAN</span></span>
-                <span class="metric-chip"><i data-lucide="shield" aria-hidden="true"></i> <span>DHCP/NAT Sec</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Cisco Packet Tracer</span><span>VLAN</span><span>DHCP</span><span>DNS</span><span>NAT</span><span>Routing</span>
               </div>
@@ -722,8 +732,15 @@
 
           <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p3" data-slug="virtuallab" data-category="network">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p3t">Smart University Virtual Lab</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p3t">Smart University Virtual Lab</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Azure VDI</li>
+                  <li>RDP / VPN</li>
+                  <li>Mobile Client</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="cloud">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -742,14 +759,10 @@
               </div>
               <div class="project-icon"><i data-lucide="cloud" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p3t">Smart University Virtual Lab</h3>
-              <p data-i18n="proj.p3d">
+              <div class="description-box glass-card"><p data-i18n="proj.p3d">
                 Proposed cloud-based virtual desktop infrastructure enabling university students to access a full Windows workstation from mobile devices via RDP. Designed to help students without personal computers access programming environments remotely.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="cloud" aria-hidden="true"></i> <span>Azure VDI</span></span>
-                <span class="metric-chip"><i data-lucide="shield" aria-hidden="true"></i> <span>RDP / VPN</span></span>
-                <span class="metric-chip"><i data-lucide="smartphone" aria-hidden="true"></i> <span>Mobile Client</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>RDP</span><span>Windows</span><span>Azure</span><span>Cloud Infra</span><span>VPN</span>
               </div>
@@ -766,8 +779,14 @@
 
           <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p5" data-slug="taskmanager" data-category="software">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p5t">Task Manager</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p5t">Task Manager</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Java OOP</li>
+                  <li>File I/O</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="tasks">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -786,13 +805,10 @@
               </div>
               <div class="project-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p5t">Task Manager</h3>
-              <p data-i18n="proj.p5d">
+              <div class="description-box glass-card"><p data-i18n="proj.p5d">
                 Team task management application for organizing and tracking shared tasks with colleagues. Features task creation, assignment, status tracking, and deadline management.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="check-square" aria-hidden="true"></i> <span>Java OOP</span></span>
-                <span class="metric-chip"><i data-lucide="hard-drive" aria-hidden="true"></i> <span>File I/O</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Java</span><span>OOP</span><span>File I/O</span><span>Team Collaboration</span>
               </div>
@@ -806,8 +822,14 @@
 
           <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p6" data-slug="library" data-category="software">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p6t">Library Management System</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p6t">Library Management System</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Data Structs</li>
+                  <li>CRUD Engine</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="library">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -826,13 +848,10 @@
               </div>
               <div class="project-icon"><i data-lucide="book-marked" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p6t">Library Management System</h3>
-              <p data-i18n="proj.p6d">
+              <div class="description-box glass-card"><p data-i18n="proj.p6d">
                 Java-based library management system for managing books, borrowers, and lending operations. Includes add, search, borrow, return functionality with data persistence.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="database" aria-hidden="true"></i> <span>Data Structs</span></span>
-                <span class="metric-chip"><i data-lucide="layers" aria-hidden="true"></i> <span>CRUD Engine</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Java</span><span>OOP</span><span>Data Structures</span><span>File I/O</span>
               </div>
@@ -846,8 +865,14 @@
 
           <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p7" data-slug="timecoach" data-category="software">
             <div class="showcase-card">
-              <div class="showcase-header" data-i18n="proj.preview">PROJECT SHOWCASE</div>
+              <div class="showcase-header"><span data-i18n="proj.p7t">SmartTimeCoach</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p7t">SmartTimeCoach</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Python Async</li>
+                  <li>Auto Crons</li></ul>
+                </div>
                 <div class="image-gallery"><div class="project-cover" data-cover="timer">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
@@ -866,13 +891,10 @@
               </div>
               <div class="project-icon"><i data-lucide="alarm-clock" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p7t">SmartTimeCoach</h3>
-              <p data-i18n="proj.p7d">
+              <div class="description-box glass-card"><p data-i18n="proj.p7d">
                 Python productivity assistant with automated reminders that helps manage tasks and study schedules more effectively.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="cpu" aria-hidden="true"></i> <span>Python Async</span></span>
-                <span class="metric-chip"><i data-lucide="bell" aria-hidden="true"></i> <span>Auto Crons</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Python</span><span>Automation</span><span>Scheduling</span>
               </div>
@@ -1007,17 +1029,12 @@
       <div class="container">
         <div class="section-header animate-on-scroll">
           <span class="section-badge" data-index="05" data-i18n="exp.eyebrow">// Experience</span>
-          <h2 class="section-title" data-i18n="exp.title">Experience &amp; Milestones</h2>
+          <h2 class="section-title" data-i18n="exp.title">Experience &amp; Education</h2>
           <div class="title-underline" aria-hidden="true"></div>
         </div>
-
-        <div class="exp-grid">
-          <div class="exp-card reveal-right stagger-container">
-            <h3 data-i18n="exp.techh" class="stagger-item">Technical Experience</h3>
-            <div class="timeline">
-              <div class="t-item stagger-item">
-                <div class="t-marker"></div>
-                <div class="t-body">
+        <div class="timeline"><div class="t-item timeline-item stagger-item">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.t1">Networking &amp; IT Support Projects</h4>
                   <span class="t-period" data-i18n="exp.t1per">2023 – Present</span>
                   <ul>
@@ -1029,15 +1046,9 @@
                   </ul>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div class="exp-card reveal-left stagger-container">
-            <h3 data-i18n="exp.milestone" class="stagger-item">Milestones</h3>
-            <div class="timeline">
-              <div class="t-item stagger-item" data-milestone="m1">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m1">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m1">2026 · NVIDIA AI Certification</h4>
                   <span class="t-period" data-i18n="exp.m1sub">Generative AI · NVIDIA Academy</span>
                   <button type="button" class="t-open" data-tl-open="m1" aria-label="View details" title="View details">
@@ -1045,9 +1056,9 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m1b">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m1b">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m1b">2026 · OpenAI & Anthropic AI Tracks</h4>
                   <span class="t-period" data-i18n="exp.m1bsub">AI Foundations · Claude 101 · Claude Code 101 · Claude Code in Action</span>
                   <button type="button" class="t-open" data-tl-open="m1b" aria-label="View details" title="View details">
@@ -1055,9 +1066,9 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m2">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m2">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m2">2026 · ICDL Certification</h4>
                   <span class="t-period" data-i18n="exp.m2sub">Edraak · Word, Excel, Internet Security</span>
                   <button type="button" class="t-open" data-tl-open="m2" aria-label="View details" title="View details">
@@ -1065,9 +1076,9 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m3">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m3">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m3">2024 · Networking Projects</h4>
                   <span class="t-period" data-i18n="exp.m3sub">VLAN, DHCP/NAT segments</span>
                   <button type="button" class="t-open" data-tl-open="m3" aria-label="View details" title="View details">
@@ -1075,19 +1086,16 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m4">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m4">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m4">2023 · CS Journey Begins</h4>
                   <span class="t-period" data-i18n="exp.m4sub">Al-Azhar University</span>
                   <button type="button" class="t-open" data-tl-open="m4" aria-label="View details" title="View details">
                     <i data-lucide="chevron-right"></i>
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
+              </div></div>
       </div>
     </section>
 
