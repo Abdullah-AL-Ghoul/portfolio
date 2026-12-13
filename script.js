@@ -182,7 +182,6 @@
 
 
 
-      'nav.terminal': 'Developer Terminal (>_)',
       'nav.architecture': 'Architecture',
 
       'arch.eyebrow': '// System Architecture & Modeling',
@@ -562,7 +561,6 @@
 
 
 
-      'nav.terminal': 'طرفية المطور (>_)',
       'nav.architecture': 'المعمارية التقنية',
 
       'arch.eyebrow': '// معمارية الأنظمة ونمذجة البيانات',
@@ -4479,225 +4477,6 @@
     }
   }
 
-  // ============== Developer Micro-Terminal (>_) ==============
-
-  function setupDeveloperTerminal() {
-    const modal = document.getElementById('terminal-modal');
-    if (!modal) return;
-
-    const output = document.getElementById('terminal-output');
-    const form = document.getElementById('terminal-form');
-    const input = document.getElementById('terminal-input');
-    const openBtn = document.getElementById('terminal-open-btn');
-    let lastFocused = null;
-    let removeTrap = null;
-    const history = [];
-    let histIdx = -1;
-
-    function openTerminal() {
-      lastFocused = document.activeElement;
-      modal.hidden = false;
-      document.body.classList.add('no-scroll');
-      removeTrap = trapFocus(modal);
-      setTimeout(() => {
-        if (input) input.focus();
-      }, 50);
-      if (window.PFTrack) {
-        try { window.PFTrack('terminal_open', 'user'); } catch (e) {}
-      }
-    }
-
-    function closeTerminal() {
-      modal.hidden = true;
-      document.body.classList.remove('no-scroll');
-      if (removeTrap) { removeTrap(); removeTrap = null; }
-      if (lastFocused && lastFocused.focus) lastFocused.focus();
-    }
-
-    if (openBtn) openBtn.addEventListener('click', openTerminal);
-
-    const brandPrompt = document.querySelector('.brand-prompt');
-    if (brandPrompt) {
-      brandPrompt.style.cursor = 'pointer';
-      brandPrompt.setAttribute('title', 'Developer Terminal (>_)');
-      brandPrompt.addEventListener('click', (e) => {
-        e.preventDefault();
-        openTerminal();
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          e.preventDefault();
-          if (modal.hidden) openTerminal(); else closeTerminal();
-        }
-      } else if (e.key === 'Escape' && !modal.hidden) {
-        closeTerminal();
-      }
-    });
-
-    modal.addEventListener('click', (e) => {
-      if (e.target.closest('[data-terminal-close]')) closeTerminal();
-    });
-
-    function print(text, type = 'output') {
-      if (!output) return;
-      const line = document.createElement('div');
-      line.className = `term-line ${type}`;
-      line.innerHTML = text;
-      output.appendChild(line);
-      output.scrollTop = output.scrollHeight;
-    }
-
-    const COMMANDS = {
-      help: () => {
-        return `Available commands:\n` +
-          `  <span class="term-cmd">whoami</span>       - About Abdullah AL-Ghoul\n` +
-          `  <span class="term-cmd">skills</span>       - Top tech stack & proficiency\n` +
-          `  <span class="term-cmd">projects</span>     - Key featured systems & links\n` +
-          `  <span class="term-cmd">philosophy</span>   - Core engineering principles\n` +
-          `  <span class="term-cmd">contact</span>      - Reach out directly (Email, WhatsApp, LinkedIn)\n` +
-          `  <span class="term-cmd">cv</span>           - Download Abdullah's resume / CV\n` +
-          `  <span class="term-cmd">theme &lt;name&gt;</span>  - Switch theme (dark, gold, light, cyberpunk)\n` +
-          `  <span class="term-cmd">lang &lt;ar|en&gt;</span>   - Switch language\n` +
-          `  <span class="term-cmd">clear</span>        - Clear terminal screen\n` +
-          `  <span class="term-cmd">exit</span>         - Close terminal`;
-      },
-      whoami: () => {
-        return `<span class="term-accent">Abdullah AL-Ghoul</span>\n` +
-          `Full-Stack Web Application Developer & CS Student at Al-Azhar University, Gaza.\n` +
-          `Specializes in responsive web apps, clean APIs, and practical AI integrations.\n` +
-          `Status: <span style="color:#22c55e">Open to opportunities</span>`;
-      },
-      skills: () => {
-        return `<span class="term-accent">Core Technologies:</span>\n` +
-          `  • Programming : Java, JavaScript (ES6+), HTML5, CSS3, C, Python\n` +
-          `  • Web & UI    : React, Tailwind CSS, Responsive Design, RTL, PWA\n` +
-          `  • Backend/DB  : Node.js, Express, PostgreSQL, Supabase, Firebase\n` +
-          `  • Networking  : TCP/IP, VLAN, DHCP/NAT, Cisco Packet Tracer\n` +
-          `  • Practices   : Automated Testing, WCAG AA A11y, Git/GitHub, Clean Arch`;
-      },
-      projects: () => {
-        return `<span class="term-accent">Featured Projects:</span>\n` +
-          `  1. <a href="https://nexora-luxury.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">NEXORA</a> — Next.js 16 + React 19 + Stripe + Prisma Luxury Commerce\n` +
-          `  2. <a href="https://al-azher-it-hub.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">AL-Azher IT Hub</a> — React + Vite + Tailwind + Supabase\n` +
-          `  3. <a href="https://abdullah-portfolio26.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">Portfolio v2.0</a> — Bilingual HTML, CSS, and JavaScript with RTL support\n` +
-          `  4. Enterprise Network Design — 5 Segments, VLAN & Router-on-a-Stick\n` +
-          `  5. Smart University Virtual Lab — Cloud VDI proposal over RDP/VPN`;
-      },
-      philosophy: () => {
-        return `<span class="term-accent">Engineering Philosophy:</span>\n` +
-          `  1. Simplicity over Complexity: minimal moving parts, maintainability first.\n` +
-          `  2. Performance by Default: responsive layouts and lightweight client-side interactions.\n` +
-          `  3. Clean Contracts & Security: strict schemas, defensive validation.\n` +
-          `  4. Zero Technical Debt: modular boundaries, continuous test gates.`;
-      },
-      principles: () => COMMANDS.philosophy(),
-      contact: () => {
-        return `<span class="term-accent">Direct Contact:</span>\n` +
-          `  • Email    : <a href="mailto:abdallhalghoul200@gmail.com" style="color:#38bdf8">abdallhalghoul200@gmail.com</a>\n` +
-          `  • WhatsApp : <a href="https://wa.me/970592127061" target="_blank" style="color:#22c55e">+970 59-212-7061</a>\n` +
-          `  • LinkedIn : <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" style="color:#38bdf8">linkedin.com/in/abdullah-al-ghoul</a>\n` +
-          `  • Location : Gaza, Palestine`;
-      },
-      cv: () => {
-        const link = document.createElement('a');
-        link.href = '/api/cv-download';
-        link.download = 'Abdullah_ALGhoul_CV.pdf';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        return `<span style="color:#22c55e">✓ CV download initiated: Abdullah_ALGhoul_CV.pdf</span>`;
-      },
-      theme: (arg) => {
-        const t = (arg || '').trim().toLowerCase();
-        if (['dark', 'gold', 'light', 'cyberpunk', 'forest', 'sunset'].includes(t)) {
-          applyTheme(t);
-          return `<span style="color:#22c55e">✓ Theme set to '${t}'</span>`;
-        }
-        return `Usage: theme &lt;dark | gold | light | cyberpunk | forest | sunset&gt;`;
-      },
-      lang: (arg) => {
-        const l = (arg || '').trim().toLowerCase();
-        if (['ar', 'en'].includes(l)) {
-          applyLang(l);
-          return `<span style="color:#22c55e">✓ Language switched to '${l}'</span>`;
-        }
-        return `Usage: lang &lt;ar | en&gt;`;
-      },
-      clear: () => {
-        if (output) output.innerHTML = '';
-        return '';
-      },
-      sudo: () => `Permission denied: Guest user already has root read privileges on this portfolio :)`,
-      exit: () => {
-        closeTerminal();
-        return '';
-      }
-    };
-
-    function execCommand(raw) {
-      const trimmed = (raw || '').trim();
-      if (!trimmed) return;
-      history.push(trimmed);
-      histIdx = history.length;
-
-      print(`&gt; <span class="term-prompt">${trimmed}</span>`, 'user-cmd');
-
-      const parts = trimmed.split(/\s+/);
-      const cmd = parts[0].toLowerCase();
-      const arg = parts.slice(1).join(' ');
-
-      if (cmd in COMMANDS) {
-        const res = COMMANDS[cmd](arg);
-        if (res) print(res, 'output');
-      } else {
-        print(`Command not found: <span style="color:#ef4444">${trimmed}</span>. Type <span class="term-cmd">help</span> for valid commands.`, 'output');
-      }
-    }
-
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!input) return;
-        const val = input.value;
-        input.value = '';
-        execCommand(val);
-      });
-    }
-
-    if (input) {
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowUp') {
-          if (histIdx > 0) {
-            histIdx--;
-            input.value = history[histIdx] || '';
-          }
-          e.preventDefault();
-        } else if (e.key === 'ArrowDown') {
-          if (histIdx < history.length - 1) {
-            histIdx++;
-            input.value = history[histIdx] || '';
-          } else {
-            histIdx = history.length;
-            input.value = '';
-          }
-          e.preventDefault();
-        }
-      });
-    }
-
-    const chips = modal.querySelectorAll('[data-term-quick]');
-    chips.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cmd = btn.dataset.termQuick;
-        if (cmd) execCommand(cmd);
-      });
-    });
-  }
-
   // ============== Recruiter Snapshot Mode ==============
 
   function setupRecruiterMode() {
@@ -4778,7 +4557,6 @@
     setupProjectModals();
     setupSpotlightHover();
     setupEmailCopy();
-    setupDeveloperTerminal();
     setupNavDots();
     setupPreloader();
     setupVoice();
