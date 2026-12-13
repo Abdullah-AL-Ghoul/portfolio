@@ -151,29 +151,39 @@
 
   function buildProjectCard(p, key, lang) {
     var article = document.createElement('article');
-    article.className = 'project-card';
-    // No reveal classes: the IntersectionObserver only observes markup present
-    // at load, so dynamically added cards must be visible immediately.
+    article.className = 'project-card project-showcase-grid';
     article.setAttribute('data-project', key);
     article.setAttribute('data-dynamic', '1');
+    if (p.slug) article.setAttribute('data-slug', p.slug);
+    if (p.category) article.setAttribute('data-category', p.category);
 
-    article.appendChild(buildCover(p, lang));
+    var showcase = document.createElement('div');
+    showcase.className = 'showcase-card';
+    var previewLabel = document.createElement('div');
+    previewLabel.className = 'showcase-header';
+    previewLabel.setAttribute('data-i18n', 'proj.preview');
+    previewLabel.textContent = lang === 'ar' ? 'استعراض المشروع' : 'PROJECT SHOWCASE';
+    showcase.appendChild(previewLabel);
+
+    var showcaseContent = document.createElement('div');
+    showcaseContent.className = 'showcase-content';
+    var gallery = document.createElement('div');
+    gallery.className = 'image-gallery';
+    gallery.appendChild(buildCover(p, lang));
+    showcaseContent.appendChild(gallery);
+    showcase.appendChild(showcaseContent);
+    article.appendChild(showcase);
 
     var body = document.createElement('div');
-    body.className = 'project-body';
+    body.className = 'project-body details-column';
 
+    var status = document.createElement('div');
+    status.className = 'project-status-row';
     var tag = document.createElement('div');
     tag.className = 'project-tag';
     tag.textContent = (lang === 'ar' ? p.badge_ar : p.badge_en) || (lang === 'ar' ? 'مشروع' : 'Project');
-    body.appendChild(tag);
-
-    var iconWrap = document.createElement('div');
-    iconWrap.className = 'project-icon';
-    var icon = document.createElement('i');
-    icon.setAttribute('data-lucide', pickCoverIcon(p).icon);
-    icon.setAttribute('aria-hidden', 'true');
-    iconWrap.appendChild(icon);
-    body.appendChild(iconWrap);
+    status.appendChild(tag);
+    body.appendChild(status);
 
     var h3 = document.createElement('h3');
     h3.textContent = (lang === 'ar' ? (p.title_ar || p.title_en) : p.title_en) || p.title_en || key;
@@ -187,9 +197,9 @@
       var tags = document.createElement('div');
       tags.className = 'project-tags';
       p.stack.forEach(function (t) {
-        var s = document.createElement('span');
-        s.textContent = t;
-        tags.appendChild(s);
+        var span = document.createElement('span');
+        span.textContent = t;
+        tags.appendChild(span);
       });
       body.appendChild(tags);
     }
@@ -211,6 +221,7 @@
       a.appendChild(al);
       links.appendChild(a);
     }
+
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-sm btn-ghost';
