@@ -48,15 +48,20 @@
       if (!p) return;
       setText(card.querySelector('h3'), lang === 'ar' ? p.title_ar : p.title_en);
       setText(card.querySelector('.project-tag'), lang === 'ar' ? p.badge_ar : p.badge_en);
-      setText(card.querySelector('.project-body p'), lang === 'ar' ? p.summary_ar : p.summary_en);
-      var tags = card.querySelector('.project-tags');
-      if (tags && Array.isArray(p.stack) && p.stack.length) {
-        tags.innerHTML = '';
-        p.stack.forEach(function (t) {
-          var s = document.createElement('span');
-          s.textContent = t;
-          tags.appendChild(s);
-        });
+
+      // Al-Azhar IT Hub has a verified static bilingual description and stack.
+      // Older CMS rows may still describe Firebase; do not let them overwrite it.
+      if (key !== 'p4') {
+        setText(card.querySelector('.project-body p'), lang === 'ar' ? p.summary_ar : p.summary_en);
+        var tags = card.querySelector('.project-tags');
+        if (tags && Array.isArray(p.stack) && p.stack.length) {
+          tags.innerHTML = '';
+          p.stack.forEach(function (t) {
+            var s = document.createElement('span');
+            s.textContent = t;
+            tags.appendChild(s);
+          });
+        }
       }
       var links = card.querySelector('.project-links');
       if (links && p.live_url) {
@@ -146,45 +151,89 @@
 
   function buildProjectCard(p, key, lang) {
     var article = document.createElement('article');
-    article.className = 'project-card';
-    // No reveal classes: the IntersectionObserver only observes markup present
-    // at load, so dynamically added cards must be visible immediately.
+    article.className = 'project-card project-showcase-grid';
     article.setAttribute('data-project', key);
     article.setAttribute('data-dynamic', '1');
+    if (p.slug) article.setAttribute('data-slug', p.slug);
+    if (p.category) article.setAttribute('data-category', p.category);
 
-    article.appendChild(buildCover(p, lang));
+    var title = (lang === 'ar' ? (p.title_ar || p.title_en) : p.title_en) || p.title_en || key;
+    var summaryText = (lang === 'ar' ? (p.summary_ar || p.summary_en) : p.summary_en) || '';
+    var stack = Array.isArray(p.stack) ? p.stack : [];
+
+    var showcase = document.createElement('div');
+    showcase.className = 'showcase-card';
+    var previewLabel = document.createElement('div');
+    previewLabel.className = 'showcase-header';
+    var previewTitle = document.createElement('span');
+    previewTitle.textContent = title;
+    var projectLabel = document.createElement('span');
+    projectLabel.className = 'showcase-label';
+    projectLabel.textContent = lang === 'ar' ? 'مشروع' : 'PROJECT';
+    previewLabel.appendChild(previewTitle);
+    previewLabel.appendChild(projectLabel);
+    showcase.appendChild(previewLabel);
+
+    var content = document.createElement('div');
+    content.className = 'showcase-content';
+    var features = document.createElement('div');
+    features.className = 'text-features';
+    var displayTitle = document.createElement('h1');
+    displayTitle.textContent = title;
+    features.appendChild(displayTitle);
+    var featureHeading = document.createElement('h4');
+    featureHeading.className = 'feature-title';
+    featureHeading.textContent = lang === 'ar' ? 'أبرز المميزات' : 'HIGHLIGHTS';
+    features.appendChild(featureHeading);
+    var list = document.createElement('ul');
+    stack.slice(0, 3).forEach(function (item) {
+      var li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+    if (!list.children.length && summaryText) {
+      var li = document.createElement('li');
+      li.textContent = summaryText;
+      list.appendChild(li);
+    }
+    features.appendChild(list);
+    content.appendChild(features);
+
+    var gallery = document.createElement('div');
+    gallery.className = 'image-gallery';
+    gallery.appendChild(buildCover(p, lang));
+    content.appendChild(gallery);
+    showcase.appendChild(content);
+    article.appendChild(showcase);
 
     var body = document.createElement('div');
-    body.className = 'project-body';
-
+    body.className = 'project-body details-column';
+    var status = document.createElement('div');
+    status.className = 'project-status-row';
     var tag = document.createElement('div');
     tag.className = 'project-tag';
     tag.textContent = (lang === 'ar' ? p.badge_ar : p.badge_en) || (lang === 'ar' ? 'مشروع' : 'Project');
-    body.appendChild(tag);
-
-    var iconWrap = document.createElement('div');
-    iconWrap.className = 'project-icon';
-    var icon = document.createElement('i');
-    icon.setAttribute('data-lucide', pickCoverIcon(p).icon);
-    icon.setAttribute('aria-hidden', 'true');
-    iconWrap.appendChild(icon);
-    body.appendChild(iconWrap);
+    status.appendChild(tag);
+    body.appendChild(status);
 
     var h3 = document.createElement('h3');
-    h3.textContent = (lang === 'ar' ? (p.title_ar || p.title_en) : p.title_en) || p.title_en || key;
+    h3.textContent = title;
     body.appendChild(h3);
 
+    var description = document.createElement('div');
+    description.className = 'description-box glass-card';
     var summary = document.createElement('p');
-    summary.textContent = (lang === 'ar' ? (p.summary_ar || p.summary_en) : p.summary_en) || '';
-    body.appendChild(summary);
+    summary.textContent = summaryText;
+    description.appendChild(summary);
+    body.appendChild(description);
 
-    if (Array.isArray(p.stack) && p.stack.length) {
+    if (stack.length) {
       var tags = document.createElement('div');
       tags.className = 'project-tags';
-      p.stack.forEach(function (t) {
-        var s = document.createElement('span');
-        s.textContent = t;
-        tags.appendChild(s);
+      stack.forEach(function (t) {
+        var span = document.createElement('span');
+        span.textContent = t;
+        tags.appendChild(span);
       });
       body.appendChild(tags);
     }
@@ -219,7 +268,6 @@
     btn.appendChild(bl);
     links.appendChild(btn);
     body.appendChild(links);
-
     article.appendChild(body);
     return article;
   }
@@ -518,66 +566,10 @@
     if (window.lucide) window.lucide.createIcons();
   }
 
-  function applySkills(data, lang) {
-    if (!Array.isArray(data.skills) || !data.skills.length) return;
-    var cards = document.querySelectorAll('.skills-grid .skill-card');
-    if (!cards.length) return;
-
-    var byCat = {};
-    data.skills.forEach(function (s) {
-      if (!s || s.enabled === false || s.deleted_at) return;
-      var cat = s.category || 'programming';
-      if (!byCat[cat]) byCat[cat] = [];
-      byCat[cat].push(s);
-    });
-
-    var catMap = {
-      0: 'programming',
-      1: 'networking',
-      2: 'tools'
-    };
-
-    cards.forEach(function (card, idx) {
-      var catKey = catMap[idx];
-      if (!catKey || !byCat[catKey]) return;
-      var list = card.querySelector('.skill-list');
-      if (!list) return;
-
-      var tierLabels = {
-        1: { en: 'Beginner', ar: 'مبتدئ' },
-        2: { en: 'Intermediate', ar: 'متوسط' },
-        3: { en: 'Advanced', ar: 'متقدم' },
-        4: { en: 'Expert', ar: 'خبير' }
-      };
-
-      list.innerHTML = '';
-      byCat[catKey].forEach(function (s) {
-        var li = document.createElement('li');
-        li.className = 'skill-row';
-        var tier = s.tier || 3;
-        li.setAttribute('data-tier', tier);
-
-        var nameSpan = document.createElement('span');
-        nameSpan.className = 'skill-name';
-        nameSpan.textContent = lang === 'ar' ? (s.name_ar || s.name) : s.name;
-        li.appendChild(nameSpan);
-
-        var tierSpan = document.createElement('span');
-        tierSpan.className = 'skill-tier';
-        var tInfo = tierLabels[tier] || tierLabels[3];
-        tierSpan.setAttribute('aria-label', lang === 'ar' ? tInfo.ar : tInfo.en);
-        for (var i = 0; i < 4; i++) tierSpan.appendChild(document.createElement('i'));
-        li.appendChild(tierSpan);
-
-        list.appendChild(li);
-      });
-
-      var meta = card.querySelector('.skill-meta');
-      if (meta) {
-        var count = byCat[catKey].length;
-        meta.textContent = lang === 'ar' ? (count + ' مهارات') : (count + (catKey === 'networking' ? ' areas' : ' technologies'));
-      }
-    });
+  function applySkills() {
+    // The redesigned skills section is intentionally static and curated.
+    // Avoid remapping legacy programming/network/tools rows onto the new
+    // five-group taxonomy or reintroducing unverified proficiency levels.
   }
 
   function applyRecommendations(data, lang) {
@@ -591,20 +583,10 @@
     });
   }
 
-  function applyAbout(data, lang) {
-    var about = data.about && data.about.data;
-    if (!about) return;
-    var get = function (k) {
-      var v = about[k];
-      return v ? String(v[lang] || v.en || '') : '';
-    };
-    setText(document.querySelector('[data-i18n="hero.status"]'), (about.status || {})[lang]);
-    setText(document.querySelector('[data-i18n="hero.desc"]'), (about.desc || {})[lang]);
-    setText(document.querySelector('[data-i18n="about.p1"]'), (about.paragraphs[0] || {})[lang]);
-    setText(document.querySelector('[data-i18n="about.p2"]'), (about.paragraphs[1] || {})[lang]);
-    setText(document.querySelector('[data-i18n="about.p3"]'), (about.paragraphs[2] || {})[lang]);
-    setText(document.querySelector('[data-i18n="contact.desc"]'), (about.contact_desc || {})[lang]);
-    setText(document.querySelector('[data-i18n="contact.avail"]'), (about.availability || {})[lang]);
+  function applyAbout() {
+    // The redesigned profile, education, GPA, language level, and availability
+    // are authored in the static bilingual content. Do not let an older CMS
+    // profile record overwrite those verified details.
   }
 
   function translateDate(d, lang) {
@@ -620,6 +602,7 @@
     (data.projects || []).forEach(function (p) {
       var cs = p.case_study || {};
       var key = p.legacy_key || p.slug;
+      if (key === 'p4') return; // Use the corrected bilingual static case study.
       ['en', 'ar'].forEach(function (l) {
         cases[l][key] = {
           tag: l === 'ar' ? (p.badge_ar || p.badge_en) : (p.badge_en || p.badge_ar),
