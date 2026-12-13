@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="gold" dir="ltr">
+<html lang="en" data-theme="dark" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,9 +16,9 @@
       } catch (e) {}
       try {
         var savedTheme = localStorage.getItem('theme');
-        var theme = savedTheme || 'gold';
+        var theme = savedTheme || 'dark';
         var colors = { gold: '#101318', dark: '#08090a', light: '#f4f5f9', cyberpunk: '#0a0014', forest: '#0b1410', sunset: '#160c08' };
-        document.documentElement.setAttribute('data-theme', colors[theme] ? theme : 'gold');
+        document.documentElement.setAttribute('data-theme', colors[theme] ? theme : 'dark');
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', colors[theme] || '#101318');
       } catch (e) {}
@@ -275,10 +275,9 @@
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
         <a href="#projects" data-i18n="nav.projects">Projects</a>
-        <a href="#freelance" data-i18n="nav.process">Process &amp; Planner</a>
-        <a href="#services" data-i18n="nav.services" id="nav-services" hidden>Services</a>
         <a href="#certs" data-i18n="nav.certs">Certifications</a>
         <a href="#experience" data-i18n="nav.exp">Experience</a>
+        <a href="#feedback" data-i18n="nav.feedback">Recommendations</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
@@ -327,147 +326,43 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="home">
-      <!-- Animated Background Blobs -->
-      <div class="hero-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="blob blob-cursor" id="hero-cursor-glow" aria-hidden="true"></div>
-      </div>
-
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <span class="status-pill">
-            <span class="dot"></span>
-            <span data-i18n="hero.status">Open to opportunities</span>
-          </span>
-
-          <h1 class="hero-title">
-            <span class="hero-greet" data-i18n="hero.greet">Hi, I'm</span>
-            <span class="accent">Abdullah AL-Ghoul</span>
-            <span class="hero-subtitle">
-              <span data-i18n="hero.role">Full-Stack Web Application Developer</span>
-            </span>
-          </h1>
-
-          <p class="hero-desc" data-i18n="hero.desc">
-            I build web applications end to end — responsive bilingual front ends, dependable APIs, and AI features that do real work.
-          </p>
-
-          <p class="hero-ai">
-            <i data-lucide="sparkles"></i>
-            <span data-i18n="hero.ai">AI integrations are part of the stack — from chat assistants to workflow automation.</span>
-          </p>
-
-          <div class="hero-meta">
-            <span><i data-lucide="map-pin"></i> <span data-i18n="hero.loc">Gaza, Palestine</span></span>
-            <span><i data-lucide="graduation-cap"></i> <span data-i18n="hero.uni">Al-Azhar University</span></span>
-            <button type="button" class="btn-copy-email" id="hero-copy-email" aria-label="Copy email address" title="Click to copy email">
-              <i data-lucide="mail"></i>
-              <span>abdallhalghoul200@gmail.com</span>
-              <i data-lucide="copy" class="copy-icon"></i>
-            </button>
-          </div>
-
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">
-              <i data-lucide="folder-git-2"></i>
-              <span data-i18n="hero.cta1">See my work</span>
-            </a>
-            <a class="btn btn-ghost" href="#contact">
-              <i data-lucide="send"></i>
-              <span data-i18n="hero.cta2">Contact</span>
-            </a>
-            <a class="btn btn-outline" href="/api/cv-download" download>
-              <i data-lucide="download"></i>
-              <span data-i18n="hero.cta3">Download CV</span>
-            </a>
-            <button type="button" class="btn btn-recruiter" id="recruiter-mode-btn" aria-pressed="false" title="Recruiter Highlights View">
-              <i data-lucide="briefcase"></i>
-              <span data-i18n="hero.recruiter_mode">Recruiter View</span>
-            </button>
-          </div>
-
-          <div class="hero-socials">
-            <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            </a>
-            <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="avatar-wrap">
-            <div class="avatar-ring"></div>
-            <img src="assets/profile-600.jpg" alt="Abdullah AL-Ghoul" class="avatar" width="296" height="296" loading="eager" decoding="async" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="avatar-fallback" style="display:none;">
-              <span>&gt;_</span>
+    <section class="hero hero-reference" id="home" aria-labelledby="hero-title">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="container hero-reference-grid">
+        <aside class="hero-profile-card" aria-label="Profile summary">
+          <div class="profile-card-top">
+            <img class="profile-avatar" src="assets/profile-600.jpg" alt="Abdullah AL-Ghoul" width="88" height="88" fetchpriority="high">
+            <div class="profile-identity">
+              <strong>Abdullah AL-Ghoul</strong>
+              <span data-i18n="profile.role">Full-Stack Developer</span>
+              <span class="profile-availability"><i aria-hidden="true"></i><span data-i18n="hero.status">Open to opportunities</span></span>
             </div>
           </div>
+          <div class="profile-details">
+            <span><svg aria-hidden="true"><use href="#i-map-pin"></use></svg><span data-i18n="hero.loc">Gaza, Palestine</span></span>
+            <span><svg aria-hidden="true"><use href="#i-graduation-cap"></use></svg><span data-i18n="profile.education">B.Sc. Computer Science — In progress</span></span>
+            <span><svg aria-hidden="true"><use href="#i-code-2"></use></svg><span data-i18n="profile.focus">Web Engineering &amp; AI Integrations</span></span>
+          </div>
+        </aside>
+        <div class="hero-copy">
+          <span class="hero-welcome" data-i18n="hero.greet">Welcome to my Portfolio</span>
+          <h1 class="hero-reference-title" id="hero-title"><span data-i18n="hero.title">Building Digital</span><span class="hero-gradient-word" data-i18n="hero.role">Experiences</span></h1>
+          <p class="hero-reference-description" data-i18n="hero.desc">I build practical web applications, responsive interfaces, and reliable integrations — combining thoughtful frontend experiences with dependable application services and AI capabilities where they add real value.</p>
+          <div class="hero-reference-actions">
+            <a class="btn btn-primary" href="#projects"><span data-i18n="hero.cta1">View my projects</span><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+            <a class="btn btn-outline" href="#contact" data-i18n="hero.cta2">Get in touch</a>
+          </div>
+          <div class="hero-reference-socials" aria-label="Social links">
+            <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+            <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span aria-hidden="true">GH</span></a>
+            <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"></use></svg></a>
+          </div>
         </div>
       </div>
-
-      <div class="scroll-hint" aria-hidden="true">
-        <i data-lucide="chevron-down"></i>
-      </div>
+      <a class="hero-scroll-cue" href="#stats" aria-label="Scroll to portfolio content"><span></span></a>
     </section>
 
-    <!-- Tech stack (contemporary infinite marquee ribbon) -->
-    <div class="techstack techstack-marquee" aria-label="Tech stack" role="region">
-      <div class="techstack-track">
-        <div class="techstack-group">
-          <span><i data-lucide="layers"></i> Next.js</span>
-          <span><i data-lucide="layout"></i> React</span>
-          <span><i data-lucide="code-2"></i> TypeScript</span>
-          <span><i data-lucide="file-code"></i> JavaScript</span>
-          <span><i data-lucide="database"></i> PostgreSQL</span>
-          <span><i data-lucide="palette"></i> HTML5 / CSS3</span>
-          <span><i data-lucide="flame"></i> Firebase</span>
-          <span><i data-lucide="code-2"></i> Java</span>
-          <span><i data-lucide="network"></i> TCP/IP</span>
-          <span><i data-lucide="shield"></i> VLAN</span>
-          <span><i data-lucide="server"></i> Cisco Packet Tracer</span>
-          <span><i data-lucide="git-branch"></i> Git & GitHub</span>
-          <span><i data-lucide="sparkles"></i> AI Integration</span>
-          <span><i data-lucide="smartphone"></i> PWA</span>
-        </div>
-        <div class="techstack-group" aria-hidden="true">
-          <span><i data-lucide="layers"></i> Next.js</span>
-          <span><i data-lucide="layout"></i> React</span>
-          <span><i data-lucide="code-2"></i> TypeScript</span>
-          <span><i data-lucide="file-code"></i> JavaScript</span>
-          <span><i data-lucide="database"></i> PostgreSQL</span>
-          <span><i data-lucide="palette"></i> HTML5 / CSS3</span>
-          <span><i data-lucide="flame"></i> Firebase</span>
-          <span><i data-lucide="code-2"></i> Java</span>
-          <span><i data-lucide="network"></i> TCP/IP</span>
-          <span><i data-lucide="shield"></i> VLAN</span>
-          <span><i data-lucide="server"></i> Cisco Packet Tracer</span>
-          <span><i data-lucide="git-branch"></i> Git & GitHub</span>
-          <span><i data-lucide="sparkles"></i> AI Integration</span>
-          <span><i data-lucide="smartphone"></i> PWA</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-divider" aria-hidden="true">
-      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="dividerGrad1" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="var(--bg-elev)" stop-opacity="0"/>
-            <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="var(--bg-elev)" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path fill="url(#dividerGrad1)" d="M0,40 C240,70 480,10 720,35 C960,55 1200,15 1440,40 L1440,70 L0,70 Z"/>
-      </svg>
-    </div>
-
-    <section class="stats">
+    <section class="stats" id="stats">
       <div class="container stats-grid">
         <div class="stat reveal-up">
           <div class="stat-icon"><i data-lucide="badge-check"></i></div>
@@ -1072,30 +967,14 @@
     </section>
     <!-- What I Build — cards rendered by cms.js from /api/content ("services").
          The whole section stays hidden while the services array is empty. -->
-    <section class="section alt" id="services" hidden>
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="04" data-i18n="services.eyebrow">// Services</span>
-          <h2 class="section-title" data-i18n="services.title">What I Build</h2>
-          <p class="section-intro" data-i18n="services.intro">
-            The kind of work I take on — from full web applications to focused features.
-          </p>
-        </div>
-        <div class="services-grid" id="services-grid"></div>
-      </div>
-    </section>
+    
 
     <section class="section alt" id="certs">
       <div class="container">
         <div class="section-head reveal-up">
           <span class="eyebrow" data-index="05" data-i18n="certs.eyebrow">// Certifications</span>
           <h2 class="section-title" data-i18n="certs.title">Verified Credentials</h2>
-          <div class="certs-filters" role="tablist" aria-label="Certifications filters">
-            <button type="button" class="cert-filter-btn active" data-filter="all" data-i18n="certs.f_all">All Credentials</button>
-            <button type="button" class="cert-filter-btn" data-filter="ai" data-i18n="certs.f_ai">AI &amp; Generative AI</button>
-            <button type="button" class="cert-filter-btn" data-filter="software" data-i18n="certs.f_sw">Software Engineering</button>
-            <button type="button" class="cert-filter-btn" data-filter="tools" data-i18n="certs.f_tools">Tools &amp; Foundations</button>
-          </div>
+          
         </div>
 
         <div class="certs-grid">
@@ -1340,277 +1219,7 @@
     <!-- Work with me — profile cards rendered by cms.js from /api/content
          ("professional_profiles"). Hidden while the profiles array is empty. -->
     <!-- Work with me — Conversion-focused value proposition & client engagement -->
-    <section class="section alt" id="freelance">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="08" data-i18n="freelance.eyebrow">// Work with me</span>
-          <h2 class="section-title" data-i18n="freelance.title">Solving Real Engineering Challenges</h2>
-          <p class="section-intro" data-i18n="freelance.intro">
-            From technical bottlenecks to scalable production systems — I build dependable web applications, custom APIs, and practical AI integrations tailored to your goals.
-          </p>
-        </div>
-
-        <!-- Problem-Solving Capabilities (3 Pillars) -->
-        <div class="freelance-pillars reveal-up">
-          <article class="freelance-pillar">
-            <div class="pillar-icon">
-              <i data-lucide="shield-check" aria-hidden="true"></i>
-            </div>
-            <div class="pillar-content">
-              <span class="pillar-num">01</span>
-              <h3 data-i18n="freelance.p1_t">Clean Architecture &amp; Scale</h3>
-              <p data-i18n="freelance.p1_d">
-                Structured database design, resilient API endpoints, and clean modular code built to grow with your users without accumulating technical debt.
-              </p>
-            </div>
-          </article>
-
-          <article class="freelance-pillar">
-            <div class="pillar-icon">
-              <i data-lucide="sparkles" aria-hidden="true"></i>
-            </div>
-            <div class="pillar-content">
-              <span class="pillar-num">02</span>
-              <h3 data-i18n="freelance.p2_t">Modern Web &amp; Practical AI</h3>
-              <p data-i18n="freelance.p2_d">
-                Fast, responsive bilingual user experiences (LTR &amp; RTL) integrated with cutting-edge AI models to automate workflows and drive real business outcomes.
-              </p>
-            </div>
-          </article>
-
-          <article class="freelance-pillar">
-            <div class="pillar-icon">
-              <i data-lucide="zap" aria-hidden="true"></i>
-            </div>
-            <div class="pillar-content">
-              <span class="pillar-num">03</span>
-              <h3 data-i18n="freelance.p3_t">Direct Delivery &amp; Reliability</h3>
-              <p data-i18n="freelance.p3_d">
-                Clear milestone updates, rigorously tested deliverables, proactive communication, and dedicated post-launch support with zero guesswork.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <!-- 4-Step Working Process -->
-        <div class="freelance-process reveal-up">
-          <div class="process-head">
-            <span class="process-kicker" data-i18n="freelance.proc_kicker">Process</span>
-            <h3 data-i18n="freelance.proc_title">How We Turn Your Idea Into Reality</h3>
-          </div>
-          <div class="process-steps">
-            <div class="process-step">
-              <span class="step-num">01</span>
-              <h4 data-i18n="freelance.s1_t">Scope &amp; Architecture</h4>
-              <p data-i18n="freelance.s1_d">We analyze requirements, identify technical challenges, and define a clear milestone roadmap.</p>
-            </div>
-            <div class="process-step">
-              <span class="step-num">02</span>
-              <h4 data-i18n="freelance.s2_t">Interactive Prototype</h4>
-              <p data-i18n="freelance.s2_d">Rapid UI scaffolding and data contract alignment so you see and test the vision early.</p>
-            </div>
-            <div class="process-step">
-              <span class="step-num">03</span>
-              <h4 data-i18n="freelance.s3_t">Sprint Build &amp; Testing</h4>
-              <p data-i18n="freelance.s3_d">Production-grade implementation with automated checks, security rules, and performance audits.</p>
-            </div>
-            <div class="process-step">
-              <span class="step-num">04</span>
-              <h4 data-i18n="freelance.s4_t">Deploy &amp; Handover</h4>
-              <p data-i18n="freelance.s4_d">Seamless cloud deployment, documentation, 100% code ownership, and continued support.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Project Planner & Scope Estimator -->
-        <div class="project-planner reveal-up" id="project-planner">
-          <div class="planner-head">
-            <span class="planner-kicker" data-i18n="planner.kicker">// Interactive Scope Estimator</span>
-            <h3 class="planner-title" data-i18n="planner.title">Calculate Your Project Timeline &amp; Architecture</h3>
-            <p class="planner-desc" data-i18n="planner.desc">Select your desired project type, core features, and target schedule to see an estimated sprint roadmap.</p>
-          </div>
-
-          <div class="planner-body">
-            <!-- Step 1: Type -->
-            <div class="planner-group">
-              <label class="planner-label" data-i18n="planner.l_type">1. Project Type</label>
-              <div class="planner-options" role="radiogroup" aria-label="Project Type" id="planner-types">
-                <button type="button" class="planner-chip active" data-type="webapp" data-time="3–4 Weeks" data-stack="React · Tailwind · Node/Supabase" aria-checked="true">
-                  <i data-lucide="layout" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_webapp">Full-Stack Web App</span>
-                </button>
-                <button type="button" class="planner-chip" data-type="ai" data-time="2–3 Weeks" data-stack="Python / Node · LLM API · Vector DB" aria-checked="false">
-                  <i data-lucide="sparkles" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_ai">AI Agent / Workflow</span>
-                </button>
-                <button type="button" class="planner-chip" data-type="landing" data-time="1–2 Weeks" data-stack="Semantic HTML5 / React · CSS3 · High-SEO" aria-checked="false">
-                  <i data-lucide="globe" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_landing">Modern Landing / Corporate</span>
-                </button>
-                <button type="button" class="planner-chip" data-type="api" data-time="2–3 Weeks" data-stack="PostgreSQL · REST/GraphQL API · Auth" aria-checked="false">
-                  <i data-lucide="database" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_api">Backend API &amp; Database</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 2: Capabilities / Add-ons -->
-            <div class="planner-group">
-              <label class="planner-label" data-i18n="planner.l_caps">2. Key Requirements</label>
-              <div class="planner-options" role="group" aria-label="Key Requirements" id="planner-caps">
-                <button type="button" class="planner-chip toggle-chip active" data-cap="bilingual" aria-pressed="true">
-                  <i data-lucide="languages" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_bilingual">Bilingual AR/EN &amp; RTL</span>
-                </button>
-                <button type="button" class="planner-chip toggle-chip active" data-cap="dashboard" aria-pressed="true">
-                  <i data-lucide="sliders" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_dashboard">Custom Admin / CMS</span>
-                </button>
-                <button type="button" class="planner-chip toggle-chip" data-cap="auth" aria-pressed="false">
-                  <i data-lucide="shield-check" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_auth">Auth &amp; User Roles</span>
-                </button>
-                <button type="button" class="planner-chip toggle-chip" data-cap="speed" aria-pressed="false">
-                  <i data-lucide="gauge" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_speed">95+ Lighthouse Performance</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 3: Speed / Urgency -->
-            <div class="planner-group">
-              <label class="planner-label" data-i18n="planner.l_speed">3. Target Pace</label>
-              <div class="planner-options" role="radiogroup" aria-label="Pace" id="planner-pace">
-                <button type="button" class="planner-chip active" data-pace="standard" data-pace-label="Standard Agile Sprints" aria-checked="true">
-                  <i data-lucide="calendar" aria-hidden="true"></i>
-                  <span data-i18n="planner.p_std">Standard Sprints (2–4 wks)</span>
-                </button>
-                <button type="button" class="planner-chip" data-pace="fast" data-pace-label="Fast-Track MVP Sprint" aria-checked="false">
-                  <i data-lucide="zap" aria-hidden="true"></i>
-                  <span data-i18n="planner.p_fast">Fast-Track MVP (1–2 wks)</span>
-                </button>
-                <button type="button" class="planner-chip" data-pace="flexible" data-pace-label="Milestone-Based Roadmap" aria-checked="false">
-                  <i data-lucide="clock" aria-hidden="true"></i>
-                  <span data-i18n="planner.p_flex">Phased Roadmap (4+ wks)</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Output Result Summary Box -->
-            <div class="planner-result">
-              <div class="planner-result-main">
-                <div class="result-metric">
-                  <span class="metric-label" data-i18n="planner.res_est">Estimated Sprint</span>
-                  <span class="metric-val" id="planner-est-time">3–4 Weeks</span>
-                </div>
-                <div class="result-metric">
-                  <span class="metric-label" data-i18n="planner.res_stack">Recommended Stack</span>
-                  <span class="metric-val stack-val" id="planner-est-stack">React · Tailwind · Node/Supabase</span>
-                </div>
-              </div>
-              <div class="planner-deliverables">
-                <span class="deliv-item"><i data-lucide="check" aria-hidden="true"></i> <span data-i18n="planner.deliv1">100% Code Ownership</span></span>
-                <span class="deliv-item"><i data-lucide="check" aria-hidden="true"></i> <span data-i18n="planner.deliv2">Automated Tests</span></span>
-                <span class="deliv-item"><i data-lucide="check" aria-hidden="true"></i> <span data-i18n="planner.deliv3">Live Milestone Demos</span></span>
-              </div>
-              <div class="planner-actions">
-                <button type="button" class="btn btn-primary" id="planner-proceed-btn">
-                  <i data-lucide="arrow-right" aria-hidden="true"></i>
-                  <span data-i18n="planner.proceed">Proceed With This Scope</span>
-                </button>
-                <button type="button" class="btn btn-ghost" id="planner-reset-btn" data-i18n="planner.reset">Reset</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Direct CTA & Guarantees Box -->
-        <div class="freelance-cta-banner reveal-up">
-          <div class="cta-banner-content">
-            <h3 data-i18n="freelance.cta_h">Have a project or problem to solve?</h3>
-            <p data-i18n="freelance.cta_p">Let's discuss how we can build it together with high precision and fast turnaround.</p>
-            <div class="cta-banner-actions">
-              <a href="#contact" class="btn btn-primary" data-i18n="freelance.cta_btn">
-                <i data-lucide="message-square" aria-hidden="true"></i>
-                <span>Discuss Your Project</span>
-              </a>
-              <a href="https://wa.me/972594165609?text=Hello%20Abdullah%2C%20I%20have%20a%20project%20inquiry" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="freelance.cta_wa">
-                <i data-lucide="message-circle" aria-hidden="true"></i>
-                <span>WhatsApp Message</span>
-              </a>
-            </div>
-          </div>
-          <div class="cta-banner-badges">
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g1">100% Code Ownership</span>
-            </div>
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g2">Clean Architecture &amp; Tests</span>
-            </div>
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g3">Responsive &amp; Bilingual (AR/EN)</span>
-            </div>
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g4">Post-Launch Support</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Client FAQ Accordion -->
-        <div class="freelance-faq reveal-up">
-          <div class="faq-head">
-            <span class="faq-kicker" data-i18n="faq.kicker">// Client FAQ</span>
-            <h3 class="faq-title" data-i18n="faq.title">Frequently Asked Questions</h3>
-            <p class="faq-desc" data-i18n="faq.desc">Straightforward answers about collaboration, code ownership, and delivery guarantees.</p>
-          </div>
-          <div class="faq-accordion" id="freelance-faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
-                <span class="faq-q-text" data-i18n="faq.q1">How do we communicate and track sprint progress?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-1" class="faq-answer" hidden>
-                <p data-i18n="faq.a1">We work in agile sprints with scheduled milestone reviews and live staging preview links. Direct communication happens via WhatsApp, Slack, or Email with guaranteed sub-24h response times.</p>
-              </div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
-                <span class="faq-q-text" data-i18n="faq.q2">Who owns the code and intellectual property?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-2" class="faq-answer" hidden>
-                <p data-i18n="faq.a2">You own 100% of all intellectual property, source repositories, documentation, and database configurations. No lock-in, no hidden proprietary licenses.</p>
-              </div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
-                <span class="faq-q-text" data-i18n="faq.q3">How do you ensure high quality, security, and performance?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-3" class="faq-answer" hidden>
-                <p data-i18n="faq.a3">Every deliverable is backed by automated test suites, WCAG AA accessibility compliance, strict input validation, and Lighthouse 95+ performance optimization.</p>
-              </div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
-                <span class="faq-q-text" data-i18n="faq.q4">What support is included after the project is launched?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-4" class="faq-answer" hidden>
-                <p data-i18n="faq.a4">Every launch includes a dedicated warranty period for bug fixes and adjustments, along with full deployment documentation and flexible ongoing maintenance arrangements.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Professional Platform Profiles (dynamic from CMS) -->
-        <div class="profiles-grid" id="profiles-grid"></div>
-      </div>
-    </section>
+    
 
     <section class="section" id="contact">
       <div class="container contact-grid">
@@ -1784,7 +1393,7 @@
           <h3 id="cert-modal-title">Certificate</h3>
           <p id="cert-modal-org" class="cert-modal-org"></p>
         </div>
-        <a class="btn btn-sm btn-outline" id="cert-modal-download" href="#" download>
+        <a class="btn btn-sm btn-outline" id="cert-modal-download" download>
           <i data-lucide="download"></i> <span data-i18n="certs.download">Download</span>
         </a>
       </div>
