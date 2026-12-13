@@ -404,60 +404,70 @@
       <div class="container">
         <div class="section-head reveal-up">
           <span class="eyebrow" data-index="01" data-i18n="about.eyebrow">// About</span>
-          <h2 class="section-title" data-i18n="about.title">Who am I?</h2>
+          <h2 class="section-title" data-i18n="about.title">A little about me</h2>
         </div>
 
-        <div class="about-grid">
-          <div class="about-text reveal-left">
-            <p data-i18n="about.p1">
-              I'm Abdullah Al-Ghoul, a Computer Science student who believes technology is one of the most powerful tools for solving real-world problems. I enjoy learning, experimenting, and building practical solutions that combine logic, creativity, and innovation.
-            </p>
-            <p data-i18n="about.p2">
-              My interests span software engineering, networking, cybersecurity, and artificial intelligence. I constantly seek opportunities to improve my skills, explore new concepts, and contribute to meaningful technical projects.
-            </p>
-            <p data-i18n="about.p3">
-              My long-term goal is to become a highly skilled Software Engineer with strong foundations in networking, cybersecurity, and modern software development practices.
-            </p>
+        <div class="about-grid about-grid-redesign">
+          <figure class="about-visual reveal-left">
+            <div class="about-photo-frame">
+              <img src="assets/profile-600.jpg" alt="Abdullah AL-Ghoul" width="600" height="600" loading="lazy" decoding="async">
+              <span class="about-photo-orbit" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              <span class="about-visual-kicker">PROFILE / 01</span>
+              <h3>Abdullah AL-Ghoul</h3>
+              <p data-i18n="profile.role">Full-Stack Developer</p>
+            </figcaption>
+          </figure>
 
-            <div class="strengths reveal-up">
-              <span class="chip"><i data-lucide="brain"></i> <span data-i18n="about.s1">Problem Solving</span></span>
-              <span class="chip"><i data-lucide="users"></i> <span data-i18n="about.s2">Teamwork</span></span>
-              <span class="chip"><i data-lucide="message-circle"></i> <span data-i18n="about.s3">Communication</span></span>
-              <span class="chip"><i data-lucide="book-open"></i> <span data-i18n="about.s4">Self-Learning</span></span>
-              <span class="chip"><i data-lucide="lightbulb"></i> <span data-i18n="about.s5">Critical Thinking</span></span>
-              <span class="chip"><i data-lucide="mic"></i> <span data-i18n="about.s6">Public Speaking</span></span>
+          <div class="about-text reveal-up">
+            <p data-i18n="about.p1">I'm a Computer Science student at Al-Azhar University, focused on building thoughtful web experiences. I enjoy turning ideas into practical products, learning how software systems fit together, and solving real technical problems.</p>
+            <p data-i18n="about.p2">I'm strengthening my front-end foundations while exploring AI engineering in parallel. My next step is expanding into backend development and full-stack systems, with an emphasis on usability, clear architecture, and reliable integrations.</p>
+
+            <div class="strengths reveal-up" aria-label="Personal strengths">
+              <span class="chip"><i data-lucide="brain" aria-hidden="true"></i><span data-i18n="about.s1">Problem Solving</span></span>
+              <span class="chip"><i data-lucide="users" aria-hidden="true"></i><span data-i18n="about.s2">Teamwork</span></span>
+              <span class="chip"><i data-lucide="book-open" aria-hidden="true"></i><span data-i18n="about.s4">Self-Learning</span></span>
+              <span class="chip"><i data-lucide="lightbulb" aria-hidden="true"></i><span data-i18n="about.s5">Critical Thinking</span></span>
             </div>
           </div>
 
-          <aside class="about-card reveal-right">
+          <aside class="about-card reveal-right" aria-label="Personal and academic details">
             <div class="info-row">
-              <i data-lucide="graduation-cap"></i>
+              <i data-lucide="graduation-cap" aria-hidden="true"></i>
               <div>
                 <div class="info-label" data-i18n="about.edu">Education</div>
                 <div class="info-value" data-i18n="about.school">B.Sc. Computer Science · Al-Azhar University</div>
-                <div class="info-sub" data-i18n="about.year">2023 – 2027/2028 (expected)</div>
+                <div class="info-sub" data-i18n="about.year">2023–2028 · Expected</div>
               </div>
             </div>
             <div class="info-row">
-              <i data-lucide="map-pin"></i>
+              <i data-lucide="award" aria-hidden="true"></i>
+              <div>
+                <div class="info-label" data-i18n="about.gpa">Academic GPA</div>
+                <div class="info-value">3.68 / 4.00</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
               <div>
                 <div class="info-label" data-i18n="about.loc">Location</div>
                 <div class="info-value" data-i18n="about.city">Gaza, Palestine</div>
               </div>
             </div>
             <div class="info-row">
-              <i data-lucide="languages"></i>
+              <i data-lucide="languages" aria-hidden="true"></i>
               <div>
                 <div class="info-label" data-i18n="about.langs">Languages</div>
                 <div class="info-value" data-i18n="about.ar">Arabic — Native</div>
-                <div class="info-value" data-i18n="about.en">English — Professional</div>
+                <div class="info-value" data-i18n="about.en">English — B2 (Upper-intermediate)</div>
               </div>
             </div>
             <div class="info-row">
-              <i data-lucide="heart"></i>
+              <i data-lucide="layers" aria-hidden="true"></i>
               <div>
-                <div class="info-label" data-i18n="about.focus">Focus Areas</div>
-                <div class="info-value" data-i18n="about.focusv">Software · Networks · Security · AI</div>
+                <div class="info-label" data-i18n="about.focus">Current Focus</div>
+                <div class="info-value" data-i18n="about.focusv">Frontend · Full-Stack · AI Engineering</div>
               </div>
             </div>
           </aside>
@@ -469,109 +479,81 @@
       <div class="container">
         <div class="section-head reveal-up">
           <span class="eyebrow" data-index="02" data-i18n="skills.eyebrow">// Skills</span>
-          <h2 class="section-title" data-i18n="skills.title">Tech Stack</h2>
+          <h2 class="section-title" data-i18n="skills.title">Technologies &amp; Tools</h2>
+          <p class="section-intro" data-i18n="skills.intro">A practical toolkit shaped by projects, coursework, and continuous learning.</p>
         </div>
 
-        <div class="skills-grid">
+        <div class="skills-grid skills-grid-redesign">
           <article class="skill-card reveal-scale">
             <div class="skill-head">
-              <i data-lucide="code-2" aria-hidden="true"></i>
-              <h3 data-i18n="skills.prog">Programming</h3>
-              <span class="skill-meta" data-i18n="skills.meta.prog">4 technologies</span>
+              <i data-lucide="panels-top-left" aria-hidden="true"></i>
+              <h3 data-i18n="skills.frontend">Frontend Engineering</h3>
             </div>
-            <ul class="skill-list">
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Java</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">JavaScript</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="4">
-                <span class="skill-name">HTML5 / CSS3</span>
-                <span class="skill-tier" aria-label="Expert" data-i18n-aria="tier.expert">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">C</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
+            <ul class="skill-list" aria-label="Frontend technologies">
+              <li class="skill-row"><span class="skill-name">HTML5</span></li>
+              <li class="skill-row"><span class="skill-name">CSS3</span></li>
+              <li class="skill-row"><span class="skill-name">JavaScript</span></li>
+              <li class="skill-row"><span class="skill-name">React</span></li>
+              <li class="skill-row"><span class="skill-name">Vite</span></li>
+              <li class="skill-row"><span class="skill-name">Tailwind CSS</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal-scale">
+            <div class="skill-head">
+              <i data-lucide="server" aria-hidden="true"></i>
+              <h3 data-i18n="skills.backend">Backend &amp; Data</h3>
+            </div>
+            <ul class="skill-list" aria-label="Backend and data technologies">
+              <li class="skill-row"><span class="skill-name">Python</span></li>
+              <li class="skill-row"><span class="skill-name">Node.js</span></li>
+              <li class="skill-row"><span class="skill-name">REST APIs</span></li>
+              <li class="skill-row"><span class="skill-name">Supabase</span></li>
+              <li class="skill-row"><span class="skill-name">PostgreSQL</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal-scale">
+            <div class="skill-head">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <h3 data-i18n="skills.ai">AI &amp; Integrations</h3>
+            </div>
+            <ul class="skill-list" aria-label="AI integration tools">
+              <li class="skill-row"><span class="skill-name">Gemini API</span></li>
+              <li class="skill-row"><span class="skill-name">OpenAI API</span></li>
+              <li class="skill-row"><span class="skill-name">Claude API</span></li>
+              <li class="skill-row"><span class="skill-name">Prompt Design</span></li>
+              <li class="skill-row"><span class="skill-name">AI Workflows</span></li>
             </ul>
           </article>
 
           <article class="skill-card reveal-scale">
             <div class="skill-head">
               <i data-lucide="network" aria-hidden="true"></i>
-              <h3 data-i18n="skills.net">Networking &amp; Infra</h3>
-              <span class="skill-meta" data-i18n="skills.meta.net">4 areas</span>
+              <h3 data-i18n="skills.networks">Networks &amp; Systems</h3>
             </div>
-            <ul class="skill-list">
-              <li class="skill-row" data-tier="4">
-                <span class="skill-name">TCP/IP &amp; Subnetting</span>
-                <span class="skill-tier" aria-label="Expert" data-i18n-aria="tier.expert">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">VLAN &amp; Routing</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">DHCP / DNS / NAT</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Cisco Packet Tracer</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
+            <ul class="skill-list" aria-label="Networking and systems skills">
+              <li class="skill-row"><span class="skill-name">TCP/IP &amp; Subnetting</span></li>
+              <li class="skill-row"><span class="skill-name">VLAN &amp; Routing</span></li>
+              <li class="skill-row"><span class="skill-name">DHCP / DNS / NAT</span></li>
+              <li class="skill-row"><span class="skill-name">MikroTik</span></li>
+              <li class="skill-row"><span class="skill-name">TP-Link</span></li>
+              <li class="skill-row"><span class="skill-name">Windows Support</span></li>
             </ul>
           </article>
 
           <article class="skill-card reveal-scale">
             <div class="skill-head">
               <i data-lucide="wrench" aria-hidden="true"></i>
-              <h3 data-i18n="skills.tools">Tools &amp; Platforms</h3>
-              <span class="skill-meta" data-i18n="skills.meta.tools">4 tools</span>
+              <h3 data-i18n="skills.tools">Software &amp; Developer Tools</h3>
             </div>
-            <ul class="skill-list">
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Git &amp; GitHub</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="4">
-                <span class="skill-name">AI Tools &amp; Prompting</span>
-                <span class="skill-tier" aria-label="Expert" data-i18n-aria="tier.expert">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Windows</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="2">
-                <span class="skill-name">Linux (basics)</span>
-                <span class="skill-tier" aria-label="Intermediate" data-i18n-aria="tier.intermediate">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
+            <ul class="skill-list" aria-label="Software and developer tools">
+              <li class="skill-row"><span class="skill-name">Java · OOP</span></li>
+              <li class="skill-row"><span class="skill-name">C</span></li>
+              <li class="skill-row"><span class="skill-name">Git</span></li>
+              <li class="skill-row"><span class="skill-name">GitHub</span></li>
+              <li class="skill-row"><span class="skill-name">Vercel</span></li>
+              <li class="skill-row"><span class="skill-name">VS Code</span></li>
             </ul>
           </article>
         </div>
@@ -972,7 +954,7 @@
     <section class="section alt" id="certs">
       <div class="container">
         <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="05" data-i18n="certs.eyebrow">// Certifications</span>
+          <span class="eyebrow" data-index="04" data-i18n="certs.eyebrow">// Certifications</span>
           <h2 class="section-title" data-i18n="certs.title">Verified Credentials</h2>
           
         </div>
@@ -1073,7 +1055,7 @@
     <section class="section" id="experience">
       <div class="container">
         <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="06" data-i18n="exp.eyebrow">// Experience</span>
+          <span class="eyebrow" data-index="05" data-i18n="exp.eyebrow">// Experience</span>
           <h2 class="section-title" data-i18n="exp.title">Experience &amp; Milestones</h2>
         </div>
 
@@ -1160,7 +1142,7 @@
     <section class="section alt" id="feedback">
       <div class="container">
         <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="07" data-i18n="test.eyebrow">// Feedback</span>
+          <span class="eyebrow" data-index="06" data-i18n="test.eyebrow">// Feedback</span>
           <h2 class="section-title" data-i18n="test.title">Recommendations</h2>
         </div>
 
@@ -1224,7 +1206,7 @@
     <section class="section" id="contact">
       <div class="container contact-grid">
         <div class="contact-info reveal-left">
-          <span class="eyebrow" data-index="09" data-i18n="contact.eyebrow">// Contact</span>
+          <span class="eyebrow" data-index="07" data-i18n="contact.eyebrow">// Contact</span>
           <h2 class="section-title" data-i18n="contact.title">Let's Connect</h2>
           <p data-i18n="contact.desc">
             Have an opportunity, scholarship, or a project to discuss? I'd love to hear from you.
@@ -1449,11 +1431,6 @@
   </div>
 
   <!-- ====== Floating WhatsApp contact (V3.4) ====== -->
-  <a class="whatsapp-fab" id="whatsapp-fab" href="https://wa.me/970592127061?text=Hi%20Abdullah%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-i18n-aria="whatsapp.aria" aria-label="Chat with me on WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="whatsapp-fab-label" aria-hidden="true" data-i18n="whatsapp.label">Let's Talk</span>
-  </a>
-
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
     <i data-lucide="arrow-up"></i>
   </button>
