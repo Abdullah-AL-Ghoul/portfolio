@@ -157,26 +157,57 @@
     if (p.slug) article.setAttribute('data-slug', p.slug);
     if (p.category) article.setAttribute('data-category', p.category);
 
+    var title = (lang === 'ar' ? (p.title_ar || p.title_en) : p.title_en) || p.title_en || key;
+    var summaryText = (lang === 'ar' ? (p.summary_ar || p.summary_en) : p.summary_en) || '';
+    var stack = Array.isArray(p.stack) ? p.stack : [];
+
     var showcase = document.createElement('div');
     showcase.className = 'showcase-card';
     var previewLabel = document.createElement('div');
     previewLabel.className = 'showcase-header';
-    previewLabel.setAttribute('data-i18n', 'proj.preview');
-    previewLabel.textContent = lang === 'ar' ? 'استعراض المشروع' : 'PROJECT SHOWCASE';
+    var previewTitle = document.createElement('span');
+    previewTitle.textContent = title;
+    var projectLabel = document.createElement('span');
+    projectLabel.className = 'showcase-label';
+    projectLabel.textContent = lang === 'ar' ? 'مشروع' : 'PROJECT';
+    previewLabel.appendChild(previewTitle);
+    previewLabel.appendChild(projectLabel);
     showcase.appendChild(previewLabel);
 
-    var showcaseContent = document.createElement('div');
-    showcaseContent.className = 'showcase-content';
+    var content = document.createElement('div');
+    content.className = 'showcase-content';
+    var features = document.createElement('div');
+    features.className = 'text-features';
+    var displayTitle = document.createElement('h1');
+    displayTitle.textContent = title;
+    features.appendChild(displayTitle);
+    var featureHeading = document.createElement('h4');
+    featureHeading.className = 'feature-title';
+    featureHeading.textContent = lang === 'ar' ? 'أبرز المميزات' : 'HIGHLIGHTS';
+    features.appendChild(featureHeading);
+    var list = document.createElement('ul');
+    stack.slice(0, 3).forEach(function (item) {
+      var li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+    if (!list.children.length && summaryText) {
+      var li = document.createElement('li');
+      li.textContent = summaryText;
+      list.appendChild(li);
+    }
+    features.appendChild(list);
+    content.appendChild(features);
+
     var gallery = document.createElement('div');
     gallery.className = 'image-gallery';
     gallery.appendChild(buildCover(p, lang));
-    showcaseContent.appendChild(gallery);
-    showcase.appendChild(showcaseContent);
+    content.appendChild(gallery);
+    showcase.appendChild(content);
     article.appendChild(showcase);
 
     var body = document.createElement('div');
     body.className = 'project-body details-column';
-
     var status = document.createElement('div');
     status.className = 'project-status-row';
     var tag = document.createElement('div');
@@ -186,17 +217,20 @@
     body.appendChild(status);
 
     var h3 = document.createElement('h3');
-    h3.textContent = (lang === 'ar' ? (p.title_ar || p.title_en) : p.title_en) || p.title_en || key;
+    h3.textContent = title;
     body.appendChild(h3);
 
+    var description = document.createElement('div');
+    description.className = 'description-box glass-card';
     var summary = document.createElement('p');
-    summary.textContent = (lang === 'ar' ? (p.summary_ar || p.summary_en) : p.summary_en) || '';
-    body.appendChild(summary);
+    summary.textContent = summaryText;
+    description.appendChild(summary);
+    body.appendChild(description);
 
-    if (Array.isArray(p.stack) && p.stack.length) {
+    if (stack.length) {
       var tags = document.createElement('div');
       tags.className = 'project-tags';
-      p.stack.forEach(function (t) {
+      stack.forEach(function (t) {
         var span = document.createElement('span');
         span.textContent = t;
         tags.appendChild(span);
@@ -221,7 +255,6 @@
       a.appendChild(al);
       links.appendChild(a);
     }
-
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-sm btn-ghost';
@@ -235,7 +268,6 @@
     btn.appendChild(bl);
     links.appendChild(btn);
     body.appendChild(links);
-
     article.appendChild(body);
     return article;
   }
