@@ -23,8 +23,8 @@ insert into public.about_profile (id, data) values (1, '{
     "status": {"en": "Open to opportunities", "ar": "متاح للفرص"},
     "greet": {"en": "Hi, I''m", "ar": "مرحبًا، أنا"},
     "role": {"en": "Computer Science Student", "ar": "طالب علوم حاسوب"},
-    "desc": {"en": "CS student at Al-Azhar University, passionate about software engineering, networking, cybersecurity, and emerging technologies. I build practical solutions and never stop learning.",
-             "ar": "طالب علوم حاسوب في جامعة الأزهر، شغوف بهندسة البرمجيات والشبكات والتقنيات الناشئة. أبني حلولًا عملية ولا أتوقف عن التعلم."},
+    "desc": {"en": "Computer Science student at Al-Azhar University, focused on front-end engineering, full-stack development, and practical AI integrations.",
+             "ar": "طالب علوم حاسوب في جامعة الأزهر، أركز على هندسة الواجهات الأمامية وتطوير Full-Stack وتكاملات الذكاء الاصطناعي العملية."},
     "location": {"en": "Gaza, Palestine", "ar": "غزة، فلسطين"},
     "university": "Al-Azhar University",
     "email": "abdallhalghoul200@gmail.com",
@@ -34,10 +34,10 @@ insert into public.about_profile (id, data) values (1, '{
     "cta3": {"en": "Download CV", "ar": "تحميل السيرة"}
   },
   "paragraphs": [
-    {"en": "I''m Abdullah Al-Ghoul, a Computer Science student who believes technology is one of the most powerful tools for solving real-world problems. I enjoy learning, experimenting, and building practical solutions that combine logic, creativity, and innovation.",
-     "ar": "أنا عبدالله الغول، طالب علوم حاسوب أؤمن بأن التكنولوجيا من أقوى الأدوات لحل المشكلات الواقعية. أستمتع بالتعلم والتجريب وبناء حلول عملية تجمع بين المنطق والإبداع والابتكار."},
-    {"en": "My interests span software engineering, networking, cybersecurity, and artificial intelligence. I constantly seek opportunities to improve my skills, explore new concepts, and contribute to meaningful technical projects.",
-     "ar": "تمتد اهتماماتي عبر هندسة البرمجيات والشبكات والأمن السيبراني والذكاء الاصطناعي. أسعى باستمرار لتحسين مهاراتي واستكشاف مفاهيم جديدة والمساهمة في مشاريع تقنية ذات أثر."},
+    {"en": "I''m a Computer Science student at Al-Azhar University, focused on building thoughtful web experiences. I enjoy turning ideas into practical products, learning how software systems fit together, and solving real technical problems.",
+     "ar": "أنا طالب علوم حاسوب في جامعة الأزهر، أركز على بناء تجارب ويب عملية ومدروسة. أستمتع بتحويل الأفكار إلى منتجات قابلة للاستخدام، وفهم ترابط الأنظمة البرمجية، وحل المشكلات التقنية."},
+    {"en": "I''m strengthening my front-end foundations while exploring AI engineering in parallel. My next step is expanding into backend development and full-stack systems, with an emphasis on usability, clear architecture, and reliable integrations.",
+     "ar": "أعمل حاليًا على تقوية أساسياتي في تطوير الواجهات الأمامية بالتوازي مع تعلّم هندسة الذكاء الاصطناعي. وخطوتي التالية هي التوسع في تطوير الواجهات الخلفية وبناء أنظمة Full-Stack مع الاهتمام بسهولة الاستخدام ووضوح البنية وموثوقية التكاملات."},
     {"en": "My long-term goal is to become a highly skilled Software Engineer with strong foundations in networking, cybersecurity, and modern software development practices.",
      "ar": "هدفي على المدى البعيد أن أصبح مهندس برمجيات متمكنًا بأساسيات قوية في الشبكات والأمن السيبراني وممارسات تطوير البرمجيات الحديثة."}
   ],
@@ -49,15 +49,15 @@ insert into public.about_profile (id, data) values (1, '{
     {"en": "Critical Thinking", "ar": "التفكير النقدي"},
     {"en": "Public Speaking", "ar": "التحدث أمام الجمهور"}
   ],
-  "education": {"degree": {"en": "B.Sc. Computer Science · Al-Azhar University", "ar": "بكالوريوس علوم الحاسوب · جامعة الأزهر"}, "period": {"en": "2023 – 2027/2028 (expected)", "ar": "2023 – 2027/2028 (متوقع)"}},
+  "education": {"degree": {"en": "B.Sc. Computer Science · Al-Azhar University", "ar": "بكالوريوس علوم الحاسوب · جامعة الأزهر"}, "period": {"en": "2023–2028 · Expected", "ar": "2023–2028 · متوقع"}},
   "location": {"en": "Gaza, Palestine", "ar": "غزة، فلسطين"},
   "languages": [
     {"en": "Arabic — Native", "ar": "العربية — لغة أم"},
-    {"en": "English — Professional", "ar": "الإنجليزية — مستوى مهني"}
+    {"en": "English — Upper-intermediate (B2)", "ar": "الإنجليزية — فوق المتوسط (B2)"}
   ],
-  "focus": {"en": "Software · Networks · Security · AI", "ar": "برمجيات · شبكات · أمن · ذكاء اصطناعي"},
+  "focus": {"en": "Frontend Engineering · Full-Stack Development · AI Engineering", "ar": "هندسة الواجهات · تطوير Full-Stack · هندسة الذكاء الاصطناعي"},
   "contact_desc": {"en": "Have an opportunity, scholarship, or a project to discuss? I''d love to hear from you.", "ar": "عندك فرصة أو منحة دراسية أو مشروع تحب تناقشه؟ يسعدني أسمع منك."},
-  "availability": {"en": "Replies within 24 hours", "ar": "أرد خلال 24 ساعة"}
+  "availability": {"en": "Open to professional opportunities", "ar": "متاح للفرص المهنية والتعاون"}
 }'::jsonb)
 on conflict (id) do nothing;
 
