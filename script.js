@@ -53,9 +53,9 @@
   'use strict';
 
   // ============== Constants ==============
-  const THEME_ICONS = { dark: 'moon', gold: 'sparkles', light: 'sun', cyberpunk: 'zap', forest: 'tree-pine', sunset: 'sunset' };
-  const THEME_COLORS = { dark: '#08090a', gold: '#101318', light: '#f4f5f9', cyberpunk: '#0a0014', forest: '#0b1410', sunset: '#160c08' };
-  const THEME_ORDER = ['gold', 'dark', 'light', 'cyberpunk', 'forest', 'sunset'];
+  const THEME_ICONS = { dark: 'moon', light: 'sun' };
+  const THEME_COLORS = { dark: '#08090a', light: '#f4f5f9' };
+  const THEME_ORDER = ['dark', 'light'];
   const SCROLL_THRESHOLD = 600;
   const NAV_SCROLL_THRESHOLD = 10;
   const STAGGER_DELAY_MS = 150;
@@ -455,11 +455,7 @@
 
       'theme.label': 'Theme',
       'theme.dark': 'Dark',
-      'theme.gold': 'Gold',
       'theme.light': 'Light',
-      'theme.cyberpunk': 'Cyberpunk',
-      'theme.forest': 'Forest',
-      'theme.sunset': 'Sunset',
 
     },
 
@@ -805,11 +801,7 @@
 
       'theme.label': 'المظهر',
       'theme.dark': 'داكن',
-      'theme.gold': 'ذهبي',
       'theme.light': 'فاتح',
-      'theme.cyberpunk': 'سايبربانك',
-      'theme.forest': 'غابة',
-      'theme.sunset': 'غروب',
 
     }
   };
@@ -820,7 +812,7 @@
     if (saved && THEME_ORDER.includes(saved)) return saved;
     const docTheme = document.documentElement.getAttribute('data-theme');
     if (docTheme && THEME_ORDER.includes(docTheme)) return docTheme;
-    return 'gold';
+    return 'dark';
   };
 
   const state = {
@@ -937,7 +929,7 @@
   /**
    * Applies the selected theme to the page.
    * Updates the data-theme attribute, icon, and persists to localStorage.
-   * @param {string} theme - Theme name ('dark' | 'light' | 'cyberpunk' | 'forest' | 'sunset')
+   * @param {string} theme - Theme name ('dark' | 'light')
    * @returns {void}
    */
   function applyTheme(theme) {
