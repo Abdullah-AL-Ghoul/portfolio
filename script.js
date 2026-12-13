@@ -317,10 +317,6 @@
       'proj.p8d': 'Full-stack luxury e-commerce platform built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL (Prisma 7), Stripe checkout with webhook idempotency, server-authoritative cart pricing, and role-based admin dashboard.',
 
       'proj.intro': 'Production-grade web applications, full-stack systems, and engineering case studies built with modern architecture and strict performance standards.',
-      'proj.f_all': 'All Projects',
-      'proj.f_fullstack': 'Full-Stack & Web',
-      'proj.f_network': 'Networking & Cloud',
-      'proj.f_software': 'Software & Systems',
       'proj.open_live': 'Open Live Site',
       'proj.open_store': 'Open Live Store',
       'proj.tier_fullstack': 'Flagship Full-Stack',
@@ -335,12 +331,6 @@
       'proj.peek_code': 'Architecture',
       'proj.copy_code': 'Copy',
       'proj.code_copied': 'Copied!',
-      'proj.search_label': 'Search projects by name, technology, or keywords',
-      'proj.search_placeholder': 'Search projects (e.g. Next.js, AI, Stripe, Python)...',
-      'proj.clear_search': 'Clear search',
-      'proj.empty_title': 'No projects match your search',
-      'proj.empty_desc': 'Try searching for another technology or reset your active filters.',
-      'proj.reset_filters': 'Reset Filters',
 
       'nav.recruiter': 'Recruiter Snapshot',
       'nav.recruiter_title': 'Toggle recruiter summary view',
@@ -677,10 +667,6 @@
       'proj.p8d': 'منصة تجارة إلكترونية متكاملة للمنتجات الفاخرة مبنية بـ Next.js 16 و React 19 و TypeScript و PostgreSQL عبر Prisma 7، مزودة ببوابة دفع Stripe بنظام التحقق والتفويض، وحساب أسعار صارم من الخادم، ولوحة تحكم إدارية متعددة الصلاحيات.',
 
       'proj.intro': 'تطبيقات ويب متكاملة، وأنظمة هندسية موزعة، ودراسات حالة مبنية بمعماريات حديثة ومعايير أداء صارمة.',
-      'proj.f_all': 'جميع المشاريع',
-      'proj.f_fullstack': 'تطبيقات الويب و Full-Stack',
-      'proj.f_network': 'الشبكات والسحابة',
-      'proj.f_software': 'البرمجيات والأنظمة',
       'proj.open_live': 'زيارة الموقع المباشر',
       'proj.open_store': 'زيارة المتجر المباشر',
       'proj.tier_fullstack': 'مشروع رئيسي متكامل',
@@ -695,12 +681,6 @@
       'proj.peek_code': 'المعمارية البرمجية',
       'proj.copy_code': 'نسخ',
       'proj.code_copied': 'تم النسخ!',
-      'proj.search_label': 'ابحث في المشاريع بالاسم، التقنية، أو الكلمات المفتاحية',
-      'proj.search_placeholder': 'ابحث في المشاريع (مثل Next.js، الذكاء الاصطناعي، Stripe، Python)...',
-      'proj.clear_search': 'مسح البحث',
-      'proj.empty_title': 'لا توجد مشاريع تطابق بحثك',
-      'proj.empty_desc': 'جرب البحث عن تقنية أخرى أو أعد ضبط تصنيفات التصفية.',
-      'proj.reset_filters': 'إعادة ضبط التصفية',
 
       'nav.recruiter': 'نظرة سريعة للمسؤولين',
       'nav.recruiter_title': 'تبديل وضع ملخص التوظيف',
@@ -1931,101 +1911,6 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !modal.hidden) close();
     });
-  }
-
-  // ============== Project Filters & Live Search ==============
-
-  function setupProjectFilters() {
-    const filterBtns = $$('.project-filter-btn');
-    const searchInput = $('#project-search-input');
-    const clearBtn = $('#project-search-clear');
-    const emptyState = $('#projects-empty');
-    const resetBtn = $('#projects-reset-filters');
-    const cards = () => $$('.projects-grid .project-card');
-
-    if (!filterBtns.length && !searchInput) return;
-
-    let activeFilter = 'all';
-    let searchQuery = '';
-
-    function applyFilterAndSearch() {
-      const q = (searchQuery || '').trim().toLowerCase();
-      let visibleCount = 0;
-
-      cards().forEach((card) => {
-        const cat = card.dataset.category || '';
-        const catMatch = activeFilter === 'all' || cat === activeFilter;
-        let textMatch = true;
-        if (q) {
-          const text = (card.textContent || '').toLowerCase();
-          const slug = (card.dataset.slug || '').toLowerCase();
-          textMatch = text.includes(q) || slug.includes(q);
-        }
-
-        if (catMatch && textMatch) {
-          card.style.display = '';
-          card.classList.remove('is-hidden');
-          card.hidden = false;
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-          card.classList.add('is-hidden');
-          card.hidden = true;
-        }
-      });
-
-      if (emptyState) {
-        emptyState.hidden = visibleCount > 0;
-      }
-      if (clearBtn) {
-        clearBtn.hidden = !q;
-      }
-    }
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        activeFilter = btn.dataset.filter || 'all';
-        applyFilterAndSearch();
-      });
-    });
-
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value || '';
-        applyFilterAndSearch();
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        if (searchInput) {
-          searchInput.value = '';
-          searchQuery = '';
-          applyFilterAndSearch();
-          searchInput.focus();
-        }
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        searchQuery = '';
-        const allBtn = document.querySelector('.project-filter-btn[data-filter="all"]');
-        if (allBtn) {
-          allBtn.click();
-        } else {
-          activeFilter = 'all';
-          applyFilterAndSearch();
-        }
-      });
-    }
   }
 
   // ============== Toast Notification ==============
@@ -3424,8 +3309,6 @@
     setupBackToTop();
     setupKeyboardShortcuts();
     setupCertModal();
-
-    setupProjectFilters();
     setupRecruiterMode();
     setupTestimonialModal();
     setupCursor();

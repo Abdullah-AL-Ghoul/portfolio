@@ -453,42 +453,6 @@
           <p class="section-intro" data-i18n="proj.intro">Production-grade web applications, full-stack systems, and engineering case studies built with modern architecture and strict performance standards.</p>
         </div>
 
-        <div class="projects-controls reveal-up">
-          <div class="projects-search-bar" role="search">
-            <label for="project-search-input" class="sr-only" data-i18n="proj.search_label">Search projects by keyword, tech, or name</label>
-            <div class="search-input-wrap">
-              <i data-lucide="search" aria-hidden="true" class="search-icon"></i>
-              <input type="search" id="project-search-input" class="project-search-input" placeholder="Search by technology, keyword, or name (e.g. Next.js, Stripe, Java, React)..." data-i18n-placeholder="proj.search_placeholder" aria-label="Search projects" autocomplete="off" spellcheck="false" />
-              <button type="button" id="project-search-clear" class="search-clear-btn" aria-label="Clear search" data-i18n-aria="proj.clear_search" hidden>
-                <i data-lucide="x" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-
-          <nav class="projects-filters" aria-label="Project categories">
-            <button type="button" class="project-filter-btn active" data-filter="all" aria-selected="true">
-              <i data-lucide="layout-grid" aria-hidden="true"></i>
-              <span data-i18n="proj.f_all">All Projects</span>
-              <span class="filter-count">8</span>
-            </button>
-            <button type="button" class="project-filter-btn" data-filter="fullstack" aria-selected="false">
-              <i data-lucide="layers" aria-hidden="true"></i>
-              <span data-i18n="proj.f_fullstack">Full-Stack &amp; Web</span>
-              <span class="filter-count">3</span>
-            </button>
-            <button type="button" class="project-filter-btn" data-filter="network" aria-selected="false">
-              <i data-lucide="network" aria-hidden="true"></i>
-              <span data-i18n="proj.f_network">Networking &amp; Cloud</span>
-              <span class="filter-count">2</span>
-            </button>
-            <button type="button" class="project-filter-btn" data-filter="software" aria-selected="false">
-              <i data-lucide="cpu" aria-hidden="true"></i>
-              <span data-i18n="proj.f_software">Software &amp; Systems</span>
-              <span class="filter-count">3</span>
-            </button>
-          </nav>
-        </div>
-
         <div class="projects-grid">
           <article class="project-card featured featured-primary reveal-scale project-showcase-grid" data-project="p8" data-slug="nexora" data-category="fullstack">
             <div class="showcase-card">
@@ -884,16 +848,6 @@
           </article>
         </div>
 
-        <!-- Projects Search & Filter Empty State -->
-        <div class="projects-empty-state" id="projects-empty" hidden aria-live="polite">
-          <div class="empty-state-icon"><i data-lucide="search" aria-hidden="true"></i></div>
-          <h3 data-i18n="proj.empty_title">No matching projects found</h3>
-          <p data-i18n="proj.empty_desc">Try searching for another technology or clearing your active filters.</p>
-          <button type="button" class="btn btn-sm btn-outline" id="projects-reset-filters">
-            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-            <span data-i18n="proj.reset_filters">Reset Filters</span>
-          </button>
-        </div>
       </div>
     </section>
     <!-- What I Build — cards rendered by cms.js from /api/content ("services").
