@@ -180,42 +180,7 @@
       'freelance.g4': 'Post-Launch Support',
       'freelance.view': 'View profile',
 
-      'planner.kicker': '// Interactive Scope Estimator',
-      'planner.title': 'Calculate Your Project Timeline & Architecture',
-      'planner.desc': 'Select your desired project type, core features, and target schedule to see an estimated sprint roadmap.',
-      'planner.l_type': '1. Project Type',
-      'planner.t_webapp': 'Full-Stack Web App',
-      'planner.t_ai': 'AI Agent / Workflow',
-      'planner.t_landing': 'Modern Landing / Corporate',
-      'planner.t_api': 'Backend API & Database',
-      'planner.l_caps': '2. Key Requirements',
-      'planner.c_bilingual': 'Bilingual AR/EN & RTL',
-      'planner.c_dashboard': 'Custom Admin / CMS',
-      'planner.c_auth': 'Auth & User Roles',
-      'planner.c_speed': 'Responsive layouts',
-      'planner.l_speed': '3. Target Pace',
-      'planner.p_std': 'Standard Sprints (2–4 wks)',
-      'planner.p_fast': 'Fast-Track MVP (1–2 wks)',
-      'planner.p_flex': 'Phased Roadmap (4+ wks)',
-      'planner.res_est': 'Estimated Sprint',
-      'planner.res_stack': 'Recommended Stack',
-      'planner.deliv1': '100% Code Ownership',
-      'planner.deliv2': 'Automated Tests',
-      'planner.deliv3': 'Live Milestone Demos',
-      'planner.proceed': 'Proceed With This Scope',
-      'planner.reset': 'Reset',
 
-      'faq.kicker': '// Client FAQ',
-      'faq.title': 'Frequently Asked Questions',
-      'faq.desc': 'Straightforward answers about collaboration, code ownership, and delivery guarantees.',
-      'faq.q1': 'How do we communicate and track sprint progress?',
-      'faq.a1': 'We work in agile sprints with scheduled milestone reviews and live staging preview links. Direct communication happens via WhatsApp, Slack, or Email with guaranteed sub-24h response times.',
-      'faq.q2': 'Who owns the code and intellectual property?',
-      'faq.a2': 'You own 100% of all intellectual property, source repositories, documentation, and database configurations. No lock-in, no hidden proprietary licenses.',
-      'faq.q3': 'How do you ensure high quality, security, and performance?',
-      'faq.a3': 'Every deliverable is backed by automated test suites, WCAG AA accessibility compliance, strict input validation, and Lighthouse 95+ performance optimization.',
-      'faq.q4': 'What support is included after the project is launched?',
-      'faq.a4': 'Every launch includes a dedicated warranty period for bug fixes and adjustments, along with full deployment documentation and optional follow-up support.',
 
       'nav.terminal': 'Developer Terminal (>_)',
       'nav.architecture': 'Architecture',
@@ -391,7 +356,6 @@
       'hero.card_focus_val': 'Production Web Apps & Systems',
       'hero.card_resp': 'Response < 2h',
       'hero.card_cta': 'Start a Project →',
-      'nav.process': 'Process & Planner',
       'toast.email_copied': 'Email copied to clipboard! (abdallhalghoul200@gmail.com)',
 
       'certs.eyebrow': '// Certifications',
@@ -596,42 +560,7 @@
       'freelance.g4': 'دعم فني بعد التسليم',
       'freelance.view': 'عرض الملف',
 
-      'planner.kicker': '// حاسبة نطاق العمل التفاعلية',
-      'planner.title': 'خطط لمشروعك واحسب الجدول الزمني والمعمارية',
-      'planner.desc': 'حدد نوع مشروعك، والمتطلبات الأساسية، والجدول المستهدف للحصول على خارطة زمنية ومعمارية مقترحة.',
-      'planner.l_type': '1. نوع المشروع',
-      'planner.t_webapp': 'تطبيق ويب متكامل (SaaS/Web App)',
-      'planner.t_ai': 'دمج ذكاء اصطناعي وأتمتة',
-      'planner.t_landing': 'موقع تعريفي معاصر عالي التحويل',
-      'planner.t_api': 'واجهات برمجية وقواعد بيانات',
-      'planner.l_caps': '2. المتطلبات والخصائص الأساسية',
-      'planner.c_bilingual': 'ثنائي اللغة (عربي/إنجليزي) وRTL',
-      'planner.c_dashboard': 'لوحة تحكم وإدارة محتوى مخصصة',
-      'planner.c_auth': 'نظام تسجيل دخول وصلاحيات',
-      'planner.c_speed': 'واجهات متجاوبة',
-      'planner.l_speed': '3. سرعة التنفيذ المستهدفة',
-      'planner.p_std': 'سبرنت قياسي (2–4 أسابيع)',
-      'planner.p_fast': 'إطلاق سريع MVP (1–2 أسبوع)',
-      'planner.p_flex': 'خطة عمل متدرجة (4+ أسابيع)',
-      'planner.res_est': 'المدة المتوقعة',
-      'planner.res_stack': 'التقنيات المقترحة',
-      'planner.deliv1': 'ملكية كاملة للكود 100%',
-      'planner.deliv2': 'اختبارات جودة آلية',
-      'planner.deliv3': 'عروض حية دورية للتقدم',
-      'planner.proceed': 'ابدأ بهذا النطاق',
-      'planner.reset': 'إعادة ضبط',
 
-      'faq.kicker': '// أسئلة العملاء الشائعة',
-      'faq.title': 'الأسئلة الأكثر شيوعاً',
-      'faq.desc': 'إجابات واضحة ومباشرة حول التعاون، وملكية الكود، وضمانات الجودة والتسليم.',
-      'faq.q1': 'كيف نتواصل ونتابع تقدم العمل أثناء المشروع؟',
-      'faq.a1': 'نعمل وفق دورات رشيقة (Agile Sprints) مع اجتماعات مراجعة دورية وروابط معاينة حية للمشروع. يتم التواصل المباشر عبر واتساب أو سلاك أو الإيميل مع رد سريع خلال 24 ساعة كحد أقصى.',
-      'faq.q2': 'من يمتلك الكود المصدري والملكية الفكرية للمشروع؟',
-      'faq.a2': 'أنت تمتلك 100% من كافة حقوق الملكية الفكرية، والمستودعات البرمجية، وقواعد البيانات، والتوثيق من اليوم الأول، بدون أي قيود أو تراخيص مغلقة.',
-      'faq.q3': 'كيف تضمن الجودة العالية والأمان والأداء القياسي؟',
-      'faq.a3': 'كل تسليم مدعوم باختبارات برمجية آلية، وتوافق تام مع معايير إمكانية الوصول WCAG AA، وحماية للمدخلات، وضبط سرعة التحميل لتتجاوز 95 على مقياس Lighthouse.',
-      'faq.q4': 'ما هو الدعم المقدم بعد إطلاق المشروع؟',
-      'faq.a4': 'يشمل كل مشروع فترة ضمان مخصصة بعد الإطلاق لمعالجة أي ملاحظات أو أخطاء، مع توثيق شامل للنشر وإمكانية المتابعة والصيانة المستمرة.',
 
       'nav.terminal': 'طرفية المطور (>_)',
       'nav.architecture': 'المعمارية التقنية',
@@ -799,7 +728,6 @@
       'hero.card_focus_val': 'تطبيقات ويب متكاملة وأنظمة قابلة للتوسع',
       'hero.card_resp': 'الرد خلال أقل من ساعتين',
       'hero.card_cta': 'ابدأ مشروعك ←',
-      'nav.process': 'المنهجية والتخطيط',
       'toast.email_copied': 'تم نسخ البريد الإلكتروني إلى الحافظة بنجاح!',
 
       'certs.eyebrow': '# الشهادات',
@@ -4551,187 +4479,6 @@
     }
   }
 
-  // ============== Interactive Project Scope Estimator ==============
-
-  function setupProjectPlanner() {
-    const planner = document.getElementById('project-planner');
-    if (!planner) return;
-
-    let selectedType = 'webapp';
-    const selectedCaps = new Set(['bilingual', 'dashboard']);
-    let selectedPace = 'standard';
-
-    const TYPE_DATA = {
-      webapp: {
-        en: { time: '3–4 Weeks', stack: 'React · Tailwind CSS · Node / Supabase · PostgreSQL' },
-        ar: { time: '3–4 أسابيع', stack: 'React · Tailwind CSS · Node / Supabase · PostgreSQL' }
-      },
-      ai: {
-        en: { time: '2–3 Weeks', stack: 'Python / FastAPI · Gemini/Claude API · Vector DB · Edge Functions' },
-        ar: { time: '2–3 أسابيع', stack: 'Python / FastAPI · Gemini/Claude API · Vector DB · Edge Functions' }
-      },
-      landing: {
-        en: { time: '1–2 Weeks', stack: 'Semantic HTML5 / React · CSS3 Design Tokens · High-Conversion SEO' },
-        ar: { time: '1–2 أسبوع', stack: 'Semantic HTML5 / React · CSS3 Design Tokens · High-Conversion SEO' }
-      },
-      api: {
-        en: { time: '2–3 Weeks', stack: 'PostgreSQL · Node/Express · JWT/RBAC Auth · OpenAPI Specs' },
-        ar: { time: '2–3 أسابيع', stack: 'PostgreSQL · Node/Express · JWT/RBAC Auth · OpenAPI Specs' }
-      }
-    };
-
-    const timeEl = document.getElementById('planner-est-time');
-    const stackEl = document.getElementById('planner-est-stack');
-
-    function update() {
-      const lang = state.lang === 'ar' ? 'ar' : 'en';
-      const typeInfo = TYPE_DATA[selectedType] ? TYPE_DATA[selectedType][lang] : TYPE_DATA.webapp[lang];
-
-      let timeText = typeInfo.time;
-      if (selectedPace === 'fast') {
-        timeText = lang === 'ar' ? '1–2 أسبوع (مكثف)' : '1–2 Weeks (Sprint MVP)';
-      } else if (selectedPace === 'flexible') {
-        timeText = lang === 'ar' ? '4–6 أسابيع (مراحل)' : '4–6 Weeks (Phased)';
-      }
-
-      if (timeEl) timeEl.textContent = timeText;
-      if (stackEl) stackEl.textContent = typeInfo.stack;
-    }
-
-    // Type selection
-    const typeButtons = planner.querySelectorAll('#planner-types .planner-chip');
-    typeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        typeButtons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-checked', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-checked', 'true');
-        selectedType = btn.dataset.type || 'webapp';
-        update();
-      });
-    });
-
-    // Requirements toggles
-    const capButtons = planner.querySelectorAll('#planner-caps .planner-chip');
-    capButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cap = btn.dataset.cap;
-        if (selectedCaps.has(cap)) {
-          selectedCaps.delete(cap);
-          btn.classList.remove('active');
-          btn.setAttribute('aria-pressed', 'false');
-        } else {
-          selectedCaps.add(cap);
-          btn.classList.add('active');
-          btn.setAttribute('aria-pressed', 'true');
-        }
-        update();
-      });
-    });
-
-    // Pace selection
-    const paceButtons = planner.querySelectorAll('#planner-pace .planner-chip');
-    paceButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        paceButtons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-checked', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-checked', 'true');
-        selectedPace = btn.dataset.pace || 'standard';
-        update();
-      });
-    });
-
-    // Proceed button
-    const proceedBtn = document.getElementById('planner-proceed-btn');
-    if (proceedBtn) {
-      proceedBtn.addEventListener('click', () => {
-        const lang = state.lang === 'ar' ? 'ar' : 'en';
-        const activeTypeBtn = planner.querySelector('#planner-types .planner-chip.active');
-        const activePaceBtn = planner.querySelector('#planner-pace .planner-chip.active');
-        const typeLabel = activeTypeBtn ? activeTypeBtn.querySelector('span')?.textContent.trim() : selectedType;
-        const paceLabel = activePaceBtn ? activePaceBtn.querySelector('span')?.textContent.trim() : selectedPace;
-        const capsList = Array.from(planner.querySelectorAll('#planner-caps .planner-chip.active'))
-          .map((b) => b.querySelector('span')?.textContent.trim())
-          .filter(Boolean)
-          .join(', ');
-
-        const estTime = timeEl ? timeEl.textContent : '';
-        const estStack = stackEl ? stackEl.textContent : '';
-
-        const msg = lang === 'ar'
-          ? `مرحباً عبدالله، أود مناقشة مشروع محدد النطاق:\n- نوع المشروع: ${typeLabel}\n- المتطلبات: ${capsList || 'حسب التوصية'}\n- الجدول المستهدف: ${paceLabel}\n- المدة التقديرية: ${estTime}\n- الحزمة المقترحة: ${estStack}\n\nدعنا نحدد الخطوة التالية!`
-          : `Hi Abdullah, I'd like to discuss a project with this estimated scope:\n- Project Type: ${typeLabel}\n- Requirements: ${capsList || 'Standard'}\n- Target Pace: ${paceLabel}\n- Est. Timeline: ${estTime}\n- Recommended Stack: ${estStack}\n\nLet's discuss next steps!`;
-
-        const contactMsgInput = document.getElementById('message') || document.querySelector('textarea[name="message"]');
-        const contactSubjectInput = document.getElementById('subject') || document.querySelector('input[name="subject"]');
-        if (contactMsgInput) {
-          contactMsgInput.value = msg;
-        }
-        if (contactSubjectInput && !contactSubjectInput.value.trim()) {
-          contactSubjectInput.value = lang === 'ar' ? `مشروع جديد: ${typeLabel}` : `Project Inquiry: ${typeLabel}`;
-        }
-
-        // Smooth scroll to contact
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-          contactSection.scrollIntoView({ behavior: 'smooth' });
-          if (contactMsgInput) {
-            setTimeout(() => contactMsgInput.focus(), 600);
-          }
-        }
-
-        if (window.PFTrack) {
-          try { window.PFTrack('planner_proceed', selectedType); } catch (e) {}
-        }
-      });
-    }
-
-    // Reset button
-    const resetBtn = document.getElementById('planner-reset-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        typeButtons[0]?.click();
-        paceButtons[0]?.click();
-        capButtons.forEach((b, i) => {
-          if (i < 2 && !b.classList.contains('active')) b.click();
-          if (i >= 2 && b.classList.contains('active')) b.click();
-        });
-        update();
-      });
-    }
-
-    document.addEventListener('langchange', update);
-    update();
-  }
-
-  // ============== Client FAQ Accordion ==============
-
-  function setupFAQAccordion() {
-    const faqList = document.getElementById('freelance-faq-list');
-    if (!faqList) return;
-
-    faqList.addEventListener('click', (e) => {
-      const btn = e.target.closest('.faq-question');
-      if (!btn) return;
-      const item = btn.closest('.faq-item');
-      if (!item) return;
-
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      const answer = item.querySelector('.faq-answer');
-
-      btn.setAttribute('aria-expanded', String(!expanded));
-      item.classList.toggle('open', !expanded);
-      if (answer) {
-        answer.hidden = expanded;
-      }
-    });
-  }
-
   // ============== Developer Micro-Terminal (>_) ==============
 
   function setupDeveloperTerminal() {
@@ -5029,10 +4776,8 @@
     setupRadarChart();
     setupTimelineModals();
     setupProjectModals();
-    setupProjectPlanner();
     setupSpotlightHover();
     setupEmailCopy();
-    setupFAQAccordion();
     setupDeveloperTerminal();
     setupNavDots();
     setupPreloader();
