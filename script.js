@@ -2569,7 +2569,7 @@
           { name: 'Personal Portfolio Website', tag: 'Live · This Site', stack: 'HTML5, CSS3, JavaScript, i18n, RTL', desc: 'A responsive, modern, bilingual portfolio — this very site.' },
           { name: 'Enterprise Network Design', tag: 'Completed', stack: 'Cisco Packet Tracer, VLAN, DHCP, DNS, NAT, Routing', desc: 'Segmented business network using VLANs, DHCP, DNS, NAT, subnetting, and Router-on-a-Stick.' },
           { name: 'Smart University Virtual Lab', tag: 'Concept Proposal', stack: 'RDP, Windows, Azure, Cloud Infra, VPN', desc: 'Cloud-based virtual desktops for students without PCs to access programming environments via RDP.' },
-          { name: 'AL-Azher IT Hub', tag: 'Live', stack: 'React, Tailwind CSS, Firebase, PWA', desc: 'Bilingual educational platform for Al-Azhar IT students — lectures, resources, and study materials, with offline PWA support.' },
+          { name: 'AL-Azher IT Hub', tag: 'Live', stack: 'React, Vite, Tailwind CSS, Supabase', desc: 'Bilingual learning platform for Al-Azhar IT students, bringing courses, lectures, and study resources together.' },
           { name: 'Task Manager', tag: 'Team Project', stack: 'Java, OOP, File I/O', desc: 'Team task management app with creation, assignment, status tracking, and deadlines.' },
           { name: 'Library Management System', tag: 'Completed', stack: 'Java, OOP, Data Structures, File I/O', desc: 'Library system with add, search, borrow, return flows and data persistence.' },
           { name: 'SmartTimeCoach', tag: 'Personal Project', stack: 'Python, Automation, Scheduling', desc: 'Python productivity assistant with automated reminders for tasks and study schedules.' }
@@ -4934,15 +4934,15 @@
       projects: () => {
         return `<span class="term-accent">Featured Projects:</span>\n` +
           `  1. <a href="https://nexora-luxury.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">NEXORA</a> — Next.js 16 + React 19 + Stripe + Prisma Luxury Commerce\n` +
-          `  2. <a href="https://al-azher-it-hub.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">AL-Azher IT Hub</a> — React + Tailwind + Firebase (Lighthouse 98)\n` +
-          `  3. <a href="https://abdullah-portfolio26.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">Portfolio v2.0</a> — Vanilla Web Architecture (100/100 CWV)\n` +
+          `  2. <a href="https://al-azher-it-hub.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">AL-Azher IT Hub</a> — React + Vite + Tailwind + Supabase\n` +
+          `  3. <a href="https://abdullah-portfolio26.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">Portfolio v2.0</a> — Bilingual HTML, CSS, and JavaScript with RTL support\n` +
           `  4. Enterprise Network Design — 5 Segments, VLAN & Router-on-a-Stick\n` +
           `  5. Smart University Virtual Lab — Cloud VDI proposal over RDP/VPN`;
       },
       philosophy: () => {
         return `<span class="term-accent">Engineering Philosophy:</span>\n` +
           `  1. Simplicity over Complexity: minimal moving parts, maintainability first.\n` +
-          `  2. Performance by Default: sub-second TTFB, 95+ Lighthouse.\n` +
+          `  2. Performance by Default: responsive layouts and lightweight client-side interactions.\n` +
           `  3. Clean Contracts & Security: strict schemas, defensive validation.\n` +
           `  4. Zero Technical Debt: modular boundaries, continuous test gates.`;
       },
