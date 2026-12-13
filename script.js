@@ -294,6 +294,7 @@
       'footer.connect': 'Connect with me',
       'nav.resume': 'Resume',
       'proj.preview': 'PROJECT SHOWCASE',
+      'proj.features': 'HIGHLIGHTS',
       'skills.intro': 'A practical toolkit shaped by projects, coursework, and continuous learning.',
       'skills.frontend': 'Frontend Engineering',
       'skills.backend': 'Backend & Data',
@@ -405,7 +406,7 @@
       'certs.noimageHint': 'Drop the file into assets/certs/ and reload.',
 
       'exp.eyebrow': '// Experience',
-      'exp.title': 'Experience & Milestones',
+      'exp.title': 'Experience & Education',
       'exp.techh': 'Technical Experience',
       'exp.milestone': 'Milestones',
       'exp.t1': 'Networking & IT Support Projects',
@@ -424,8 +425,8 @@
       'exp.m2sub': 'Edraak · Word, Excel, Internet Security',
       'exp.m3': '2024 · Networking Projects',
       'exp.m3sub': 'VLAN, DHCP/NAT segments',
-      'exp.m4': '2023 · CS Journey Begins',
-      'exp.m4sub': 'Al-Azhar University',
+      'exp.m4': 'B.Sc. Computer Science',
+      'exp.m4sub': 'Al-Azhar University · 2023–2028 (Expected)',
 
       'test.eyebrow': '// Feedback',
       'test.title': 'Recommendations',
@@ -765,6 +766,7 @@
 
       'proj.p8tag': 'مشروع مميز · مباشر',
       'proj.p8t': 'منصة نكسورا للتجارة الإلكترونية والمنتجات الفاخرة (NEXORA)',
+      'proj.features': 'أبرز المميزات',
       'proj.p8d': 'منصة تجارة إلكترونية متكاملة للمنتجات الفاخرة مبنية بـ Next.js 16 و React 19 و TypeScript و PostgreSQL عبر Prisma 7، مزودة ببوابة دفع Stripe بنظام التحقق والتفويض، وحساب أسعار صارم من الخادم، ولوحة تحكم إدارية متعددة الصلاحيات.',
 
       'proj.intro': 'تطبيقات ويب متكاملة، وأنظمة هندسية موزعة، ودراسات حالة مبنية بمعماريات حديثة ومعايير أداء صارمة.',
@@ -836,7 +838,7 @@
       'exp.m3': '2024 · مشاريع الشبكات',
       'exp.m3sub': 'VLAN, DHCP/NAT segments',
       'exp.m4': '2023 · بداية رحلة علوم الحاسوب',
-      'exp.m4sub': 'جامعة الأزهر',
+      'exp.m4sub': 'جامعة الأزهر · 2023–2028 (متوقع)',
 
       'test.eyebrow': '# التوصيات',
       'test.title': 'آراء وتوصيات',
@@ -1349,7 +1351,7 @@
     const nav = $('#navbar');
     if (!nav) return;
     const onScroll = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 10);
+      nav.classList.toggle('visible', window.scrollY > 100);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
