@@ -8970,3 +8970,42 @@ a { text-underline-offset: .22em; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+
+/* RTL mirroring and reveal animation for the reference-based markup. */
+html[dir="rtl"] .hero-container { direction:rtl; }
+html[dir="rtl"] .hero-text-content { text-align:right; }
+html[dir="rtl"] .hero-text-content > p { margin-inline-start:0; margin-inline-end:auto; }
+html[dir="rtl"] .hero-buttons,
+html[dir="rtl"] .social-links { justify-content:flex-start; }
+html[dir="rtl"] .profile-card .profile-header,
+html[dir="rtl"] .profile-details p { direction:rtl; }
+html[dir="rtl"] .about-grid,
+html[dir="rtl"] .contact-grid,
+html[dir="rtl"] .footer-container { direction:rtl; }
+html[dir="rtl"] .about-image-wrapper .status-tag { left:auto; right:1rem; }
+html[dir="rtl"] .project-showcase-grid { direction:rtl; }
+html[dir="rtl"] .project-body.details-column { direction:rtl; text-align:right; }
+html[dir="rtl"] .project-body.details-column h3,
+html[dir="rtl"] .project-body.details-column > p { text-align:right; }
+html[dir="rtl"] .project-status-row,
+html[dir="rtl"] .project-tags,
+html[dir="rtl"] .project-metrics,
+html[dir="rtl"] .project-links { justify-content:flex-start; }
+html[dir="rtl"] .projects-grid .project-card:nth-child(even) .details-column { text-align:left; }
+html[dir="rtl"] .projects-grid .project-card:nth-child(even) .details-column h3,
+html[dir="rtl"] .projects-grid .project-card:nth-child(even) .details-column > p { text-align:left; }
+html[dir="rtl"] .projects-grid .project-card:nth-child(even) .project-status-row,
+html[dir="rtl"] .projects-grid .project-card:nth-child(even) .project-tags,
+html[dir="rtl"] .projects-grid .project-card:nth-child(even) .project-metrics,
+html[dir="rtl"] .projects-grid .project-card:nth-child(even) .project-links { justify-content:flex-end; }
+
+.animate-on-scroll {
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .65s ease, transform .65s ease;
+}
+.animate-on-scroll.revealed { opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion:reduce) {
+  .animate-on-scroll { opacity:1; transform:none; }
+}
