@@ -1778,7 +1778,7 @@
    */
   function setupScrollReveal() {
     // Select all our animation classes
-    const SELECTORS = '.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .section-head';
+    const SELECTORS = '.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .section-head, .section-header, .animate-on-scroll';
     const els = $$(SELECTORS);
     if (!els.length) return;
 
