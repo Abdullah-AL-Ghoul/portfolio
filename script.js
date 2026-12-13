@@ -451,7 +451,6 @@
       'footer.tag': 'Building with curiosity, learning with intent.',
       'footer.rights': 'All rights reserved',
 
-      'preloader.loading': 'Loading portfolio…',
 
       'theme.label': 'Theme',
       'theme.dark': 'Dark',
@@ -797,7 +796,6 @@
       'footer.tag': 'أبني بفضول، أتعلم بإصرار.',
       'footer.rights': 'جميع الحقوق محفوظة',
 
-      'preloader.loading': 'جاري تحميل الموقع…',
 
       'theme.label': 'المظهر',
       'theme.dark': 'داكن',
@@ -2204,29 +2202,6 @@
     }
   }
 
-  // ============== Preloader ==============
-
-  function setupPreloader() {
-    const preloader = $('#preloader');
-    if (!preloader) return;
-
-    function hide() {
-      preloader.classList.add('hidden');
-      setTimeout(() => {
-        preloader.style.display = 'none';
-      }, 500);
-    }
-
-    if (document.readyState === 'complete') {
-      hide();
-    } else {
-      window.addEventListener('load', hide);
-    }
-
-    // Fallback: hide after 3s regardless
-    setTimeout(hide, 3000);
-  }
-
   // ============== Navigation Dots ==============
 
   function setupNavDots() {
@@ -3314,7 +3289,6 @@
     setupSpotlightHover();
     setupEmailCopy();
     setupNavDots();
-    setupPreloader();
     setupA11yAudit();
 
     // Form submit handler
