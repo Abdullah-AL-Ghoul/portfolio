@@ -3637,10 +3637,10 @@
         tag: 'Live',
         title: 'AL-Azher IT Hub',
         problem: 'Students needed a centralized platform to organize lectures, resources, and study materials.',
-        solution: 'Developed a bilingual educational platform using React, Tailwind CSS, and Firebase.',
+        solution: 'Built a bilingual learning hub with React, Vite, Tailwind CSS, and Supabase, bringing courses, lectures, and study resources together.',
         result: 'Created an accessible digital hub that improves students\' access to academic resources.',
-        architecture: 'React 18 SPA with Tailwind utility styling, Firebase Firestore real-time sync, offline service worker caching, and Lighthouse 98 performance tuning.',
-        tech: ['React', 'Tailwind CSS', 'Firebase', 'PWA'],
+        architecture: 'React-based frontend built with Vite and Tailwind CSS, backed by Supabase for managed database and storage services.',
+        tech: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
         links: [
           { id: 'live', icon: 'external-link', label: 'Live Site', href: 'https://al-azher-it-hub.vercel.app/' },
           { id: 'github', icon: 'folder-git-2', label: 'GitHub Repository', href: 'https://github.com/Abdullah-AL-Ghoul/al-azher-it-hub' }
@@ -3731,10 +3731,10 @@
         tag: 'مباشر',
         title: 'مركز الأزهر لتقنية المعلومات',
         problem: 'احتاج الطلاب منصة مركزية لتنظيم المحاضرات والموارد والمواد الدراسية.',
-        solution: 'طوّرت منصة تعليمية ثنائية اللغة باستخدام React وTailwind CSS وFirebase.',
+        solution: 'طوّرت مركزًا تعليميًا ثنائي اللغة باستخدام React وVite وTailwind CSS وSupabase، يجمع المساقات والمحاضرات والموارد الدراسية.',
         result: 'أنشأت مركزاً رقمياً سهل الوصول يحسّن وصول الطلاب إلى الموارد الأكاديمية.',
-        architecture: 'تطبيق أحادي الصفحة بـ React 18 مع Tailwind CSS ومزامنة فورية مع Firebase Firestore، مع كاش Service Worker وتجاوز 98 على Lighthouse.',
-        tech: ['React', 'Tailwind CSS', 'Firebase', 'PWA'],
+        architecture: 'واجهة مبنية باستخدام React وVite وTailwind CSS، وتعتمد على Supabase لخدمات قاعدة البيانات والتخزين المُدار.',
+        tech: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
         links: [
           { id: 'live', icon: 'external-link', label: 'الموقع مباشر', href: 'https://al-azher-it-hub.vercel.app/' },
           { id: 'github', icon: 'folder-git-2', label: 'المستودع البرمجي', href: 'https://github.com/Abdullah-AL-Ghoul/al-azher-it-hub' }
