@@ -132,9 +132,13 @@
       'nav.lang': 'Switch language',
 
       'hero.status': 'Open to opportunities',
-      'hero.greet': "Hi, I'm",
-      'hero.role': 'Full-Stack Web Application Developer',
-      'hero.desc': "I build web applications end to end — responsive bilingual front ends, dependable APIs, and AI features that do real work.",
+      'hero.title': 'Building Digital',
+      'profile.role': 'Full-Stack Developer',
+      'profile.education': 'B.Sc. Computer Science — In progress',
+      'profile.focus': 'Web Engineering & AI Integrations',
+      'hero.greet': 'Welcome to my Portfolio',
+      'hero.role': 'Experiences',
+      'hero.desc': 'I build practical web applications, responsive interfaces, and reliable integrations — combining thoughtful frontend experiences with dependable application services and AI capabilities where they add real value.',
       'hero.ai': 'AI integrations are part of the stack — from chat assistants to workflow automation.',
       'hero.cta1': 'See my work',
       'hero.cta2': 'Contact',
@@ -535,9 +539,13 @@
       'nav.lang': 'تبديل اللغة',
 
       'hero.status': 'متاح للفرص',
-      'hero.greet': 'مرحبًا، أنا',
-      'hero.role': 'مطوّر تطبيقات ويب متكامل',
-      'hero.desc': 'أبني تطبيقات الويب من البداية إلى النهاية — واجهات متجاوبة ثنائية اللغة، وواجهات برمجية موثوقة، وميزات ذكاء اصطناعي تُنجز عملًا حقيقيًا.',
+      'hero.title': 'أبني تجارب رقمية',
+      'profile.role': 'مطوّر Full-Stack',
+      'profile.education': 'بكالوريوس علوم الحاسوب — قيد الدراسة',
+      'profile.focus': 'هندسة الويب وتكاملات الذكاء الاصطناعي',
+      'hero.greet': 'مرحبًا بك في موقعي',
+      'hero.role': 'تجارب رقمية',
+      'hero.desc': 'أبني تطبيقات ويب عملية وواجهات متجاوبة وتكاملات موثوقة، مع التركيز على تجربة المستخدم وجودة البرمجيات ودمج الذكاء الاصطناعي عندما يضيف قيمة حقيقية.',
       'hero.ai': 'تكاملات الذكاء الاصطناعي جزء من أعمالي — من المساعدات الذكية إلى أتمتة سير العمل.',
       'hero.cta1': 'شاهد أعمالي',
       'hero.cta2': 'تواصل',
@@ -5201,3 +5209,5 @@
     init();
   }
 })();
+// Reference-inspired navigation: hidden at top, visible after scrolling.
+(function portfolioReferenceHeader(){const h=document.getElementById('navbar');if(!h)return;const update=()=>h.classList.toggle('visible',window.scrollY>100);window.addEventListener('scroll',update,{passive:true});update();})();
