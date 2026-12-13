@@ -431,6 +431,7 @@
       'certs.c11o': 'M3aarf Platform',
       'certs.c11d': 'Aug 2026',
 
+      'form.title': 'Send Me a Message',
       'form.name': 'Name',
       'form.email': 'Email',
       'form.topic': 'Quick Topic',
@@ -741,6 +742,7 @@
 
       'contact.hire': 'وظّفني',
 
+      'form.title': 'أرسل لي رسالة',
       'form.name': 'الاسم',
       'form.email': 'البريد الإلكتروني',
       'form.topic': 'موضوع سريع',

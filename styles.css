@@ -1737,3 +1737,13 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
 @media (max-width:767px) {
   .details-column > h3 { font-size:1.8rem; }
 }
+
+
+/* Contact form heading, matching the source panel hierarchy. */
+.contact-form-title {
+  margin:0 0 .15rem;
+  color:var(--text);
+  font-size:1.12rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
