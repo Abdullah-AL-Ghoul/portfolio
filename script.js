@@ -138,10 +138,6 @@
       'hero.loc': 'Gaza, Palestine',
       'hero.uni': 'Al-Azhar University',
 
-      'stats.certs': 'Certifications',
-      'stats.years': 'Years Learning',
-      'stats.projects': 'Projects',
-      'stats.recs': 'Recommendation Letters',
 
       'services.eyebrow': '// Services',
       'services.title': 'What I Build',
@@ -558,10 +554,6 @@
       'hero.loc': 'غزة، فلسطين',
       'hero.uni': 'جامعة الأزهر',
 
-      'stats.certs': 'شهادة',
-      'stats.years': 'سنوات تعلم',
-      'stats.projects': 'مشاريع',
-      'stats.recs': 'خطابات توصية',
 
       'services.eyebrow': '# الخدمات',
       'services.title': 'ماذا أبني',
@@ -2351,107 +2343,6 @@
       el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
     });
-  }
-
-  // ============== Animated Counters ==============
-
-  /**
-   * Sets up animated number counters for stats section.
-   * Uses IntersectionObserver to trigger animation when visible.
-   * Animates from 0 to target number with cubic easing.
-   * @returns {void}
-   */
-  function setupCounters() {
-    const stats = document.querySelectorAll('.stat-num');
-    if (!stats.length) return;
-
-    // Dynamically derive project and cert counts from the DOM so numbers reflect actual records
-    const projectCards = document.querySelectorAll('.projects-grid .project-card');
-    const certCards = document.querySelectorAll('.certs-grid .cert-card');
-    stats.forEach((el) => {
-      const item = el.closest('.stat-item');
-      if (!item) return;
-      const label = item.querySelector('.stat-label');
-      const key = label ? label.getAttribute('data-i18n') : '';
-      if (key === 'stats.projects' && projectCards.length) {
-        el.textContent = projectCards.length + '+';
-      } else if (key === 'stats.certs' && certCards.length) {
-        el.textContent = certCards.length + '+';
-      }
-    });
-
-    // Stash the original text and reset display to 0 so the actual number
-    // is never visible before the counter animates into place.
-    const prepared = [];
-    stats.forEach((el) => {
-      const text = el.textContent;
-      const match = text.match(/(\d+)/);
-      if (!match) return;
-      prepared.push({
-        el,
-        target: parseInt(match[1], 10),
-        suffix: text.replace(match[1], '')
-      });
-      el.textContent = '0' + text.replace(match[1], '');
-    });
-
-    if (!('IntersectionObserver' in window)) {
-      // Reveal the real values if we can't animate.
-      prepared.forEach(({ el, target, suffix }) => { el.textContent = target + suffix; });
-      return;
-    }
-
-    const resumes = [];
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const data = prepared.find((p) => p.el === entry.target);
-        if (!data) return;
-
-        const { el, target, suffix } = data;
-        const duration = COUNTER_DURATION_MS;
-        let startTime = null;
-        let rafId = null;
-        let cancelled = false;
-        let hiddenAt = null;
-
-        function tick(currentTime) {
-          if (cancelled) return;
-          if (document.hidden) {
-            // Pause while the tab is hidden; visibilitychange resumes below.
-            hiddenAt = performance.now();
-            rafId = null;
-            return;
-          }
-          if (startTime === null) startTime = currentTime;
-          const elapsed = currentTime - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.floor(eased * target) + suffix;
-          if (progress < 1) rafId = requestAnimationFrame(tick);
-        }
-
-        // Resume mid-animation where we left off (shift startTime by the
-        // hidden duration so the count doesn't jump ahead).
-        resumes.push(() => {
-          if (rafId !== null || cancelled) return;
-          if (hiddenAt !== null) {
-            startTime += performance.now() - hiddenAt;
-            hiddenAt = null;
-          }
-          rafId = requestAnimationFrame(tick);
-        });
-
-        rafId = requestAnimationFrame(tick);
-        observer.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) resumes.forEach((resume) => resume());
-    });
-
-    prepared.forEach(({ el }) => observer.observe(el));
   }
 
   // ============== Magnetic Buttons ==============
@@ -5132,7 +5023,6 @@
     setupCursor();
     setupSectionTransitions();
     setupCursorThemes();
-    setupCounters();
     setupMagneticButtons();
     setupAssistant();
     setupParallaxCovers();
