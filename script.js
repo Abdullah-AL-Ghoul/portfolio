@@ -69,14 +69,6 @@
   const FORMSPREE_ENDPOINT = '';
   const CONTACT_EMAIL = 'abdallhalghoul200@gmail.com';
 
-  // Floating WhatsApp action — international number without '+' or spaces, plus the
-  // pre-filled message per language (editable here; re-applied on every lang switch).
-  const WHATSAPP_NUMBER = '970592127061';
-  const WHATSAPP_MESSAGES = {
-    en: "Hi Abdullah, I found your portfolio and I'd like to talk about a project.",
-    ar: 'مرحباً عبدالله، شاهدت موقعك وأودّ التحدث معك حول مشروع.'
-  };
-
   // Maps each certificate asset to its i18n key prefix ('certs.c1' etc.) so the
   // cert modal can show localized titles/orgs.
   const CERT_INDEX = {
@@ -444,8 +436,6 @@
       'contact.desc': 'Have an opportunity, scholarship, or a project to discuss? I would love to hear from you.',
       'contact.avail': 'Open to professional opportunities',
       'contact.loc': 'Gaza, Palestine',
-      'whatsapp.aria': 'Chat with me on WhatsApp',
-      'whatsapp.label': "Let's Talk",
 
       'contact.hire': 'Hire me',
 
@@ -857,8 +847,6 @@
       'contact.desc': 'عندك فرصة أو منحة دراسية أو مشروع تحب تناقشه؟ يسعدني أن أسمع منك.',
       'contact.avail': 'متاح للفرص المهنية والتعاون',
       'contact.loc': 'غزة، فلسطين',
-      'whatsapp.aria': 'تواصل معي عبر واتساب',
-      'whatsapp.label': 'لنتواصل',
 
       'contact.hire': 'وظّفني',
 
@@ -1038,14 +1026,6 @@
       const val = dict[key];
       if (val !== undefined) el.setAttribute('placeholder', val);
     });
-
-    // WhatsApp floating button — keep the wa.me destination and pre-filled
-    // message in sync with the active language.
-    const wfab = $('#whatsapp-fab');
-    if (wfab) {
-      const msg = WHATSAPP_MESSAGES[lang] || WHATSAPP_MESSAGES.en;
-      wfab.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-    }
 
     // Update lang toggle label
     const langLabel = $('#lang-label');
@@ -2044,30 +2024,6 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !modal.hidden) close();
-    });
-  }
-
-  // ============== Cert Filters ==============
-
-  function setupCertFilters() {
-    const filterBtns = $$('.cert-filter-btn');
-    if (!filterBtns.length) return;
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        $$('.certs-grid .cert-card').forEach((card) => {
-          const cat = card.dataset.category || '';
-          if (filter === 'all' || cat.includes(filter)) {
-            card.style.display = '';
-            card.hidden = false;
-          } else {
-            card.style.display = 'none';
-            card.hidden = true;
-          }
-        });
-      });
     });
   }
 
@@ -5159,7 +5115,7 @@
     setupBackToTop();
     setupKeyboardShortcuts();
     setupCertModal();
-    setupCertFilters();
+
     setupProjectFilters();
     setupRecruiterMode();
     setupTestimonialModal();
