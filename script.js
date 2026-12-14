@@ -1581,8 +1581,8 @@
 
   /**
    * Sets up scroll-triggered reveal animations with staggered delays.
-   * Uses IntersectionObserver for performance. Supports multiple reveal directions
-   * (up, left, right, scale) and stagger containers for cascading child animations.
+   * Uses one canonical IntersectionObserver reveal class, replaying on viewport
+   * entry and exit while preserving staggered child animations.
    * @returns {void}
    */
   function setupScrollReveal() {
