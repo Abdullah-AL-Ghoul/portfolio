@@ -1069,7 +1069,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
 
   /** @type {(sel: string, root?: ParentNode) => Element[]} */
-  const $ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   function safeNavigationHref(value) {
     if (typeof value !== 'string' || !value.trim()) return '';
