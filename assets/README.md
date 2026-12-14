@@ -48,3 +48,4 @@ Every photo on the site has a built-in fallback:
 - Missing **recommendation photo** → shows colored initials (AB / AA / YW)
 - Missing **certificate image** → modal opens with a "not uploaded" notice
 - Missing **CV.pdf** → link breaks (404); upload the file or hide the button
+- Hero background — John Towner, “Foggy Yosemite Valley Floor” (Unsplash photo 89PFnHKg8HE); requested from the Unsplash image CDN as an optimized WebP.
