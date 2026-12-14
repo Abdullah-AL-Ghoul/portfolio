@@ -316,6 +316,26 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 }
 :root[data-theme="light"] .resume-button { color:#f4f4f5; background:#18181b; }
 .resume-button:hover { transform:scale(1.05); }
+#theme-toggle {
+  position:relative;
+  overflow:hidden;
+}
+#theme-toggle .theme-icon {
+  position:absolute;
+  top:50%;
+  left:50%;
+  display:grid;
+  place-items:center;
+  width:18px;
+  height:18px;
+  transform:translate(-50%,-50%);
+  opacity:1;
+  transition:transform .3s ease-in-out,opacity .3s ease-in-out !important;
+}
+#theme-toggle .theme-icon svg { width:18px; height:18px; }
+#theme-toggle .theme-icon-light { transform:translate(-50%,-150%); opacity:0; }
+:root[data-theme="light"] #theme-toggle .theme-icon-dark { transform:translate(-50%,150%); opacity:0; }
+:root[data-theme="light"] #theme-toggle .theme-icon-light { transform:translate(-50%,-50%); opacity:1; }
 #lang-label { font-family:var(--font-mono); font-size:.72rem; }
 .theme-picker { position:relative; }
 .theme-menu {
@@ -1245,7 +1265,6 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
 
 /* Responsive layout. */
 @media (max-width:1100px) {
-  .navbar.main-header { width:95%; padding:.55rem .9rem; }
   .nav-links.main-nav { gap:.55rem; }
   .nav-links.main-nav a { font-size:.72rem; }
   .resume-button { padding:.4rem .65rem; font-size:.7rem; }
@@ -1275,7 +1294,6 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
   .nav-links.main-nav a.active::after { display:none; }
   .nav-toggle { display:inline-grid; }
   .hero-container { grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:2rem; }
-  .hero-text-content h1 { font-size:clamp(2.7rem,6vw,4.2rem); }
   .about-grid { grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr); gap:2rem; }
   .certs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .contact-grid { grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr); }
@@ -1290,7 +1308,6 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
   .hero-section { min-height:auto; min-height:100svh; padding:6.8rem 0 5.2rem; }
   .hero-container { grid-template-columns:1fr; gap:1.8rem; width:min(calc(100% - 2rem),560px); }
   .hero-text-content { order:0; text-align:center; margin-inline:auto; }
-  .hero-text-content h1 { font-size:clamp(2.65rem,10vw,4.1rem); letter-spacing:-.06em; }
   .hero-text-content > p { margin-inline:auto; font-size:.92rem; }
   .welcome-badge { margin-bottom:1rem; }
   .hero-buttons,.social-links { justify-content:center; }
@@ -1316,7 +1333,6 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
   .footer-socials { justify-content:center; }
   .footer-column ul a { justify-content:center; }
   .contact-form button[type="submit"] { width:100%; }
-  .navbar.main-header { top:.6rem; width:calc(100% - 1rem); padding:.42rem .6rem; border-radius:18px; }
   .nav-inner { gap:.35rem; }
   .nav-actions { gap:.25rem; }
   .nav-actions .icon-btn { width:36px; height:36px; }
@@ -1325,7 +1341,6 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
 }
 @media (max-width:420px) {
   .hero-container { width:calc(100% - 1.35rem); }
-  .hero-text-content h1 { font-size:clamp(2.25rem,9.8vw,3rem); }
   .hero-buttons { flex-direction:column; align-items:stretch; }
   .hero-buttons .btn { width:100%; }
   .profile-header { align-items:flex-start; }
@@ -1333,6 +1348,15 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
   .showcase-card { padding:1.05rem; }
   .project-links a,.project-links button { min-height:38px; }
   .theme-menu { inset-inline-end:-2.5rem; }
+}
+@media (max-width:576px) {
+  .skill-group .interactive-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .skill-group .grid-item {
+    padding:.5rem 1rem;
+    font-size:.85rem;
+  }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto !important; }
@@ -1345,6 +1369,14 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
   .animate-on-scroll,.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.section-head,.section-header,.stagger-container .stagger-item {
     opacity:1 !important;
     transform:none !important;
+  }
+  .glass-card:hover,.btn:hover,.resume-button:hover,.cert-card:hover,.cert-card:hover .cert-preview,
+  .grid-item:hover,.skill-group .grid-item:hover,.social-links a:hover,.icon-btn:hover,.back-to-top:hover {
+    transform:none !important;
+  }
+  #theme-toggle .theme-icon {
+    transform:translate(-50%,-50%) !important;
+    transition:opacity .2s ease !important;
   }
 }
 @media print {

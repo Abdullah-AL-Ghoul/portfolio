@@ -947,15 +947,28 @@
     );
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEME_COLORS[theme] || '#06060e');
-    // Matches both the raw <i data-lucide> placeholder and the rendered
-    // <i data-icon> sprite wrapper — applyTheme runs before first render too.
-    const themeBtn = $('#theme-toggle [data-icon], #theme-toggle i[data-lucide]');
-    if (themeBtn) {
-      const isPlaceholder = themeBtn.hasAttribute('data-lucide');
-      const name = THEME_ICONS[theme] || 'moon';
-      if (isPlaceholder) themeBtn.setAttribute('data-lucide', name);
-      else themeBtn.setAttribute('data-icon', name);
+    // Keep both theme glyphs mounted so the icon pair can slide and fade
+    // independently of the global surface repaint.
+    const themeIcons = Array.from(document.querySelectorAll('#theme-toggle [data-theme-icon]'));
+    if (themeIcons.length) {
+      themeIcons.forEach((wrapper) => {
+        const icon = wrapper.querySelector('[data-icon], i[data-lucide]');
+        if (!icon) return;
+        const name = wrapper.dataset.themeIcon === 'light' ? 'sun' : 'moon';
+        if (icon.hasAttribute('data-lucide')) icon.setAttribute('data-lucide', name);
+        else icon.setAttribute('data-icon', name);
+      });
       if (window.lucide) window.lucide.createIcons();
+    } else {
+      // Backward-compatible fallback for any page variant with a single glyph.
+      const themeBtn = $('#theme-toggle [data-icon], #theme-toggle i[data-lucide]');
+      if (themeBtn) {
+        const isPlaceholder = themeBtn.hasAttribute('data-lucide');
+        const name = THEME_ICONS[theme] || 'moon';
+        if (isPlaceholder) themeBtn.setAttribute('data-lucide', name);
+        else themeBtn.setAttribute('data-icon', name);
+        if (window.lucide) window.lucide.createIcons();
+      }
     }
     localStorage.setItem('theme', theme);
   }
