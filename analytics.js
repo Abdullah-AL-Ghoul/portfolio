@@ -10,12 +10,16 @@
   'use strict';
 
   if (window.__pfAnalytics) return;
-  window.__pfAnalytics = true;
 
   var enabled = true;
   try {
     if (navigator.globalPrivacyControl === true) enabled = false;
   } catch (e) {}
+
+  // Respect Global Privacy Control before creating IDs, storing identifiers,
+  // registering event listeners, or sending analytics requests.
+  if (!enabled) return;
+  window.__pfAnalytics = true;
 
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
