@@ -74,6 +74,7 @@
   const CERT_INDEX = {
     'assets/certs/google-ai-fundamentals.jpg': 'certs.c10',
     'assets/certs/ma3aarf-git-github-certificate.jpg': 'certs.c11',
+    'assets/certs/fa03448a.jpg': 'certs.c11',
     'assets/certs/nvidia-ai.jpg': 'certs.c1',
     'assets/certs/openai-ai-foundations.jpg': 'certs.c2',
     'assets/certs/anthropic-claude101.png': 'certs.c3',
