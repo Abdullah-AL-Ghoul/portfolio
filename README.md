@@ -1,8 +1,8 @@
 # Abdullah Ayman AL-Ghoul — Portfolio
 
-Bilingual (EN/AR) personal portfolio for a full-stack web developer.
-Vanilla HTML/CSS/JS, no build step, PWA with offline support, 5 themes
-(dark default), an AI assistant, and an optional Supabase-backed CMS.
+Bilingual (EN/AR) personal portfolio.
+Vanilla HTML/CSS/JS with no build step, PWA/offline support, dark and light
+themes, privacy-conscious first-party analytics, and an optional Supabase CMS.
 
 **Live:** https://abdullah-portfolio26.vercel.app
 
@@ -33,13 +33,14 @@ python -m http.server
 | `cms.js` | Binds Supabase content into the DOM (graceful degradation) |
 | `analytics.js` | Privacy-preserving, cookie-less analytics |
 | `sw.js`, `manifest.webmanifest` | PWA offline shell |
-| `api/` | Vercel serverless functions (`/api/content`, `/api/contact`, `/api/track`, `/api/chat`, `/api/cv-download`) |
+| `api/` | Vercel serverless functions (`/api/content`, `/api/contact`, `/api/track`, `/api/cv-download`) |
 | `supabase/migrations/` | Postgres schema, storage and RLS policies (`0001`–`0003`) |
 | `assets/` | CV, certificates, icons and imagery |
 | `vercel.json` | Headers, caching and clean-URL config |
 
 ## Deployment
 
-Deployed on Vercel as a static site with serverless functions; content lives in
-Supabase. Environment variables (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, etc.) are
-configured in the Vercel project — see `.env.example` for the full list.
+Deployed on Vercel as a static site with optional serverless/Supabase integration.
+When Supabase environment variables are configured, the CMS and server-side
+contact storage can be enabled; otherwise the static portfolio and mailto contact
+fallback remain available. See `.env.example` for the supported variables.
