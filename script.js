@@ -472,7 +472,7 @@
       'footer.tag': 'Building with curiosity, learning with intent.',
       'footer.rights': 'All rights reserved',
       'privacy.summary': 'Privacy & Analytics',
-      'privacy.text': 'First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events, and approximate device, browser, operating-system, country, and region information to this site’s backend. The server temporarily uses the request IP for rate limiting; the application does not include the raw IP in saved analytics records. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.',
+      'privacy.text': 'First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events and their targets (such as clicked links), and approximate device, browser, operating-system, country, and region information to this site’s backend. The server temporarily processes the request IP in an in-memory rate limiter; the raw IP is not included in the application's analytics database payload. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.',
 
 
       'theme.label': 'Theme',
@@ -822,7 +822,7 @@
       'footer.tag': 'أبني بفضول، أتعلم بإصرار.',
       'footer.rights': 'جميع الحقوق محفوظة',
       'privacy.summary': 'الخصوصية والتحليلات',
-      'privacy.text': 'تستخدم التحليلات الداخلية معرّفًا عشوائيًا للزائر في localStorage ومعرّفًا للجلسة الحالية في sessionStorage. عند تفعيلها، تُرسل إلى خادم الموقع مسارات الصفحات ونطاق الإحالة ومعلمات UTM وأحداث التفاعل ومعلومات تقريبية عن الجهاز والمتصفح ونظام التشغيل والدولة والمنطقة. يستخدم الخادم عنوان IP مؤقتًا لتحديد معدل الطلبات، ولا يضيفه التطبيق إلى سجلات التحليلات المحفوظة. لا تُهيّأ التحليلات عند تفعيل إشارة Global Privacy Control. تُرسل بيانات نموذج التواصل إلى نقطة الاتصال المهيأة، أو تُفتح في برنامج البريد عند تعذّر الإرسال عبر الخادم.',
+      'privacy.text': 'تستخدم التحليلات الداخلية معرّفًا عشوائيًا للزائر في localStorage ومعرّفًا للجلسة الحالية في sessionStorage. عند تفعيلها، تُرسل إلى خادم الموقع مسارات الصفحات ونطاق الإحالة ومعلمات UTM وأحداث التفاعل وأهدافها مثل الروابط التي يضغط عليها الزائر، ومعلومات تقريبية عن الجهاز والمتصفح ونظام التشغيل والدولة والمنطقة. يعالج الخادم عنوان IP مؤقتًا داخل محدد معدل طلبات يعمل في الذاكرة، ولا يضمّنه التطبيق في بيانات التحليلات المرسلة إلى قاعدة البيانات. لا تُهيّأ التحليلات عند تفعيل إشارة Global Privacy Control. تُرسل بيانات نموذج التواصل إلى نقطة الاتصال المهيأة، أو تُفتح في برنامج البريد عند تعذّر الإرسال عبر الخادم.',
 
 
       'theme.label': 'المظهر',
