@@ -1152,27 +1152,51 @@
    */
   function setupScrollSpy() {
     const sections = $$('section[id]');
-    const links = $$('.nav-links a');
+    const nav = $('.main-nav');
+    const links = nav ? Array.from(nav.querySelectorAll('a')) : [];
+    const indicator = nav?.querySelector('.nav-indicator');
+    let activeLink = null;
+    if (!nav || !links.length) return;
+
+    function moveIndicator(link) {
+      links.forEach((anchor) => {
+        const isActive = anchor === link;
+        anchor.classList.toggle('is-active', isActive);
+        anchor.classList.toggle('active', isActive);
+        if (isActive) anchor.setAttribute('aria-current', 'location');
+        else anchor.removeAttribute('aria-current');
+      });
+
+      activeLink = link || null;
+      if (!indicator) return;
+      if (!link) {
+        indicator.style.opacity = '0';
+        indicator.style.width = '0px';
+        return;
+      }
+
+      const linkRect = link.getBoundingClientRect();
+      const navRect = link.parentElement.getBoundingClientRect();
+      indicator.style.width = `${linkRect.width}px`;
+      indicator.style.left = `${linkRect.left - navRect.left}px`;
+      indicator.style.opacity = '1';
+    }
+
+    links.forEach((link) => link.addEventListener('click', () => moveIndicator(link)));
+    window.addEventListener('resize', () => moveIndicator(activeLink), { passive: true });
 
     if (!('IntersectionObserver' in window)) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            links.forEach((l) => {
-              const isActive = l.getAttribute('href') === `#${id}`;
-              l.classList.toggle('active', isActive);
-              if (isActive) l.setAttribute('aria-current', 'location');
-              else l.removeAttribute('aria-current');
-            });
-          }
+          if (!entry.isIntersecting) return;
+          const link = links.find((anchor) => anchor.getAttribute('href') === `#${entry.target.id}`);
+          moveIndicator(link || null);
         });
       },
-      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
     );
-    sections.forEach((s) => observer.observe(s));
+    sections.forEach((section) => observer.observe(section));
   }
 
   // ============== Scroll Progress Bar ==============
