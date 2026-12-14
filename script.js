@@ -255,10 +255,10 @@
       'about.p1_desc': 'Minimal moving parts, straightforward folder structures, and self-documenting code over convoluted abstractions.',
       'about.p2_title': 'Performance by Default',
       'about.p2_desc': 'I prioritize responsive layouts, efficient assets, and clear code structure from the beginning of each project.',
-      'about.p3_title': 'Clean Contracts & Security',
-      'about.p3_desc': 'Strict schema validation, defensive API boundaries, and type safety across every layer of the data stack.',
-      'about.p4_title': 'Zero Technical Debt',
-      'about.p4_desc': 'Modular boundaries, continuous automated test gates, and clear documentation that makes future handovers seamless.',
+      'about.p3_title': 'Clear Data Contracts & API Boundaries',
+      'about.p3_desc': 'I emphasize request validation, well-defined API boundaries, and consistent data contracts.',
+      'about.p4_title': 'Maintainability by Design',
+      'about.p4_desc': 'Modular components, practical tests, and clear documentation to make future maintenance and handovers easier.',
 
       'skills.eyebrow': '// Skills',
       'skills.title': 'Technologies & Tools',
@@ -311,7 +311,7 @@
       'proj.diagram': 'Project Diagram',
       'proj.p3tag': 'Concept Proposal',
       'proj.p3t': 'Smart University Virtual Lab',
-      'proj.p3d': 'Proposed cloud-based virtual desktop infrastructure enabling university students to access a full Windows workstation from mobile devices via RDP. Designed to help students without personal computers access programming environments remotely.',
+      'proj.p3d': 'A proposed cloud virtual desktop concept for students who need remote access to university programming environments from mobile devices.',
       'proj.p3status': 'Proposal / future implementation',
 
       'proj.p4tag': 'Live',
@@ -613,10 +613,10 @@
       'about.p1_desc': 'أقل عدد من الأجزاء المتحركة، وهيكلة واضحة للمجلدات، وكود يوثّق نفسه بنفسه بعيداً عن التعقيد الزائد.',
       'about.p2_title': 'الأداء المعياري كأولوية',
       'about.p2_desc': 'أهتم ببناء واجهات متجاوبة وملفات فعّالة وبنية واضحة منذ بداية المشروع.',
-      'about.p3_title': 'عقود واضحة وأمان افتراضي',
-      'about.p3_desc': 'التحقق الصارم من المخططات، وحدود دفاعية للـ API، وأمان الأنواع في كافة طبقات البيانات.',
-      'about.p4_title': 'منع تراكم الديون التقنية',
-      'about.p4_desc': 'حدود معيارية مستقلة، وبوابات اختبارات آلية مستمرة، وتوثيق دقيق يجعل تسليم المشاريع سلساً للغاية.',
+      'about.p3_title': 'عقود بيانات واضحة وحدود API',
+      'about.p3_desc': 'أهتم بالتحقق من المدخلات، وتحديد حدود واضحة للواجهات البرمجية، واتساق نماذج البيانات.',
+      'about.p4_title': 'قابلية الصيانة من خلال التصميم',
+      'about.p4_desc': 'مكوّنات واضحة، واختبارات مناسبة، وتوثيق يساعد على صيانة المشروع وتسليمه لاحقاً.',
 
       'skills.eyebrow': '# المهارات',
       'skills.title': 'التقنيات والأدوات',
@@ -660,7 +660,7 @@
       'proj.diagram': 'مخطط المشروع',
       'proj.p3tag': 'مقترح',
       'proj.p3t': 'المختبر الجامعي الافتراضي الذكي',
-      'proj.p3d': 'مقترح لبنية سطح مكتب افتراضي سحابية تتيح لطلاب الجامعة الوصول إلى محطة عمل ويندوز كاملة من أجهزتهم المحمولة عبر RDP. صُمم لمساعدة الطلاب الذين لا يمتلكون أجهزة حاسوب شخصية.',
+      'proj.p3d': 'تصوّر لمختبر سطح مكتب افتراضي سحابي يساعد الطلاب الذين لا يملكون حواسيب شخصية على الوصول إلى بيئات البرمجة الجامعية عن بُعد من أجهزتهم المحمولة.',
       'proj.p3status': 'مقترح / تنفيذ مستقبلي',
 
       'proj.p4tag': 'مباشر',
@@ -2147,9 +2147,9 @@
         tag: 'Concept Proposal',
         title: 'Smart University Virtual Lab',
         problem: 'Many students without personal computers cannot complete programming assignments or lab work, especially during remote learning.',
-        solution: 'Proposed a cloud VDI where students sign in from any mobile device and get a full Windows workstation via RDP, covering Azure VMs, VPN access, and per-session provisioning.',
-        result: 'A ready-to-implement blueprint that turns any smartphone into a full computer for university labs.',
-        architecture: 'Azure Cloud Virtual Desktop Infrastructure (VDI) design with Bastion host security, automated session pool scaling, and HTML5 Web RDP client.',
+        solution: 'Proposed a cloud VDI concept for remote access to university lab software, with Azure virtual machines, VPN access, and per-session provisioning as planned components.',
+        result: 'A concept outlining remote access to university lab software from mobile devices and the infrastructure needed to support it.',
+        architecture: 'Proposed Azure VDI architecture with a Bastion-based access model, managed session pools, and an HTML5 remote desktop client.',
         tech: ['RDP', 'Windows', 'Azure', 'Cloud Infra', 'VPN'],
         links: [
           { id: 'status', icon: 'info', label: 'Proposal / future implementation' }
@@ -2241,9 +2241,9 @@
         tag: 'مقترح',
         title: 'المختبر الجامعي الافتراضي الذكي',
         problem: 'كثير من الطلاب بلا حواسيب شخصية لا يستطيعون إنجاز الواجبات البرمجية والعمل المخبري، خصوصاً أثناء التعلم عن بُعد.',
-        solution: 'اقترحت VDI سحابية يدخل منها الطالب من أي جهاز ويحصل على محطة ويندوز كاملة عبر RDP، مع أجهزة Azure الافتراضية والوصول عبر VPN وتجهيز الجلسات.',
-        result: 'مخطط جاهز للتنفيذ يحوّل أي هاتف إلى حاسوب كامل للمختبرات الجامعية.',
-        architecture: 'معمارية بنية تحتية سحابية عبر Microsoft Azure VDI مع بوابات Bastion الآمنة، وتوسع تلقائي للجلسات وعميل ويب خفيف بتقنية HTML5.',
+        solution: 'اقترحت تصوّر VDI سحابيًا للوصول عن بُعد إلى برامج المختبرات الجامعية، مع أجهزة Azure افتراضية ووصول VPN وتجهيز جلسات المستخدمين كمكوّنات مقترحة.',
+        result: 'تصوّر يوضح الوصول عن بُعد إلى برامج المختبرات الجامعية من الأجهزة المحمولة والبنية المطلوبة لدعم ذلك.',
+        architecture: 'معمارية VDI سحابية مقترحة عبر Azure، تتضمن نموذج وصول باستخدام Bastion، وإدارة جلسات المستخدمين، وعميل سطح مكتب بعيد عبر HTML5.',
         tech: ['RDP', 'Windows', 'Azure', 'Cloud Infra', 'VPN'],
         links: [
           { id: 'status', icon: 'info', label: 'مقترح / تنفيذ مستقبلي' }
