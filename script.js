@@ -556,6 +556,7 @@
       'nav.homeLabel': 'Go to homepage',
       'nav.primary': 'Primary navigation',
       'nav.menu': 'Open navigation menu',
+      'nav.closeMenu': 'Close navigation menu',
       'nav.changeTheme': 'Change theme',
       'nav.backToTop': 'Back to top',
       'modal.close': 'Close dialog',
@@ -1005,6 +1006,7 @@
       'nav.homeLabel': 'الانتقال إلى الصفحة الرئيسية',
       'nav.primary': 'التنقل الرئيسي',
       'nav.menu': 'فتح قائمة التنقل',
+      'nav.closeMenu': 'إغلاق قائمة التنقل',
       'nav.changeTheme': 'تغيير المظهر',
       'nav.backToTop': 'العودة إلى الأعلى',
       'modal.close': 'إغلاق النافذة',
@@ -1351,6 +1353,8 @@
     function setOpen(open) {
       links.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      const menuDict = i18n[state.lang] || i18n.en;
+      toggle.setAttribute('aria-label', menuDict[open ? 'nav.closeMenu' : 'nav.menu']);
       const icon = toggle.querySelector('[data-icon]');
       if (icon) {
         icon.setAttribute('data-icon', open ? 'x' : 'menu');
@@ -2126,6 +2130,9 @@
       dlBtn.href = src;
       dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\w\-]+/g, '_'));
 
+      img.onload = null;
+      img.onerror = null;
+      img.removeAttribute('src');
       fallback.hidden = true;
       fallback.style.display = 'none';
       const isSpritePreview = previewIndex !== null && previewIndex !== undefined;
