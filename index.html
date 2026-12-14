@@ -127,7 +127,7 @@
   <noscript>
     <style>
       .hero-text > *, .hero-visual, .hero-visual .floating-card,
-      .reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale {
+      .animate-on-scroll {
         opacity: 1 !important; transform: none !important; animation: none !important;
       }
     </style>
@@ -438,7 +438,7 @@
         </div>
 
         <div class="projects-grid">
-          <article class="project-card featured featured-primary reveal-scale project-showcase-grid" data-project="p8" data-slug="nexora" data-category="fullstack">
+          <article class="project-card featured featured-primary animate-on-scroll project-showcase-grid" data-project="p8" data-slug="nexora" data-category="fullstack">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -496,7 +496,7 @@
             </div>
           </article>
 
-          <article class="project-card featured featured-primary reveal-scale project-showcase-grid" data-project="p4" data-slug="alazher" data-category="fullstack">
+          <article class="project-card featured featured-primary animate-on-scroll project-showcase-grid" data-project="p4" data-slug="alazher" data-category="fullstack">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p4t">AL-Azher IT Hub</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -554,7 +554,7 @@
             </div>
           </article>
 
-          <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p1" data-slug="portfolio" data-category="fullstack">
+          <article class="project-card tier-2 animate-on-scroll project-showcase-grid" data-project="p1" data-slug="portfolio" data-category="fullstack">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p1t">Personal Portfolio Website</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -608,7 +608,7 @@
             </div>
           </article>
 
-          <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p2" data-slug="network" data-category="network">
+          <article class="project-card tier-2 animate-on-scroll project-showcase-grid" data-project="p2" data-slug="network" data-category="network">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p2t">Enterprise Network Design</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -655,7 +655,7 @@
             </div>
           </article>
 
-          <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p3" data-slug="virtuallab" data-category="network">
+          <article class="project-card tier-2 animate-on-scroll project-showcase-grid" data-project="p3" data-slug="virtuallab" data-category="network">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p3t">Smart University Virtual Lab</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -702,7 +702,7 @@
             </div>
           </article>
 
-          <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p5" data-slug="taskmanager" data-category="software">
+          <article class="project-card tier-3 animate-on-scroll project-showcase-grid" data-project="p5" data-slug="taskmanager" data-category="software">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p5t">Task Manager</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -745,7 +745,7 @@
             </div>
           </article>
 
-          <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p6" data-slug="library" data-category="software">
+          <article class="project-card tier-3 animate-on-scroll project-showcase-grid" data-project="p6" data-slug="library" data-category="software">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p6t">Library Management System</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -788,7 +788,7 @@
             </div>
           </article>
 
-          <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p7" data-slug="timecoach" data-category="software">
+          <article class="project-card tier-3 animate-on-scroll project-showcase-grid" data-project="p7" data-slug="timecoach" data-category="software">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p7t">SmartTimeCoach</span><span class="showcase-label">PROJECT</span></div>
               <div class="showcase-content">
@@ -848,8 +848,8 @@
         </div>
 
         <div class="certs-grid">
-          <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/google-ai-fundamentals.jpg" data-cert-title="AI Fundamentals" data-cert-org="Google · Coursera">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/google-ai-fundamentals.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/google-ai-fundamentals.jpg" data-cert-title="AI Fundamentals" data-cert-org="Google · Coursera">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/google-ai-fundamentals.jpg" alt="" width="1600" height="1236" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain"></i></span>
             <div class="cert-date" data-i18n="certs.c10d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c10o">Google · Coursera</div>
@@ -857,8 +857,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="tools software" data-cert="assets/certs/ma3aarf-git-github-certificate.jpg" data-cert-title="Learn Git & GitHub" data-cert-org="M3aarf Platform">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/ma3aarf-git-github-certificate.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="tools software" data-cert="assets/certs/ma3aarf-git-github-certificate.jpg" data-cert-title="Learn Git & GitHub" data-cert-org="M3aarf Platform">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/ma3aarf-git-github-certificate.jpg" alt="" width="848" height="1200" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="folder-git-2"></i></span>
             <div class="cert-date" data-i18n="certs.c11d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c11o">M3aarf Platform</div>
@@ -866,8 +866,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/nvidia-ai.jpg" data-cert-title="AI for All: From Basics to GenAI Practice" data-cert-org="NVIDIA Academy">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/nvidia-ai.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/nvidia-ai.jpg" data-cert-title="AI for All: From Basics to GenAI Practice" data-cert-org="NVIDIA Academy">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/nvidia-ai.jpg" alt="" width="1018" height="680" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="cpu"></i></span>
             <div class="cert-date" data-i18n="certs.c1d">Mar 2026</div>
             <div class="cert-org" data-i18n="certs.c1o">NVIDIA Academy</div>
@@ -875,8 +875,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/openai-ai-foundations.jpg" data-cert-title="AI Foundations" data-cert-org="OpenAI Academy">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/openai-ai-foundations.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/openai-ai-foundations.jpg" data-cert-title="AI Foundations" data-cert-org="OpenAI Academy">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/openai-ai-foundations.jpg" alt="" width="939" height="675" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
             <div class="cert-date" data-i18n="certs.c2d">Jul 2026</div>
             <div class="cert-org" data-i18n="certs.c2o">OpenAI Academy</div>
@@ -884,8 +884,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="ai software" data-cert="assets/certs/claude-code-in-action.jpg" data-cert-title="Claude Code in Action" data-cert-org="Anthropic · Coursera">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/claude-code-in-action.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai software" data-cert="assets/certs/claude-code-in-action.jpg" data-cert-title="Claude Code in Action" data-cert-org="Anthropic · Coursera">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/claude-code-in-action.jpg" alt="" width="1001" height="772" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
             <div class="cert-date" data-i18n="certs.c9d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c9o">Anthropic · Coursera</div>
@@ -893,8 +893,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/anthropic-claude-code-101.png" data-cert-title="Claude Code 101" data-cert-org="Anthropic">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/anthropic-claude-code-101.png" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/anthropic-claude-code-101.png" data-cert-title="Claude Code 101" data-cert-org="Anthropic">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/anthropic-claude-code-101.png" alt="" width="1005" height="774" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
             <div class="cert-date" data-i18n="certs.c8d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c8o">Anthropic</div>
@@ -902,8 +902,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/anthropic-claude101.png" data-cert-title="Claude 101" data-cert-org="Anthropic">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/anthropic-claude101.png" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/anthropic-claude101.png" data-cert-title="Claude 101" data-cert-org="Anthropic">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/anthropic-claude101.png" alt="" width="894" height="687" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
             <div class="cert-date" data-i18n="certs.c3d">Jul 2026</div>
             <div class="cert-org" data-i18n="certs.c3o">Anthropic</div>
@@ -911,8 +911,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="software" data-cert="assets/certs/saylor-cs101.jpg" data-cert-title="CS101: Introduction to Programming I" data-cert-org="Saylor Academy">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/saylor-cs101.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="software" data-cert="assets/certs/saylor-cs101.jpg" data-cert-title="CS101: Introduction to Programming I" data-cert-org="Saylor Academy">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/saylor-cs101.jpg" alt="" width="1077" height="828" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
             <div class="cert-date" data-i18n="certs.c4d">Jan 2026</div>
             <div class="cert-org" data-i18n="certs.c4o">Saylor Academy</div>
@@ -920,8 +920,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="tools" data-cert="assets/certs/icdl.jpg" data-cert-title="ICDL Base Certification" data-cert-org="Edraak">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/icdl.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="tools" data-cert="assets/certs/icdl.jpg" data-cert-title="ICDL Base Certification" data-cert-org="Edraak">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/icdl.jpg" alt="" width="1011" height="705" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="monitor-check"></i></span>
             <div class="cert-date" data-i18n="certs.c5d">Jan 2026</div>
             <div class="cert-org" data-i18n="certs.c5o">Edraak</div>
@@ -929,8 +929,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/hp-data-science.jpg" data-cert-title="Data Science & Analytics" data-cert-org="HP LIFE">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-data-science.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/hp-data-science.jpg" data-cert-title="Data Science & Analytics" data-cert-org="HP LIFE">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-data-science.jpg" alt="" width="1021" height="712" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
             <div class="cert-date" data-i18n="certs.c7d">2025</div>
             <div class="cert-org" data-i18n="certs.c7o">HP LIFE</div>
@@ -938,8 +938,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="ai tools" data-cert="assets/certs/hp-critical-thinking.jpg" data-cert-title="Critical Thinking in the Age of AI" data-cert-org="HP LIFE">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-critical-thinking.jpg" alt="" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai tools" data-cert="assets/certs/hp-critical-thinking.jpg" data-cert-title="Critical Thinking in the Age of AI" data-cert-org="HP LIFE">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-critical-thinking.jpg" alt="" width="1011" height="706" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span>
             <div class="cert-date" data-i18n="certs.c6d">2025</div>
             <div class="cert-org" data-i18n="certs.c6o">HP LIFE</div>
@@ -972,7 +972,14 @@
                   </ul>
                 </div>
               </div>
-<div class="t-item timeline-item stagger-item" data-milestone="m1">
+<div class="t-item timeline-item stagger-item">
+            <div class="t-marker timeline-dot"></div>
+            <div class="t-body timeline-content glass-card">
+              <h4 data-i18n="exp.gm">Front-End Development Trainee · Gaza Municipality</h4>
+              <span class="t-period" data-i18n="exp.gmper">July 2026 – 15 October 2026</span>
+            </div>
+          </div>
+          <div class="t-item timeline-item stagger-item" data-milestone="m1">
                 <div class="t-marker timeline-dot"></div>
                 <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m1">2026 · NVIDIA AI Certification</h4>
@@ -1034,7 +1041,7 @@
         </div>
 
         <div class="testimonials-grid">
-          <figure class="testimonial reveal-right stagger-container">
+          <figure class="testimonial animate-on-scroll stagger-container">
             <blockquote class="stagger-item" data-i18n="test.q1">
               "Abdullah is one of the most passionate students I have taught. He demonstrates strong collaboration, presentation, time management, and problem-solving skills."
             </blockquote>
@@ -1050,7 +1057,7 @@
             </figcaption>
           </figure>
 
-          <figure class="testimonial reveal-up stagger-container">
+          <figure class="testimonial animate-on-scroll stagger-container">
             <blockquote class="stagger-item" data-i18n="test.q2">
               "Abdullah has been a remarkable student and an asset to our university. He is hardworking, reliable, and works exceptionally well in teams."
             </blockquote>
@@ -1066,7 +1073,7 @@
             </figcaption>
           </figure>
 
-          <figure class="testimonial reveal-left stagger-container">
+          <figure class="testimonial animate-on-scroll stagger-container">
             <blockquote class="stagger-item" data-i18n="test.q3">
               "Abdullah is an exceptional team member who is collaborative, reliable, and a natural problem solver. A dedicated self-learner and a strong communicator who always elevates the quality of our projects."
             </blockquote>
@@ -1098,7 +1105,7 @@
           <div class="title-underline" aria-hidden="true"></div>
         </div>
         <div class="contact-grid">
-        <div class="contact-info-wrapper glass-card contact-info reveal-left">
+        <div class="contact-info-wrapper glass-card contact-info animate-on-scroll">
           <h3 data-i18n="contact.info">Contact Information</h3>
           <p data-i18n="contact.desc">
             Have an opportunity, scholarship, or a project to discuss? I'd love to hear from you.
@@ -1131,7 +1138,7 @@
           </ul>
         </div>
 
-        <form class="contact-form reveal-right" id="contact-form" action="#" method="POST" novalidate>
+        <form class="contact-form animate-on-scroll" id="contact-form" action="#" method="POST" novalidate>
           <h3 class="contact-form-title" data-i18n="form.title">Send Me a Message</h3>
           <div class="field">
             <label for="name" data-i18n="form.name">Name</label>
@@ -1175,12 +1182,12 @@
 
   <footer class="footer main-footer">
     <div class="container footer-container">
-      <div class="footer-column footer-about reveal-up">
+      <div class="footer-column footer-about animate-on-scroll">
         <div class="footer-logo"><span>&gt;_ Abdullah</span></div>
         <p data-i18n="footer.tag">Building with curiosity, learning with intent.</p>
         <p class="footer-location" data-i18n="contact.loc">Gaza, Palestine</p>
       </div>
-      <div class="footer-column footer-links reveal-up">
+      <div class="footer-column footer-links animate-on-scroll">
         <h4 class="footer-title" data-i18n="footer.quick">Quick Links</h4>
         <ul>
           <li><a href="#home" data-i18n="nav.home">Home</a></li>
@@ -1190,7 +1197,7 @@
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
-      <div class="footer-column footer-connect reveal-up">
+      <div class="footer-column footer-connect animate-on-scroll">
         <h4 class="footer-title" data-i18n="footer.connect">Connect with me</h4>
         <div class="footer-socials">
           <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
@@ -1201,6 +1208,10 @@
     </div>
     <div class="footer-bottom">
       <p class="footer-copy">© <span id="year"></span> Abdullah Ayman AL-Ghoul · <span data-i18n="footer.rights">All rights reserved</span></p>
+      <details class="privacy-disclosure">
+        <summary data-i18n="privacy.summary">Privacy &amp; Analytics</summary>
+        <p data-i18n="privacy.text">First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events, and approximate device, browser, operating-system, country, and region information to this site's backend. The server temporarily uses the request IP for rate limiting; the application does not include the raw IP in saved analytics records. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.</p>
+      </details>
     </div>
   </footer>
 
@@ -1285,7 +1296,7 @@
         </a>
       </div>
       <div class="cert-modal-body">
-        <img id="cert-modal-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Certificate preview" loading="lazy" decoding="async" />
+        <img id="cert-modal-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Certificate preview" width="1200" height="900" loading="lazy" decoding="async" />
         <div class="cert-modal-fallback" id="cert-modal-fallback" hidden>
           <i data-lucide="image-off"></i>
           <p data-i18n="certs.noimage">Certificate image not uploaded yet.</p>
