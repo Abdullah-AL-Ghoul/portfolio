@@ -1135,21 +1135,27 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 .back-to-top.visible { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); }
 .back-to-top:hover { border-color:var(--accent); }
 
-/* Reveal motion is deliberately modest and respects reduced-motion. */
-.animate-on-scroll,.reveal-up,.reveal-left,.reveal-right,.reveal-scale {
+/* Reveal motion follows the reference timing and replays on every viewport entry. */
+.animate-on-scroll {
   opacity:0;
-  transition:opacity .65s ease,transform .65s var(--ease-out);
+  transform:translateY(30px);
+  transition:opacity .6s ease-out,transform .6s ease-out;
 }
-.animate-on-scroll,.reveal-up { transform:translateY(22px); }
+.animate-on-scroll.is-visible { opacity:1; transform:translateY(0); }
+.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.section-head,.section-header {
+  opacity:0;
+  transition:opacity .6s ease-out,transform .6s ease-out;
+}
+.reveal,.reveal-up,.section-head,.section-header { transform:translateY(22px); }
 .reveal-left { transform:translateX(-22px); }
 .reveal-right { transform:translateX(22px); }
 .reveal-scale { transform:scale(.975); }
-.animate-on-scroll.revealed,.reveal-up.revealed,.reveal-left.revealed,.reveal-right.revealed,.reveal-scale.revealed {
+.reveal.is-visible,.reveal-up.is-visible,.reveal-left.is-visible,.reveal-right.is-visible,.reveal-scale.is-visible,.section-head.is-visible,.section-header.is-visible {
   opacity:1;
   transform:none;
 }
 .stagger-container .stagger-item { opacity:0; transform:translateY(14px); transition:opacity .45s ease,transform .45s var(--ease-out); }
-.stagger-container.revealed .stagger-item { opacity:1; transform:none; }
+.stagger-container.is-visible .stagger-item { opacity:1; transform:none; }
 [data-theme-switching] *,[data-theme-switching] *::before,[data-theme-switching] *::after { transition:none !important; animation:none !important; }
 
 /* Recruiter snapshot reduces decoration but preserves readable content. */
@@ -1249,8 +1255,17 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
   .theme-menu { inset-inline-end:-2.5rem; }
 }
 @media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-  .animate-on-scroll,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.stagger-container .stagger-item { opacity:1 !important; transform:none !important; }
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after {
+    animation:none !important;
+    transition-property:color,background-color,border-color,fill,stroke !important;
+    transition-duration:.2s !important;
+    scroll-behavior:auto !important;
+  }
+  .animate-on-scroll,.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.section-head,.section-header,.stagger-container .stagger-item {
+    opacity:1 !important;
+    transform:none !important;
+  }
 }
 @media print {
   :root { color-scheme:light; --bg:#fff; --text:#111; --text-dim:#333; --bg-elev:#fff; --border:#ddd; }

@@ -1518,51 +1518,43 @@
    * @returns {void}
    */
   function setupScrollReveal() {
-    // Select all our animation classes
     const SELECTORS = '.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .section-head, .section-header, .animate-on-scroll';
     const els = $$(SELECTORS);
     if (!els.length) return;
 
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('revealed'));
+      els.forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const el = entry.target;
+          el.classList.toggle('is-visible', entry.isIntersecting);
           if (!entry.isIntersecting) return;
 
-          const el = entry.target;
           const parent = el.parentElement;
-
-          // Smart Stagger: Find siblings in the same container with ANY reveal class
           let parentDelay = 0;
           if (parent) {
-            const siblings = Array.from(parent.children).filter(c =>
-              c.className.match(/reveal/)
+            const siblings = Array.from(parent.children).filter((child) =>
+              child.className.match(/reveal|animate-on-scroll|section-header|section-head/)
             );
             const idx = siblings.indexOf(el);
             if (idx > -1) {
               parentDelay = idx * STAGGER_DELAY_MS;
-              // Stagger delay multiplier for a smooth cascading effect
               el.style.transitionDelay = `${parentDelay}ms`;
             }
           }
 
-          // Handle dynamic stagger for child items BEFORE revealing
           if (el.classList.contains('stagger-container')) {
-            const items = el.querySelectorAll('.stagger-item');
-            items.forEach((item, idx) => {
-              item.style.transitionDelay = `${parentDelay + (idx * ITEM_STAGGER_DELAY_MS)}ms`;
+            el.querySelectorAll('.stagger-item').forEach((item, idx) => {
+              item.style.transitionDelay = `${parentDelay + idx * ITEM_STAGGER_DELAY_MS}ms`;
             });
           }
-
-          el.classList.add('revealed');
-          observer.unobserve(el);
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -5% 0px' }
+      { threshold: 0.1 }
     );
 
     els.forEach((el) => observer.observe(el));
