@@ -852,10 +852,12 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   position:relative;
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
+  align-items:stretch;
   min-width:0;
   min-height:200px;
   padding:1.25rem;
+  overflow:hidden;
+  isolation:isolate;
   border:1px solid var(--border);
   border-radius:var(--radius);
   color:var(--text);
@@ -863,9 +865,21 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   text-align:start;
   cursor:pointer;
   box-shadow:0 8px 22px rgba(0,0,0,.06);
-  transition:transform .24s var(--ease-out),border-color .24s ease,box-shadow .24s ease;
+  transition:all .4s cubic-bezier(.175,.885,.32,1.275);
 }
-.cert-card:hover { transform:translateY(-5px); border-color:var(--accent); box-shadow:var(--glass-shadow); }
+.cert-card:hover { transform:translateY(-10px); border-color:var(--accent); box-shadow:0 20px 40px rgba(0,0,0,.4); }
+.cert-card::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:0;
+  opacity:0;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);
+  transition:opacity .3s ease;
+}
+.cert-card:hover::before { opacity:1; }
+.cert-card > * { position:relative; z-index:1; }
 .cert-icon { display:grid; place-items:center; width:42px; height:42px; margin-bottom:1rem; border-radius:12px; color:var(--accent); background:var(--accent-glow); }
 .cert-icon i,.cert-icon svg { width:22px; height:22px; }
 .cert-date { margin-bottom:.35rem; color:var(--text-faint); font-family:var(--font-mono); font-size:.68rem; }
@@ -1056,6 +1070,11 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   -webkit-backdrop-filter:blur(9px);
   backdrop-filter:blur(9px);
 }
+.cert-modal-backdrop {
+  background:rgba(0,0,0,.9);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
 .case-modal-content,.tl-modal-content,.rec-modal-content,.cert-modal-content {
   position:relative;
   z-index:1;
@@ -1114,12 +1133,26 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 .rec-modal-quote { margin:0; color:var(--text-dim); font-size:.95rem; line-height:1.9; }
 .rec-modal-footer { padding-top:1rem; border-top:1px solid var(--border); }
 .rec-modal-badge { display:inline-flex; align-items:center; gap:.45rem; color:var(--success); font-size:.72rem; font-weight:700; }
-.cert-modal-content { display:flex; flex-direction:column; width:min(100%,1000px); max-height:92vh; padding:1.25rem; }
+.cert-modal-content {
+  display:flex;
+  flex-direction:column;
+  width:min(100%,1000px);
+  max-height:92vh;
+  padding:1.25rem;
+  opacity:0;
+  transform:scale(.95);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .4s ease;
+}
+.cert-modal:not([hidden]) .cert-modal-content { opacity:1; transform:scale(1); }
+@starting-style {
+  .cert-modal:not([hidden]) .cert-modal-content { opacity:0; transform:scale(.95); }
+}
+.cert-modal-close:hover { color:#fff; border-color:#ef4444; background:#ef4444; }
 .cert-modal-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.15rem 3rem .9rem 0; }
 .cert-modal-header h3 { font-size:1rem; }
 .cert-modal-org { margin:.25rem 0 0; color:var(--text-faint); font-size:.75rem; }
 .cert-modal-body { display:grid; place-items:center; min-height:200px; overflow:auto; border-radius:12px; background:rgba(0,0,0,.15); }
-.cert-modal-body img { width:100%; max-height:72vh; object-fit:contain; }
+.cert-modal-body img { width:100%; max-height:72vh; object-fit:contain; cursor:crosshair; }
 .cert-modal-fallback { padding:2rem; color:var(--text-dim); text-align:center; }
 .cert-modal-hint { color:var(--text-faint); font-size:.75rem; }
 .toast-notify {
@@ -1662,9 +1695,9 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
   height:100%;
   object-fit:contain;
   object-position:center;
-  transition:transform .35s var(--ease-out);
+  transition:transform .5s ease;
 }
-.cert-card:hover .cert-preview { transform:scale(1.035); }
+.cert-card:hover .cert-preview { transform:scale(1.05); }
 .cert-icon { width:34px; height:34px; margin:0 0 .45rem; }
 .cert-date { margin:0; }
 .cert-org { margin:0; }
