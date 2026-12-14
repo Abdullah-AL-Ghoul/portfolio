@@ -17,8 +17,17 @@
   } catch (e) {}
 
   // Respect Global Privacy Control before creating IDs, storing identifiers,
-  // registering event listeners, or sending analytics requests.
-  if (!enabled) return;
+  // registering event listeners, or sending analytics requests. Clear identifiers
+  // created by an earlier visit where storage is available.
+  if (!enabled) {
+    try {
+      localStorage.removeItem('pf_visitor_id');
+      localStorage.removeItem('pf_session_count');
+      sessionStorage.removeItem('pf_session_id');
+      sessionStorage.removeItem('pf_page_count');
+    } catch (e) {}
+    return;
+  }
   window.__pfAnalytics = true;
 
   function uuid() {
