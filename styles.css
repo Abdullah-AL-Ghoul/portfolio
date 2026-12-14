@@ -1084,6 +1084,37 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 .footer-socials a:hover { color:var(--text); border-color:var(--accent); }
 .footer-bottom { padding:1.15rem 1rem; border-top:1px solid var(--border); text-align:center; }
 .footer-copy { margin:0; color:var(--text-faint); font-size:.72rem; }
+.privacy-disclosure {
+  max-width:1000px;
+  margin:.65rem auto 0;
+  color:var(--text-dim);
+  font-size:.74rem;
+  line-height:1.75;
+}
+.privacy-disclosure summary {
+  display:inline-block;
+  color:var(--text);
+  font-weight:650;
+  cursor:pointer;
+  text-underline-offset:3px;
+}
+.privacy-disclosure summary:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+  border-radius:3px;
+}
+.privacy-disclosure p {
+  max-width:920px;
+  margin:.65rem auto 0;
+  padding:.9rem 1rem;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--text-dim);
+  background:var(--bg-elev-2);
+  font-size:.72rem;
+  line-height:1.8;
+  text-align:start;
+}
 
 /* Shared dialogs, modal focus surfaces and toast feedback. */
 .case-modal,.tl-modal,.rec-modal,.cert-modal {
@@ -1241,23 +1272,12 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   transition:opacity .6s ease-out,transform .6s ease-out;
 }
 .animate-on-scroll.is-visible { opacity:1; transform:translateY(0); }
-.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.section-head,.section-header {
-  opacity:0;
-  transition:opacity .6s ease-out,transform .6s ease-out;
-}
-.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.section-head,.section-header {
-  transform:translateY(30px);
-}
-.reveal.is-visible,.reveal-up.is-visible,.reveal-left.is-visible,.reveal-right.is-visible,.reveal-scale.is-visible,.section-head.is-visible,.section-header.is-visible {
-  opacity:1;
-  transform:none;
-}
 .stagger-container .stagger-item { opacity:0; transform:translateY(14px); transition:opacity .45s ease,transform .45s var(--ease-out); }
 .stagger-container.is-visible .stagger-item { opacity:1; transform:none; }
 [data-theme-switching] *,[data-theme-switching] *::before,[data-theme-switching] *::after { transition:none !important; animation:none !important; }
 
 /* Recruiter snapshot reduces decoration but preserves readable content. */
-body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recruiter-mode .reveal-left,body.recruiter-mode .reveal-right,body.recruiter-mode .reveal-scale {
+body.recruiter-mode .animate-on-scroll {
   opacity:1 !important;
   transform:none !important;
 }
@@ -1365,7 +1385,7 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
     transition-duration:.2s !important;
     scroll-behavior:auto !important;
   }
-  .animate-on-scroll,.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.section-head,.section-header,.stagger-container .stagger-item {
+  .animate-on-scroll,.stagger-container .stagger-item {
     opacity:1 !important;
     transform:none !important;
   }
@@ -1566,6 +1586,13 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
   font-size:.9rem;
   font-weight:500;
   text-align:center;
+}
+
+/* Light theme: keep skill labels readable on the light skill-card surface. */
+:root[data-theme="light"] .skill-group .grid-item {
+  color:var(--text);
+  border-color:var(--border-strong);
+  background:var(--bg-elev-2);
 }
 :root[data-theme="light"] .grid-item:hover,:root[data-theme="light"] .skill-group .grid-item:hover {
   color:#212121;
