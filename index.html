@@ -843,23 +843,32 @@
     <section class="content-section alt" id="certs">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <span class="section-badge" data-index="04" data-i18n="certs.eyebrow">// Certifications</span>
-          <h2 class="section-title" data-i18n="certs.title">Verified Credentials</h2>
+          <span class="section-badge" data-index="04" data-i18n="certs.eyebrow">// Credentials & Learning</span>
+          <h2 class="section-title" data-i18n="certs.title">Credentials & Learning</h2>
           <div class="title-underline" aria-hidden="true"></div>
+          <p class="credentials-intro" data-i18n="certs.intro">A documented record of certifications, course completions and structured training.</p>
+          <div class="cert-filter-bar" role="group" aria-label="Filter credentials">
+            <button type="button" class="cert-filter is-active" data-cert-filter="all" aria-pressed="true" data-i18n="certs.filter.all">All</button>
+            <button type="button" class="cert-filter" data-cert-filter="ai" aria-pressed="false" data-i18n="certs.filter.ai">AI & Data</button>
+            <button type="button" class="cert-filter" data-cert-filter="development" aria-pressed="false" data-i18n="certs.filter.dev">Software & Web</button>
+            <button type="button" class="cert-filter" data-cert-filter="digital" aria-pressed="false" data-i18n="certs.filter.digital">Digital Skills</button>
+            <button type="button" class="cert-filter" data-cert-filter="training" aria-pressed="false" data-i18n="certs.filter.training">Training Programs</button>
+            <span class="cert-result-count"><strong id="certs-result-count">22</strong> <span data-i18n="certs.countLabel">records</span></span>
+          </div>
           
         </div>
 
         <div class="certs-grid">
-          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/google-ai-fundamentals.jpg" data-cert-title="AI Fundamentals" data-cert-org="Google · Coursera">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/google-ai-fundamentals.jpg" alt="" width="1600" height="1236" loading="lazy" decoding="async"></span>
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/google-ai-professional.webp" data-cert-title="Google AI Professional Certificate" data-cert-org="Google · Coursera" data-cert-verify="https://coursera.org/verify/professional-cert/9OCLNO9M6MBF">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/google-ai-professional.webp" alt="" width="360" height="240" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain"></i></span>
-            <div class="cert-date" data-i18n="certs.c10d">Aug 2026</div>
-            <div class="cert-org" data-i18n="certs.c10o">Google · Coursera</div>
-            <span class="cert-title" data-i18n="certs.c10t">AI Fundamentals</span>
-            <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
+            <div class="cert-date" data-i18n="certs.c12d">4 Sep 2026</div>
+            <div class="cert-org" data-i18n="certs.c12o">Google · Coursera</div>
+            <span class="cert-title" data-i18n="certs.c12t">Google AI Professional Certificate</span>
+            <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Certificate documented</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card animate-on-scroll" data-category="tools software" data-cert="assets/certs/ma3aarf-git-github-certificate.jpg" data-cert-title="Learn Git & GitHub" data-cert-org="M3aarf Platform">
+          <button type="button" class="cert-card animate-on-scroll" data-category="development" data-cert="assets/certs/ma3aarf-git-github-certificate.jpg" data-cert-title="Learn Git & GitHub" data-cert-org="M3aarf Platform">
             <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/ma3aarf-git-github-certificate.jpg" alt="" width="848" height="1200" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="folder-git-2"></i></span>
             <div class="cert-date" data-i18n="certs.c11d">Aug 2026</div>
@@ -877,7 +886,7 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/openai-ai-foundations.jpg" data-cert-title="AI Foundations" data-cert-org="OpenAI Academy">
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/openai-ai-foundations.jpg" data-cert-title="AI Foundations" data-cert-verify="https://academy.openai.com/public/certificate/48whq3rivu" data-cert-org="OpenAI Academy">
             <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/openai-ai-foundations.jpg" alt="" width="939" height="675" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
             <div class="cert-date" data-i18n="certs.c2d">Jul 2026</div>
@@ -886,7 +895,7 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card animate-on-scroll" data-category="ai software" data-cert="assets/certs/claude-code-in-action.jpg" data-cert-title="Claude Code in Action" data-cert-org="Anthropic · Coursera">
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai development" data-cert="assets/certs/claude-code-in-action.jpg" data-cert-title="Claude Code in Action" data-cert-org="Anthropic · Coursera">
             <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/claude-code-in-action.jpg" alt="" width="1001" height="772" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
             <div class="cert-date" data-i18n="certs.c9d">Aug 2026</div>
@@ -913,16 +922,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card animate-on-scroll" data-category="software" data-cert="assets/certs/saylor-cs101.jpg" data-cert-title="CS101: Introduction to Programming I" data-cert-org="Saylor Academy">
-            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/saylor-cs101.jpg" alt="" width="1077" height="828" loading="lazy" decoding="async"></span>
-            <span class="cert-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
-            <div class="cert-date" data-i18n="certs.c4d">Jan 2026</div>
-            <div class="cert-org" data-i18n="certs.c4o">Saylor Academy</div>
-            <span class="cert-title" data-i18n="certs.c4t">CS101: Introduction to Programming I</span>
-            <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
-            <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
-          </button>
-          <button type="button" class="cert-card animate-on-scroll" data-category="tools" data-cert="assets/certs/icdl.jpg" data-cert-title="ICDL Base Certification" data-cert-org="Edraak">
+          
+          <button type="button" class="cert-card animate-on-scroll" data-category="digital" data-cert="assets/certs/icdl.jpg" data-cert-title="ICDL Base Certification" data-cert-org="Edraak">
             <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/icdl.jpg" alt="" width="1011" height="705" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="monitor-check"></i></span>
             <div class="cert-date" data-i18n="certs.c5d">Jan 2026</div>
@@ -931,7 +932,7 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/hp-data-science.jpg" data-cert-title="Data Science & Analytics" data-cert-org="HP LIFE">
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai digital" data-cert="assets/certs/hp-data-science.jpg" data-cert-title="Data Science & Analytics" data-cert-org="HP LIFE">
             <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-data-science.jpg" alt="" width="1021" height="712" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
             <div class="cert-date" data-i18n="certs.c7d">2025</div>
@@ -940,7 +941,7 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card animate-on-scroll" data-category="ai tools" data-cert="assets/certs/hp-critical-thinking.jpg" data-cert-title="Critical Thinking in the Age of AI" data-cert-org="HP LIFE">
+          <button type="button" class="cert-card animate-on-scroll" data-category="ai digital" data-cert="assets/certs/hp-critical-thinking.jpg" data-cert-title="Critical Thinking in the Age of AI" data-cert-org="HP LIFE">
             <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-critical-thinking.jpg" alt="" width="1011" height="706" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span>
             <div class="cert-date" data-i18n="certs.c6d">2025</div>
@@ -950,6 +951,145 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
         </div>
+
+          <div class="credential-groups">
+            <h3 class="credential-groups-title" data-i18n="certs.groups.title">Course breakdowns & supporting evidence</h3>
+            <details class="credential-group" data-category="ai">
+              <summary data-i18n="certs.google.summary">Google AI Professional Certificate · 8 included courses</summary>
+              <p data-i18n="certs.google.note">Completed on 4 September 2026. The eight course certificates are grouped under the professional credential.</p>
+              <ol class="credential-course-list"><li><a href="https://coursera.org/verify/ZYMWN1VA3DGV" target="_blank" rel="noopener noreferrer">AI Fundamentals</a><time>29 Aug 2026</time></li><li><a href="https://coursera.org/verify/3MHTKXNRDJLB" target="_blank" rel="noopener noreferrer">AI for Brainstorming and Planning</a><time>31 Aug 2026</time></li><li><a href="https://coursera.org/verify/R50AYJRFCJ9T" target="_blank" rel="noopener noreferrer">AI for Research and Insights</a><time>2 Sep 2026</time></li><li><a href="https://coursera.org/verify/XODUVVLYN8VG" target="_blank" rel="noopener noreferrer">AI for Writing and Communicating</a><time>4 Sep 2026</time></li><li><a href="https://coursera.org/verify/X1TRAORPUECN" target="_blank" rel="noopener noreferrer">AI for Content Creation</a><time>4 Sep 2026</time></li><li><a href="https://coursera.org/verify/ZC8TUHY241G7" target="_blank" rel="noopener noreferrer">AI for Data Analysis</a><time>4 Sep 2026</time></li><li><a href="https://coursera.org/verify/Z15A0U4PC1UD" target="_blank" rel="noopener noreferrer">AI for App Building</a><time>4 Sep 2026</time></li><li><a href="https://coursera.org/verify/F2KLBE00FR96" target="_blank" rel="noopener noreferrer">AI for App Deployment</a><time>4 Sep 2026</time></li></ol>
+              <div class="credential-supplementary"><span data-i18n="certs.google.badges">Supplementary Credly badges</span><a href="https://www.credly.com/go/kdSQ33Ui" target="_blank" rel="noopener noreferrer">AI Fundamentals</a><a href="https://www.credly.com/go/SjgcjEL1" target="_blank" rel="noopener noreferrer">AI for App Building</a></div>
+            </details>
+            <details class="credential-group" data-category="digital">
+              <summary data-i18n="certs.icdl.summary">ICDL Base · 4 module completions</summary>
+              <p data-i18n="certs.icdl.note">Four level-completion documents supporting the ICDL Base credential, not four separate Base certifications.</p>
+              <ul class="credential-course-list">
+                <li><span data-i18n="certs.icdl.m1">Computer Essentials</span><time>16 Jan 2026</time></li>
+                <li><span data-i18n="certs.icdl.m2">Internet & Email Essentials</span><time>17 Jan 2026</time></li>
+                <li><span data-i18n="certs.icdl.m3">Word Processing</span><time>18 Jan 2026</time></li>
+                <li><span data-i18n="certs.icdl.m4">Excel Spreadsheets</span><time>21 Jan 2026</time></li>
+              </ul>
+            </details>
+            <details class="credential-group" data-category="training">
+              <summary data-i18n="certs.avatar.summary">Avatar IT · 90 documented training hours</summary>
+              <p data-i18n="certs.avatar.note">Three certificates issued 13 October 2026: 10 hours in LinkedIn visibility, 10 hours in AI-powered workflows, and 70 hours in freelancing and remote work.</p>
+              <ul class="credential-course-list">
+                <li><span data-i18n="certs.c19t">Digital Presence & Professional Visibility on LinkedIn</span><time>10 h · 26 Jul–5 Aug 2026</time></li>
+                <li><span data-i18n="certs.c20t">AI-Powered Productivity & Digital Workflows</span><time>10 h · 6–17 Aug 2026</time></li>
+                <li><span data-i18n="certs.c21t">Freelancing & Remote Work Enablement</span><time>70 h · 22 Aug–10 Oct 2026</time></li>
+              </ul>
+            </details>
+          </div>
+          <div class="credential-records">
+            <article class="credential-entry" data-category="ai">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="bot"></i></span><span class="credential-entry-date" data-i18n="certs.c13d">9 Oct 2026</span></div>
+              <div class="credential-entry-org">Google · Coursera</div>
+              <h3 data-i18n="certs.c13t">Crash Course on Python</h3>
+              <p data-i18n="certs.c13desc">A foundational Python course covering core programming concepts and practical coding.</p>
+              
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              <a class="credential-verify" href="https://coursera.org/verify/WW9VHP9NSEB7" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Verify online</span> <i data-lucide="arrow-up-right"></i></a></div>
+            </article>
+            <article class="credential-entry" data-category="ai">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span><span class="credential-entry-date" data-i18n="certs.c14d">Date not stated on certificate</span></div>
+              <div class="credential-entry-org">Anthropic</div>
+              <h3 data-i18n="certs.c14t">AI Fluency: Framework & Foundations</h3>
+              <p data-i18n="certs.c14desc">Certificate of completion covering the AI Fluency framework and foundational concepts.</p>
+              
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="ai development">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="terminal"></i></span><span class="credential-entry-date" data-i18n="certs.c15d">Date not stated on certificate</span></div>
+              <div class="credential-entry-org">Anthropic</div>
+              <h3 data-i18n="certs.c15t">Claude with the Anthropic API</h3>
+              <p data-i18n="certs.c15desc">Certificate of completion for learning to work with Claude through the Anthropic API.</p>
+              
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="ai">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span><span class="credential-entry-date" data-i18n="certs.c16d">12 Oct 2026</span></div>
+              <div class="credential-entry-org">SkillQuest</div>
+              <h3 data-i18n="certs.c16t">Generative AI Literacy</h3>
+              <p data-i18n="certs.c16desc">Certificate of Accomplishment in generative AI literacy.</p>
+              <div class="credential-reference"><span data-i18n="certs.referenceLabel">Certificate ID</span> <code>19091268</code></div>
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="ai digital">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span><span class="credential-entry-date" data-i18n="certs.c17d">12 Oct 2026</span></div>
+              <div class="credential-entry-org">Go Digital Palestine · ITC</div>
+              <h3 data-i18n="certs.c17t">Introduction to AI for Digital Freelancers</h3>
+              <p data-i18n="certs.c17desc">Introductory course on applying AI in digital freelance work.</p>
+              <div class="credential-reference"><span data-i18n="certs.referenceLabel">Certificate ID</span> <code>gZjHVfBSit</code></div>
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              <a class="credential-verify" href="https://learning.intracen.org/verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Verify online</span> <i data-lucide="arrow-up-right"></i></a></div>
+            </article>
+            <article class="credential-entry" data-category="ai development training">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="code"></i></span><span class="credential-entry-date" data-i18n="certs.c18d">9 Nov 2026 · 12 hours</span></div>
+              <div class="credential-entry-org">TAQAT Academy</div>
+              <h3 data-i18n="certs.c18t">AI Coding — Beginner</h3>
+              <p data-i18n="certs.c18desc">A 12-hour beginner program on AI-assisted coding, prompts, app building and debugging.</p>
+              <div class="credential-reference"><span data-i18n="certs.referenceLabel">Certificate ID</span> <code>TQ-2026-01084</code></div>
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              <a class="credential-verify" href="https://taqat.academy/verify/TQ-2026-01084" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Verify online</span> <i data-lucide="arrow-up-right"></i></a></div>
+            </article>
+            <article class="credential-entry" data-category="digital training">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="user-round-check"></i></span><span class="credential-entry-date" data-i18n="certs.c19d">26 Jul–5 Aug 2026 · 10 hours</span></div>
+              <div class="credential-entry-org">Avatar Information Technology · Gaza</div>
+              <h3 data-i18n="certs.c19t">Digital Presence & Professional Visibility on LinkedIn</h3>
+              <p data-i18n="certs.c19desc">Training focused on building a professional digital presence and LinkedIn visibility.</p>
+              <div class="credential-reference"><span data-i18n="certs.referenceLabel">Certificate ID</span> <code>AVT-2026-0695</code></div>
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="ai training">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="workflow"></i></span><span class="credential-entry-date" data-i18n="certs.c20d">6–17 Aug 2026 · 10 hours</span></div>
+              <div class="credential-entry-org">Avatar Information Technology · Gaza</div>
+              <h3 data-i18n="certs.c20t">AI-Powered Productivity, Automation & Digital Workflows</h3>
+              <p data-i18n="certs.c20desc">Training on AI-assisted productivity, automation and digital workflows.</p>
+              <div class="credential-reference"><span data-i18n="certs.referenceLabel">Certificate ID</span> <code>AVT-2026-0917</code></div>
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="digital training">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="briefcase-business"></i></span><span class="credential-entry-date" data-i18n="certs.c21d">22 Aug–10 Oct 2026 · 70 hours</span></div>
+              <div class="credential-entry-org">Avatar Information Technology · Gaza</div>
+              <h3 data-i18n="certs.c21t">Freelancing & Remote Work Enablement</h3>
+              <p data-i18n="certs.c21desc">Structured training covering freelancing and remote-work readiness.</p>
+              <div class="credential-reference"><span data-i18n="certs.referenceLabel">Certificate ID</span> <code>AVT-2026-1073</code></div>
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="ai">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="brain"></i></span><span class="credential-entry-date" data-i18n="certs.c22d">1 Feb 2026</span></div>
+              <div class="credential-entry-org">HP LIFE</div>
+              <h3 data-i18n="certs.c22t">Artificial Intelligence for Beginners</h3>
+              <p data-i18n="certs.c22desc">Foundations of AI, data, practical applications and ethical considerations.</p>
+              
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="digital">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="monitor-smartphone"></i></span><span class="credential-entry-date" data-i18n="certs.c23d">17 Feb 2026</span></div>
+              <div class="credential-entry-org">HP LIFE</div>
+              <h3 data-i18n="certs.c23t">Introduction to Digital Business Skills</h3>
+              <p data-i18n="certs.c23desc">Introduction to digital business practices, tools and ways of working.</p>
+              
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+            <article class="credential-entry" data-category="development">
+              <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="braces"></i></span><span class="credential-entry-date" data-i18n="certs.c24d">29 Jul 2026 · 4.21 hours</span></div>
+              <div class="credential-entry-org">M3aarf Platform</div>
+              <h3 data-i18n="certs.c24t">Advanced HTML</h3>
+              <p data-i18n="certs.c24desc">A focused course in advanced HTML concepts and practical web markup.</p>
+              <div class="credential-reference"><span data-i18n="certs.referenceLabel">Certificate ID</span> <code>38e8f7f0</code></div>
+              <div class="credential-entry-footer"><span class="credential-file"><i data-lucide="file-check-2"></i> <span data-i18n="certs.file">Document reviewed</span></span>
+              </div>
+            </article>
+          </div>
       </div>
     </section>
 
@@ -1296,6 +1436,7 @@
         <a class="btn btn-sm btn-outline" id="cert-modal-download" download>
           <i data-lucide="download"></i> <span data-i18n="certs.download">Download</span>
         </a>
+        <a class="btn btn-sm btn-outline" id="cert-modal-verify" href="#" target="_blank" rel="noopener noreferrer" hidden><i data-lucide="badge-check"></i> <span data-i18n="certs.verify">Verify online</span></a>
       </div>
       <div class="cert-modal-body">
         <img id="cert-modal-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Certificate preview" width="1200" height="900" loading="lazy" decoding="async" />

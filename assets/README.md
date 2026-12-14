@@ -24,7 +24,8 @@ filenames below — each cert card opens its image in a lightbox when clicked.
 | Filename | Certificate |
 |----------|-------------|
 | `ma3aarf-git-github-certificate.jpg` | M3aarf Platform — Learn Git & GitHub |
-| `google-ai-fundamentals.jpg` | Google · Coursera — AI Fundamentals |
+| `google-ai-professional.webp` | Google · Coursera — AI Professional Certificate |
+| `google-ai-fundamentals.jpg` | Google · Coursera — AI Fundamentals (included course) |
 | `nvidia-ai.jpg` | NVIDIA AI for All: From Basics to GenAI Practice |
 | `openai-ai-foundations.jpg` | OpenAI Academy — AI Foundations |
 | `anthropic-claude101.png` | Anthropic — Claude 101 |
@@ -49,3 +50,6 @@ Every photo on the site has a built-in fallback:
 - Missing **certificate image** → modal opens with a "not uploaded" notice
 - Missing **CV.pdf** → link breaks (404); upload the file or hide the button
 - Hero background — John Towner, “Foggy Yosemite Valley Floor” (Unsplash photo 89PFnHKg8HE); requested from the Unsplash image CDN as an optimized WebP.
+
+
+`google-ai-professional.webp` is a crop of the original certificate supplied for the Google AI Professional Certificate. Individual course completions are listed under this parent credential to avoid double-counting.

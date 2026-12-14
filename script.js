@@ -72,6 +72,7 @@
   // Maps each certificate asset to its i18n key prefix ('certs.c1' etc.) so the
   // cert modal can show localized titles/orgs.
   const CERT_INDEX = {
+    'assets/certs/google-ai-professional.webp': 'certs.c12',
     'assets/certs/google-ai-fundamentals.jpg': 'certs.c10',
     'assets/certs/ma3aarf-git-github-certificate.jpg': 'certs.c11',
     'assets/certs/fa03448a.jpg': 'certs.c11',
@@ -89,6 +90,7 @@
   // Intrinsic dimensions are applied before changing the modal image src to
   // reserve the correct aspect ratio while each certificate is loading.
   const CERT_DIMENSIONS = {
+    'assets/certs/google-ai-professional.webp': { width: 360, height: 240 },
     'assets/certs/google-ai-fundamentals.jpg': { width: 1600, height: 1236 },
     'assets/certs/ma3aarf-git-github-certificate.jpg': { width: 848, height: 1200 },
     'assets/certs/fa03448a.jpg': { width: 848, height: 1200 },
@@ -416,7 +418,7 @@
 
       'contact.hire': 'Hire me',
 
-      'certs.badge': 'Verified',
+      'certs.badge': 'Certificate documented',
       'certs.c1t': 'AI for All: From Basics to GenAI Practice',
       'certs.c1o': 'NVIDIA Academy',
       'certs.c1d': 'Mar 2026',
@@ -434,10 +436,10 @@
       'certs.c5d': 'Jan 2026',
       'certs.c6t': 'Critical Thinking in the Age of AI',
       'certs.c6o': 'HP LIFE',
-      'certs.c6d': '2025',
+      'certs.c6d': '11 Feb 2026',
       'certs.c7t': 'Data Science & Analytics',
       'certs.c7o': 'HP LIFE',
-      'certs.c7d': '2025',
+      'certs.c7d': '10 Feb 2026',
       'certs.c8t': 'Claude Code 101',
       'certs.c8o': 'Anthropic',
       'certs.c8d': 'Aug 2026',
@@ -450,6 +452,69 @@
       'certs.c11t': 'Learn Git & GitHub',
       'certs.c11o': 'M3aarf Platform',
       'certs.c11d': 'Aug 2026',
+
+      'certs.intro': 'A documented record of certifications, course completions and structured training.',
+      'certs.filter.all': 'All',
+      'certs.filter.ai': 'AI & Data',
+      'certs.filter.dev': 'Software & Web',
+      'certs.filter.digital': 'Digital Skills',
+      'certs.filter.training': 'Training Programs',
+      'certs.countLabel': 'records',
+      'certs.file': 'Document reviewed',
+      'certs.verify': 'Verify online',
+      'certs.referenceLabel': 'Certificate ID',
+      'certs.groups.title': 'Course breakdowns & supporting evidence',
+      'certs.google.summary': 'Google AI Professional Certificate · 8 included courses',
+      'certs.google.note': 'Completed on 4 September 2026. The eight course certificates are grouped under the professional credential.',
+      'certs.google.badges': 'Supplementary Credly badges',
+      'certs.icdl.summary': 'ICDL Base · 4 module completions',
+      'certs.icdl.note': 'Four level-completion documents supporting the ICDL Base credential, not four separate Base certifications.',
+      'certs.icdl.m1': 'Computer Essentials',
+      'certs.icdl.m2': 'Internet & Email Essentials',
+      'certs.icdl.m3': 'Word Processing',
+      'certs.icdl.m4': 'Excel Spreadsheets',
+      'certs.avatar.summary': 'Avatar IT · 90 documented training hours',
+      'certs.avatar.note': 'Three certificates issued 13 October 2026: 10 hours in LinkedIn visibility, 10 hours in AI-powered workflows, and 70 hours in freelancing and remote work.',
+      'certs.c12t': 'Google AI Professional Certificate',
+      'certs.c12o': 'Google · Coursera',
+      'certs.c12d': '4 Sep 2026',
+      'certs.c13t': 'Crash Course on Python',
+      'certs.c13d': '9 Oct 2026',
+      'certs.c13desc': 'A foundational Python course covering core programming concepts and practical coding.',
+      'certs.c14t': 'AI Fluency: Framework & Foundations',
+      'certs.c14d': 'Date not stated on certificate',
+      'certs.c14desc': 'Certificate of completion covering the AI Fluency framework and foundational concepts.',
+      'certs.c15t': 'Claude with the Anthropic API',
+      'certs.c15d': 'Date not stated on certificate',
+      'certs.c15desc': 'Certificate of completion for learning to work with Claude through the Anthropic API.',
+      'certs.c16t': 'Generative AI Literacy',
+      'certs.c16d': '12 Oct 2026',
+      'certs.c16desc': 'Certificate of Accomplishment in generative AI literacy.',
+      'certs.c17t': 'Introduction to AI for Digital Freelancers',
+      'certs.c17d': '12 Oct 2026',
+      'certs.c17desc': 'Introductory course on applying AI in digital freelance work.',
+      'certs.c18t': 'AI Coding — Beginner',
+      'certs.c18d': '9 Nov 2026 · 12 hours',
+      'certs.c18desc': 'A 12-hour beginner program on AI-assisted coding, prompts, app building and debugging.',
+      'certs.c19t': 'Digital Presence & Professional Visibility on LinkedIn',
+      'certs.c19d': '26 Jul–5 Aug 2026 · 10 hours',
+      'certs.c19desc': 'Training focused on building a professional digital presence and LinkedIn visibility.',
+      'certs.c20t': 'AI-Powered Productivity, Automation & Digital Workflows',
+      'certs.c20d': '6–17 Aug 2026 · 10 hours',
+      'certs.c20desc': 'Training on AI-assisted productivity, automation and digital workflows.',
+      'certs.c21t': 'Freelancing & Remote Work Enablement',
+      'certs.c21d': '22 Aug–10 Oct 2026 · 70 hours',
+      'certs.c21desc': 'Structured training covering freelancing and remote-work readiness.',
+      'certs.c22t': 'Artificial Intelligence for Beginners',
+      'certs.c22d': '1 Feb 2026',
+      'certs.c22desc': 'Foundations of AI, data, practical applications and ethical considerations.',
+      'certs.c23t': 'Introduction to Digital Business Skills',
+      'certs.c23d': '17 Feb 2026',
+      'certs.c23desc': 'Introduction to digital business practices, tools and ways of working.',
+      'certs.c24t': 'Advanced HTML',
+      'certs.c24d': '29 Jul 2026 · 4.21 hours',
+      'certs.c24desc': 'A focused course in advanced HTML concepts and practical web markup.',
+
 
       'form.title': 'Send Me a Message',
       'form.name': 'Name',
@@ -784,7 +849,7 @@
       'recs.verified': 'توصية موثّقة',
       'recs.open': 'عرض التوصية',
 
-      'certs.badge': 'موثّقة',
+      'certs.badge': 'وثيقة الشهادة متوفرة',
       'certs.c1t': 'AI for All: من الأساسيات إلى ممارسة GenAI',
       'certs.c1o': 'أكاديمية NVIDIA',
       'certs.c1d': 'مارس 2026',
@@ -802,10 +867,10 @@
       'certs.c5d': 'يناير 2026',
       'certs.c6t': 'التفكير النقدي في عصر الذكاء الاصطناعي',
       'certs.c6o': 'HP LIFE',
-      'certs.c6d': '2025',
+      'certs.c6d': '11 فبراير 2026',
       'certs.c7t': 'علوم البيانات والتحليلات',
       'certs.c7o': 'HP LIFE',
-      'certs.c7d': '2025',
+      'certs.c7d': '10 فبراير 2026',
       'certs.c8t': 'كود كلاود 101',
       'certs.c8o': 'Anthropic',
       'certs.c8d': 'أغسطس 2026',
@@ -818,6 +883,69 @@
       'certs.c11t': 'تعلّم Git و GitHub',
       'certs.c11o': 'منصة معارف',
       'certs.c11d': 'أغسطس 2026',
+
+      'certs.intro': 'سجل موثق للشهادات وإتمام الدورات والبرامج التدريبية المنظمة.',
+      'certs.filter.all': 'الكل',
+      'certs.filter.ai': 'الذكاء الاصطناعي والبيانات',
+      'certs.filter.dev': 'البرمجيات والويب',
+      'certs.filter.digital': 'المهارات الرقمية',
+      'certs.filter.training': 'البرامج التدريبية',
+      'certs.countLabel': 'سجلًا',
+      'certs.file': 'تمت مراجعة الوثيقة',
+      'certs.verify': 'التحقق عبر الإنترنت',
+      'certs.referenceLabel': 'رقم الشهادة',
+      'certs.groups.title': 'تفاصيل الدورات والأدلة المرتبطة',
+      'certs.google.summary': 'شهادة Google AI Professional · تشمل 8 دورات',
+      'certs.google.note': 'أُكملت في 4 سبتمبر 2026. جُمعت شهادات الدورات الثماني ضمن الشهادة المهنية الرئيسية.',
+      'certs.google.badges': 'شارات Credly إضافية',
+      'certs.icdl.summary': 'شهادة ICDL Base · إتمام 4 وحدات',
+      'certs.icdl.note': 'شهادات إتمام المستويات الأربع أدلة داعمة لشهادة ICDL Base، وليست أربع شهادات Base منفصلة.',
+      'certs.icdl.m1': 'أساسيات الحاسوب',
+      'certs.icdl.m2': 'أساسيات الإنترنت والبريد الإلكتروني',
+      'certs.icdl.m3': 'معالجة النصوص',
+      'certs.icdl.m4': 'جداول البيانات Excel',
+      'certs.avatar.summary': 'Avatar IT · 90 ساعة تدريبية موثقة',
+      'certs.avatar.note': 'ثلاث شهادات صدرت في 13 أكتوبر 2026: 10 ساعات في الظهور المهني على LinkedIn، و10 ساعات في سير العمل المدعوم بالذكاء الاصطناعي، و70 ساعة في العمل الحر والعمل عن بُعد.',
+      'certs.c12t': 'شهادة Google AI Professional',
+      'certs.c12o': 'Google · Coursera',
+      'certs.c12d': '4 سبتمبر 2026',
+      'certs.c13t': 'دورة مكثفة في Python',
+      'certs.c13d': '9 أكتوبر 2026',
+      'certs.c13desc': 'دورة تأسيسية في Python تتناول مفاهيم البرمجة الأساسية والتطبيق العملي.',
+      'certs.c14t': 'الطلاقة في الذكاء الاصطناعي: الإطار والأساسيات',
+      'certs.c14d': 'التاريخ غير مذكور على الشهادة',
+      'certs.c14desc': 'شهادة إتمام تتناول إطار الطلاقة في الذكاء الاصطناعي ومفاهيمه الأساسية.',
+      'certs.c15t': 'Claude باستخدام واجهة Anthropic API',
+      'certs.c15d': 'التاريخ غير مذكور على الشهادة',
+      'certs.c15desc': 'شهادة إتمام للتعلم على استخدام Claude من خلال واجهة Anthropic API.',
+      'certs.c16t': 'محو الأمية في الذكاء الاصطناعي التوليدي',
+      'certs.c16d': '12 أكتوبر 2026',
+      'certs.c16desc': 'شهادة إنجاز في مجال فهم الذكاء الاصطناعي التوليدي.',
+      'certs.c17t': 'مقدمة في الذكاء الاصطناعي للعاملين المستقلين رقميًا',
+      'certs.c17d': '12 أكتوبر 2026',
+      'certs.c17desc': 'دورة تمهيدية حول توظيف الذكاء الاصطناعي في العمل الحر الرقمي.',
+      'certs.c18t': 'البرمجة بمساعدة الذكاء الاصطناعي — مبتدئ',
+      'certs.c18d': '9 نوفمبر 2026 · 12 ساعة',
+      'certs.c18desc': 'برنامج مبتدئ مدته 12 ساعة حول البرمجة بمساعدة الذكاء الاصطناعي وكتابة المطالبات وبناء التطبيقات وتصحيح الأخطاء.',
+      'certs.c19t': 'الحضور الرقمي والظهور المهني على LinkedIn',
+      'certs.c19d': '26 يوليو–5 أغسطس 2026 · 10 ساعات',
+      'certs.c19desc': 'تدريب يركز على بناء الحضور الرقمي المهني وتعزيز الظهور على LinkedIn.',
+      'certs.c20t': 'الإنتاجية والأتمتة وسير العمل باستخدام الذكاء الاصطناعي',
+      'certs.c20d': '6–17 أغسطس 2026 · 10 ساعات',
+      'certs.c20desc': 'تدريب حول الإنتاجية المدعومة بالذكاء الاصطناعي والأتمتة وسير العمل الرقمي.',
+      'certs.c21t': 'التمكين للعمل الحر والعمل عن بُعد',
+      'certs.c21d': '22 أغسطس–10 أكتوبر 2026 · 70 ساعة',
+      'certs.c21desc': 'برنامج تدريبي منظم حول العمل الحر والاستعداد للعمل عن بُعد.',
+      'certs.c22t': 'الذكاء الاصطناعي للمبتدئين',
+      'certs.c22d': '1 فبراير 2026',
+      'certs.c22desc': 'أساسيات الذكاء الاصطناعي والبيانات وتطبيقاته العملية والاعتبارات الأخلاقية.',
+      'certs.c23t': 'مقدمة في مهارات الأعمال الرقمية',
+      'certs.c23d': '17 فبراير 2026',
+      'certs.c23desc': 'مقدمة في ممارسات الأعمال الرقمية وأدواتها وطرق العمل الحديثة.',
+      'certs.c24t': 'HTML متقدم',
+      'certs.c24d': '29 يوليو 2026 · 4.21 ساعات',
+      'certs.c24desc': 'دورة متخصصة في مفاهيم HTML المتقدمة وكتابة ترميز صفحات الويب.',
+
 
       'footer.tag': 'أبني بفضول، أتعلم بإصرار.',
       'footer.rights': 'جميع الحقوق محفوظة',
@@ -1816,6 +1944,32 @@
    * Supports Escape key to close and click-outside to close.
    * @returns {void}
    */
+  function setupCredentialFilters() {
+    const root = document.getElementById('certs');
+    if (!root) return;
+    const buttons = Array.from(root.querySelectorAll('[data-cert-filter]'));
+    const count = document.getElementById('certs-result-count');
+    const apply = (filter) => {
+      buttons.forEach((button) => {
+        const active = button.dataset.certFilter === filter;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      const items = Array.from(root.querySelectorAll('.certs-grid .cert-card, .credential-records .credential-entry'));
+      items.forEach((item) => {
+        const categories = (item.dataset.category || '').split(/\s+/).filter(Boolean);
+        item.hidden = filter !== 'all' && !categories.includes(filter);
+      });
+      root.querySelectorAll('.credential-group').forEach((group) => {
+        const categories = (group.dataset.category || '').split(/\s+/).filter(Boolean);
+        group.hidden = filter !== 'all' && !categories.includes(filter);
+      });
+      if (count) count.textContent = String(items.filter((item) => !item.hidden).length);
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => apply(button.dataset.certFilter || 'all')));
+    apply('all');
+  }
+
   function setupCertModal() {
     const modal = $('#cert-modal');
     if (!modal) return;
@@ -1828,7 +1982,7 @@
     let lastFocused = null;
     let removeTrap = null;
 
-    function open(src, title, org) {
+    function open(src, title, org, verifyUrl) {
       lastFocused = document.activeElement;
       const dict = i18n[state.lang];
       const idx = CERT_INDEX[src];
@@ -1855,6 +2009,12 @@
         fallback.style.display = '';
       };
       img.src = src;
+      const verifyBtn = $('#cert-modal-verify');
+      if (verifyBtn) {
+        const safeVerifyUrl = typeof verifyUrl === 'string' && /^https?:\/\//i.test(verifyUrl);
+        verifyBtn.hidden = !safeVerifyUrl;
+        if (safeVerifyUrl) verifyBtn.href = verifyUrl;
+      }
       dlBtn.style.display = '';
 
       modal.hidden = false;
@@ -1879,7 +2039,7 @@
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.cert-card[data-cert]');
       if (card) {
-        open(card.dataset.cert, card.dataset.certTitle, card.dataset.certOrg);
+        open(card.dataset.cert, card.dataset.certTitle, card.dataset.certOrg, card.dataset.certVerify);
       }
     });
 
@@ -3069,6 +3229,7 @@
     setupHeroParallax();
     setupBackToTop();
     setupKeyboardShortcuts();
+    setupCredentialFilters();
     setupCertModal();
     setupRecruiterMode();
     setupTestimonialModal();
