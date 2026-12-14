@@ -779,7 +779,7 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   gap:clamp(1.1rem,2vw,2rem);
 }
 .text-features { min-width:0; }
-.text-features h1 {
+.text-features .showcase-title {
   margin:0 0 1.3rem;
   color:#18181b;
   font-size:clamp(1.45rem,2.45vw,2.35rem);
