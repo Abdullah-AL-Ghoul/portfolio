@@ -1583,6 +1583,60 @@
     els.forEach((el) => observer.observe(el));
   }
 
+  // ============== Hero Scroll Parallax ==============
+
+  function setupHeroParallax() {
+    const hero = $('#home');
+    if (!hero) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+
+    const bg = hero.querySelector('.hero-background');
+    const card = hero.querySelector('.profile-card-container');
+    const text = hero.querySelector('.hero-text-content');
+    const shapes = hero.querySelectorAll('.shape');
+    if (!bg || !card || !text || !shapes.length) return;
+
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const y = window.scrollY;
+      if (y > hero.offsetHeight) return;
+
+      bg.style.transform = `translateY(${y * 0.4}px)`;
+      card.style.transform = y === 0 ? '' : `translateY(${y * 0.15}px)`;
+      text.style.transform = `translateY(${y * 0.1}px)`;
+      shapes.forEach((shape, index) => {
+        shape.style.transform = `translateY(${y * (index + 1) * 0.1}px)`;
+      });
+    }
+
+    function onScroll() {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    }
+
+    function onMotionPreferenceChange(event) {
+      if (!event.matches) return;
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      [bg, card, text, ...shapes].forEach((element) => {
+        element.style.transform = '';
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    if (typeof reducedMotion.addEventListener === 'function') {
+      reducedMotion.addEventListener('change', onMotionPreferenceChange);
+    }
+    update();
+  }
+
   // ============== Back to Top ==============
 
   /**
@@ -2963,6 +3017,7 @@
     setupScrollProgress();
     setupTyped();
     setupScrollReveal();
+    setupHeroParallax();
     setupBackToTop();
     setupKeyboardShortcuts();
     setupCertModal();
