@@ -408,11 +408,11 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 }
 :root[data-theme="light"] .hero-background {
   background:
-    linear-gradient(110deg,rgba(248,249,252,.76) 0%,rgba(248,249,252,.64) 52%,rgba(248,249,252,.76) 100%),
+    linear-gradient(110deg,rgba(248,249,252,.38) 0%,rgba(248,249,252,.30) 52%,rgba(248,249,252,.42) 100%),
     url("https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=max&w=1600&q=50&fm=webp") center 48% / cover no-repeat;
 }
 :root[data-theme="light"] .hero-background::after {
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.08) 0%,rgba(255,255,255,.22) 100%);
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.04) 0%,rgba(255,255,255,.10) 100%);
 }
 .shape {
   position:absolute;
