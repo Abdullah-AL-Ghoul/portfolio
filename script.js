@@ -2128,22 +2128,26 @@
 
       fallback.hidden = true;
       fallback.style.display = 'none';
-      img.style.display = '';
+      const isSpritePreview = previewIndex !== null && previewIndex !== undefined;
+      img.style.display = 'none';
       const dimensions = CERT_DIMENSIONS[src] || { width: 1200, height: 900 };
       img.setAttribute('width', String(dimensions.width));
       img.setAttribute('height', String(dimensions.height));
       img.alt = titleEl.textContent || 'Certificate preview';
+      dlBtn.style.display = isSpritePreview ? 'none' : '';
       img.onload = () => {
         img.style.display = '';
         fallback.hidden = true;
         fallback.style.display = 'none';
+        if (isSpritePreview) dlBtn.style.display = '';
       };
       img.onerror = () => {
         img.style.display = 'none';
         fallback.hidden = false;
         fallback.style.display = '';
+        if (isSpritePreview) dlBtn.style.display = 'none';
       };
-      if (previewIndex !== null && previewIndex !== undefined) {
+      if (isSpritePreview) {
         const index = Number(previewIndex);
         loadCredentialSprite().then((asset) => {
           const sprite = asset.image;
@@ -2157,10 +2161,15 @@
           if (!context) throw new Error('Canvas is unavailable');
           context.drawImage(sprite, (index % 4) * tileWidth, Math.floor(index / 4) * tileHeight, tileWidth, tileHeight, 0, 0, tileWidth, tileHeight);
           const imageUrl = canvas.toDataURL('image/webp', 0.94);
+          img.setAttribute('width', String(tileWidth));
+          img.setAttribute('height', String(tileHeight));
           img.src = imageUrl;
           dlBtn.href = imageUrl;
           dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\\w\\-]+/g, '_') + '.webp');
-        }).catch(() => img.onerror());
+        }).catch(() => {
+          img.onerror();
+          dlBtn.style.display = 'none';
+        });
       } else {
         img.src = src;
       }
