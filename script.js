@@ -472,7 +472,7 @@
       'footer.tag': 'Building with curiosity, learning with intent.',
       'footer.rights': 'All rights reserved',
       'privacy.summary': 'Privacy & Analytics',
-      'privacy.text': 'First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events and their targets (such as clicked links), and approximate device, browser, operating-system, country, and region information to this site’s backend. The server temporarily processes the request IP in an in-memory rate limiter; the raw IP is not included in the application's analytics database payload. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.',
+      'privacy.text': 'First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events and their targets (such as clicked links), and approximate device, browser, operating-system, country, and region information to this site’s backend. The server temporarily processes the request IP in an in-memory rate limiter; the raw IP is not included in the analytics database payload. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.',
 
 
       'theme.label': 'Theme',
