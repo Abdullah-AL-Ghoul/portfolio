@@ -812,8 +812,8 @@
       'certs.title': 'شهادات موثقة',
       'certs.view': 'عرض الشهادة',
       'certs.download': 'تحميل',
-      'certs.noimage': 'لم يتم رفع صورة الشهادة بعد.',
-      'certs.noimageHint': 'ضع الملف في assets/certs/ ثم أعد تحميل الصفحة.',
+      'certs.noimage': 'معاينة الشهادة غير متاحة حاليًا.',
+      'certs.noimageHint': 'تحقق من الاتصال ثم حاول مجددًا.',
 
       'exp.eyebrow': '# الخبرة',
       'exp.title': 'الخبرة والإنجازات',
@@ -1223,29 +1223,50 @@
     const menu = $('#theme-menu');
     if (!toggle || !menu) return;
 
+    const choices = () => Array.from(menu.querySelectorAll('[data-theme-choice]'));
     const setOpen = (open) => {
       menu.hidden = !open;
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
 
     const syncChecks = () => {
-      $$('[data-theme-choice]', menu).forEach((btn) => {
+      choices().forEach((btn) => {
         btn.setAttribute('aria-checked', btn.dataset.themeChoice === state.theme ? 'true' : 'false');
       });
     };
 
     toggle.addEventListener('click', () => {
-      setOpen(menu.hidden);
+      const opening = menu.hidden;
+      setOpen(opening);
       syncChecks();
+      if (opening) {
+        const selected = choices().find((btn) => btn.getAttribute('aria-checked') === 'true') || choices()[0];
+        if (selected) selected.focus();
+      }
     });
 
-    $$('[data-theme-choice]', menu).forEach((btn) => {
+    choices().forEach((btn) => {
       btn.addEventListener('click', () => {
         applyTheme(btn.dataset.themeChoice);
         if (window.PFTrack) window.PFTrack('theme_change', btn.dataset.themeChoice);
         setOpen(false);
         syncChecks();
+        toggle.focus();
       });
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const items = choices();
+      const index = items.indexOf(document.activeElement);
+      if (index < 0 || !items.length) return;
+      let next = index;
+      if (e.key === 'ArrowDown') next = (index + 1) % items.length;
+      else if (e.key === 'ArrowUp') next = (index - 1 + items.length) % items.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      else return;
+      e.preventDefault();
+      items[next].focus();
     });
 
     document.addEventListener('click', (e) => {
@@ -1253,7 +1274,10 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
 
     syncChecks();
@@ -2064,9 +2088,7 @@
         const categories = (group.dataset.category || '').split(/\s+/).filter(Boolean);
         group.hidden = filter !== 'all' && !categories.includes(filter);
       });
-      if (count) count.textContent = String(
-        items.filter((item) => !item.hidden).length + groups.filter((group) => !group.hidden).length
-      );
+      if (count) count.textContent = String(items.filter((item) => !item.hidden).length);
     };
     buttons.forEach((button) => button.addEventListener('click', () => apply(button.dataset.certFilter || 'all')));
     apply('all');
