@@ -86,6 +86,23 @@
     'assets/certs/hp-data-science.jpg': 'certs.c7'
   };
 
+  // Intrinsic dimensions are applied before changing the modal image src to
+  // reserve the correct aspect ratio while each certificate is loading.
+  const CERT_DIMENSIONS = {
+    'assets/certs/google-ai-fundamentals.jpg': { width: 1600, height: 1236 },
+    'assets/certs/ma3aarf-git-github-certificate.jpg': { width: 848, height: 1200 },
+    'assets/certs/fa03448a.jpg': { width: 848, height: 1200 },
+    'assets/certs/nvidia-ai.jpg': { width: 1018, height: 680 },
+    'assets/certs/openai-ai-foundations.jpg': { width: 939, height: 675 },
+    'assets/certs/claude-code-in-action.jpg': { width: 1001, height: 772 },
+    'assets/certs/anthropic-claude-code-101.png': { width: 1005, height: 774 },
+    'assets/certs/anthropic-claude101.png': { width: 894, height: 687 },
+    'assets/certs/saylor-cs101.jpg': { width: 1077, height: 828 },
+    'assets/certs/icdl.jpg': { width: 1011, height: 705 },
+    'assets/certs/hp-data-science.jpg': { width: 1021, height: 712 },
+    'assets/certs/hp-critical-thinking.jpg': { width: 1011, height: 706 }
+  };
+
   // Phrases the hero rotating-typed animation cycles through, per language.
   const TYPED_PHRASES = {
     en: [
@@ -153,13 +170,13 @@
 
       'freelance.eyebrow': '// Work with me',
       'freelance.title': 'Solving Real Engineering Challenges',
-      'freelance.intro': 'From technical bottlenecks to scalable production systems — I build dependable web applications, custom APIs, and practical AI integrations tailored to your goals.',
-      'freelance.p1_t': 'Clean Architecture & Scale',
-      'freelance.p1_d': 'Structured database design, resilient API endpoints, and clean modular code built to grow with your users without accumulating technical debt.',
+      'freelance.intro': 'From technical challenges to practical web solutions — I build responsive interfaces, API integrations, and AI-assisted workflows based on clear requirements.',
+      'freelance.p1_t': 'Architecture & Maintainability',
+      'freelance.p1_d': 'Organized data models, clear API boundaries, and modular code that make projects easier to understand, test, and maintain.',
       'freelance.p2_t': 'Modern Web & Practical AI',
-      'freelance.p2_d': 'Fast, responsive bilingual user experiences (LTR & RTL) integrated with cutting-edge AI models to automate workflows and drive real business outcomes.',
-      'freelance.p3_t': 'Direct Delivery & Reliability',
-      'freelance.p3_d': 'Clear milestone updates, rigorously tested deliverables, proactive communication, and dedicated post-launch support with zero guesswork.',
+      'freelance.p2_d': 'Responsive bilingual interfaces (LTR & RTL) with AI API integrations where they provide practical value.',
+      'freelance.p3_t': 'Clear Delivery & Communication',
+      'freelance.p3_d': 'Clear milestone updates, deliverables tested against agreed requirements, proactive communication, and follow-up support by agreement.',
       'freelance.proc_kicker': 'Process',
       'freelance.proc_title': 'How We Turn Your Idea Into Reality',
       'freelance.s1_t': 'Scope & Architecture',
@@ -167,17 +184,17 @@
       'freelance.s2_t': 'Interactive Prototype',
       'freelance.s2_d': 'Rapid UI scaffolding and data contract alignment so you see and test the vision early.',
       'freelance.s3_t': 'Sprint Build & Testing',
-      'freelance.s3_d': 'Production-grade implementation with automated checks, security rules, and performance audits.',
+      'freelance.s3_d': 'Implementation and testing of the agreed functionality, with a focused review of access control and practical performance requirements.',
       'freelance.s4_t': 'Deploy & Handover',
-      'freelance.s4_d': 'Seamless cloud deployment, documentation, 100% code ownership, and continued support.',
+      'freelance.s4_d': 'Deployment setup, project documentation, source-code handover, and follow-up support by agreement.',
       'freelance.cta_h': 'Have a project or problem to solve?',
-      'freelance.cta_p': "Let's discuss how we can build it together with high precision and fast turnaround.",
+      'freelance.cta_p': 'Let’s review your requirements and define a clear scope, priorities, and timeline.',
       'freelance.cta_btn': 'Discuss Your Project',
       'freelance.cta_wa': 'WhatsApp Message',
-      'freelance.g1': '100% Code Ownership',
-      'freelance.g2': 'Clean Architecture & Tests',
+      'freelance.g1': 'Source-Code Handover',
+      'freelance.g2': 'Maintainable Code & Testing',
       'freelance.g3': 'Responsive & Bilingual (AR/EN)',
-      'freelance.g4': 'Post-Launch Support',
+      'freelance.g4': 'Agreed Follow-up Support',
       'freelance.view': 'View profile',
 
 
@@ -186,7 +203,7 @@
 
       'arch.eyebrow': '// System Architecture & Modeling',
       'arch.title': 'Interactive Architecture & Data Modeling',
-      'arch.desc': 'How I architect, scale, and secure complete full-stack systems from browser edge to database storage.',
+      'arch.desc': 'A practical view of how I structure web applications, APIs, and data layers.',
       'arch.tab_explorer': 'System Design Explorer',
       'arch.tab_schema': 'Database Schema & ERD',
       'arch.tab_ddl': 'PostgreSQL DDL & RLS Policies',
@@ -289,8 +306,8 @@
       'proj.result': 'Result',
       'proj.nolinks': 'Details available on request.',
       'proj.p2tag': 'Completed',
-      'proj.p2t': 'Enterprise Network Design',
-      'proj.p2d': 'Designed and implemented a segmented business network using VLANs, DHCP, DNS, NAT, subnetting, and Router-on-a-Stick architecture in Cisco Packet Tracer.',
+      'proj.p2t': 'Segmented Network Design',
+      'proj.p2d': 'Designed and simulated a sample office network with VLAN-based segmentation, DHCP, DNS, NAT, subnetting, and Router-on-a-Stick in Cisco Packet Tracer.',
       'proj.diagram': 'Project Diagram',
       'proj.p3tag': 'Concept Proposal',
       'proj.p3t': 'Smart University Virtual Lab',
@@ -317,7 +334,7 @@
       'proj.p8t': 'NEXORA — Modern Luxury E-Commerce Platform',
       'proj.p8d': 'Full-stack luxury e-commerce platform built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL (Prisma 7), Stripe checkout with webhook idempotency, server-authoritative cart pricing, and role-based admin dashboard.',
 
-      'proj.intro': 'Production-grade web applications, full-stack systems, and engineering case studies built with modern architecture and strict performance standards.',
+      'proj.intro': 'Selected web applications, full-stack projects, and case studies built with modern development practices.',
       'proj.open_live': 'Open Live Site',
       'proj.open_store': 'Open Live Store',
       'proj.tier_fullstack': 'Flagship Full-Stack',
@@ -342,8 +359,8 @@
       'hero.card_avail': 'Available for Projects',
       'hero.card_fullstack': 'Full-Stack',
       'hero.card_focus': 'Core Focus',
-      'hero.card_focus_val': 'Production Web Apps & Systems',
-      'hero.card_resp': 'Response < 2h',
+      'hero.card_focus_val': 'Web Applications & Practical Integrations',
+      'hero.card_resp': 'Available for inquiries',
       'hero.card_cta': 'Start a Project →',
       'toast.email_copied': 'Email copied to clipboard! (abdallhalghoul200@gmail.com)',
 
@@ -365,6 +382,8 @@
       'exp.t1c': 'Connectivity troubleshooting',
       'exp.t1d': 'Technical documentation & flowcharts',
       'exp.t1e': 'Community technical support',
+      'exp.gm': 'Front-End Development Trainee · Gaza Municipality',
+      'exp.gmper': 'July 2026 – 15 October 2026',
 
       'exp.m1': '2026 · NVIDIA AI Certification',
       'exp.m1sub': 'Generative AI · NVIDIA Academy',
@@ -452,6 +471,8 @@
 
       'footer.tag': 'Building with curiosity, learning with intent.',
       'footer.rights': 'All rights reserved',
+      'privacy.summary': 'Privacy & Analytics',
+      'privacy.text': 'First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events, and approximate device, browser, operating-system, country, and region information to this site’s backend. The server temporarily uses the request IP for rate limiting; the application does not include the raw IP in saved analytics records. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.',
 
 
       'theme.label': 'Theme',
@@ -507,13 +528,13 @@
 
       'freelance.eyebrow': '// اعمل معي',
       'freelance.title': 'حل التحديات الهندسية وبناء أنظمة حقيقية',
-      'freelance.intro': 'من حل المعضلات التقنية إلى إطلاق أنظمة إنتاجية قابلة للتوسع — أقدم حلولاً برمجية متكاملة، واجهات سريعة، وتكاملات ذكاء اصطناعي مخصصة لأهدافك.',
-      'freelance.p1_t': 'معمارية نظيفة وقابلة للتوسع',
-      'freelance.p1_d': 'تصميم مهيكل لقواعد البيانات، واجهات برمجية API مرنة، وكود برمجي نظيف ينمو مع مستخدميك دون تراكم للديون التقنية.',
+      'freelance.intro': 'من التعامل مع التحديات التقنية إلى تنفيذ حلول ويب عملية — أعمل على تطوير واجهات متجاوبة، وتكاملات API، وسير عمل مدعوم بالذكاء الاصطناعي وفق متطلبات واضحة.',
+      'freelance.p1_t': 'بنية برمجية واضحة وسهلة الصيانة',
+      'freelance.p1_d': 'نمذجة منظمة للبيانات، وحدود واضحة للواجهات البرمجية، وكود مقسّم إلى وحدات تسهّل فهم المشروع واختباره وصيانته.',
       'freelance.p2_t': 'تطوير ويب حديث وذكاء اصطناعي عملي',
-      'freelance.p2_d': 'واجهات فائقة السرعة ثنائية اللغة (RTL & LTR) مدمجة بنماذج الذكاء الاصطناعي لأتمتة العمليات وتحقيق نتائج ملموسة.',
-      'freelance.p3_t': 'تسليم مباشر وموثوقية عالية',
-      'freelance.p3_d': 'تحديثات مرحلية واضحة، تسليمات مختبرة بدقة، تواصل استباقي، ودعم فني مخصص بعد الإطلاق بلا أي غموض.',
+      'freelance.p2_d': 'واجهات ثنائية اللغة (RTL وLTR) مع تكاملات لواجهات الذكاء الاصطناعي عندما تضيف قيمة عملية للمشروع.',
+      'freelance.p3_t': 'تسليم واضح وتواصل مستمر',
+      'freelance.p3_d': 'تحديثات واضحة للمراحل، واختبار التسليمات وفق المتطلبات المتفق عليها، وتواصل مستمر، ودعم لاحق حسب الاتفاق.',
       'freelance.proc_kicker': 'خطوات العمل',
       'freelance.proc_title': 'كيف نحول فكرتك إلى واقع ملموس؟',
       'freelance.s1_t': 'تحديد النطاق والمعمارية',
@@ -521,17 +542,17 @@
       'freelance.s2_t': 'النموذج الأولي التفاعلي',
       'freelance.s2_d': 'بناء سريع للهيكل والواجهات مع مطابقة البيانات لتجربة الرؤية والتأكد منها مبكراً.',
       'freelance.s3_t': 'البناء المرن والاختبار الشامل',
-      'freelance.s3_d': 'تنفيذ برمجي بمعايير إنتاجية، مع فحوصات أمان مؤتمتة وتدقيق صارم للأداء.',
+      'freelance.s3_d': 'تنفيذ الوظائف المتفق عليها واختبارها، مع مراجعة مركّزة لصلاحيات الوصول ومتطلبات الأداء العملية.',
       'freelance.s4_t': 'الإطلاق والتسليم مع الدعم',
-      'freelance.s4_d': 'نشر سلس على السحابة، توثيق شامل، ملكية تامة للكود 100%، ودعم فني مستمر.',
+      'freelance.s4_d': 'إعداد النشر وتوثيق المشروع وتسليم الشيفرة المصدرية، مع دعم لاحق حسب الاتفاق.',
       'freelance.cta_h': 'هل لديك فكرة أو تحدٍ تقني ترغب في حله؟',
-      'freelance.cta_p': 'دعنا نناقش كيف يمكننا بناء وتطوير مشروعك بأعلى درجات الدقة والسرعة.',
+      'freelance.cta_p': 'لنراجع متطلبات مشروعك ونحدد نطاقًا واضحًا وأولويات وجدولًا زمنيًا مناسبًا.',
       'freelance.cta_btn': 'ناقش مشروعك الآن',
       'freelance.cta_wa': 'محادثة عبر واتساب',
-      'freelance.g1': 'ملكية الكود 100%',
-      'freelance.g2': 'معمارية نظيفة واختبارات مؤتمتة',
+      'freelance.g1': 'تسليم الشيفرة المصدرية',
+      'freelance.g2': 'كود قابل للصيانة واختبارات',
       'freelance.g3': 'متجاوب وثنائي اللغة (عربي / إنجليزي)',
-      'freelance.g4': 'دعم فني بعد التسليم',
+      'freelance.g4': 'متابعة بعد التسليم حسب الاتفاق',
       'freelance.view': 'عرض الملف',
 
 
@@ -540,7 +561,7 @@
 
       'arch.eyebrow': '// معمارية الأنظمة ونمذجة البيانات',
       'arch.title': 'مستكشف معمارية الأنظمة ونماذج البيانات',
-      'arch.desc': 'كيف أصمم وأبني أنظمة برمجية متكاملة وقابلة للتوسع من متصفح العميل إلى خوادم وقواعد البيانات.',
+      'arch.desc': 'عرض عملي لكيفية تنظيم تطبيقات الويب والواجهات البرمجية وطبقات البيانات.',
       'arch.tab_explorer': 'مستكشف معمارية الأنظمة',
       'arch.tab_schema': 'مخطط قاعدة البيانات (ERD)',
       'arch.tab_ddl': 'شفرة SQL وسياسات الأمان (RLS)',
@@ -634,8 +655,8 @@
       'proj.result': 'النتيجة',
       'proj.nolinks': 'التفاصيل متاحة عند الطلب.',
       'proj.p2tag': 'مكتمل',
-      'proj.p2t': 'تصميم شبكة مؤسسية',
-      'proj.p2d': 'صممت ونفذت شبكة أعمال مقسّمة باستخدام VLANs وDHCP وDNS وNAT والعنونة الفرعية ومعمارية Router-on-a-Stick داخل Cisco Packet Tracer.',
+      'proj.p2t': 'تصميم شبكة مقسّمة',
+      'proj.p2d': 'صممت ومحاكيت شبكة مكتبية نموذجية مقسّمة باستخدام VLANs وDHCP وDNS وNAT والعنونة الفرعية ومعمارية Router-on-a-Stick داخل Cisco Packet Tracer.',
       'proj.diagram': 'مخطط المشروع',
       'proj.p3tag': 'مقترح',
       'proj.p3t': 'المختبر الجامعي الافتراضي الذكي',
@@ -663,7 +684,7 @@
       'proj.features': 'أبرز المميزات',
       'proj.p8d': 'منصة تجارة إلكترونية متكاملة للمنتجات الفاخرة مبنية بـ Next.js 16 و React 19 و TypeScript و PostgreSQL عبر Prisma 7، مزودة ببوابة دفع Stripe بنظام التحقق والتفويض، وحساب أسعار صارم من الخادم، ولوحة تحكم إدارية متعددة الصلاحيات.',
 
-      'proj.intro': 'تطبيقات ويب متكاملة، وأنظمة هندسية موزعة، ودراسات حالة مبنية بمعماريات حديثة ومعايير أداء صارمة.',
+      'proj.intro': 'تطبيقات ويب مختارة ومشاريع متكاملة ودراسات حالة توضح ممارسات تطوير حديثة.',
       'proj.open_live': 'زيارة الموقع المباشر',
       'proj.open_store': 'زيارة المتجر المباشر',
       'proj.tier_fullstack': 'مشروع رئيسي متكامل',
@@ -688,8 +709,8 @@
       'hero.card_avail': 'متاح للمشاريع الجديدة',
       'hero.card_fullstack': 'تطوير متكامل',
       'hero.card_focus': 'التركيز الهندسي',
-      'hero.card_focus_val': 'تطبيقات ويب متكاملة وأنظمة قابلة للتوسع',
-      'hero.card_resp': 'الرد خلال أقل من ساعتين',
+      'hero.card_focus_val': 'تطبيقات ويب وتكاملات عملية',
+      'hero.card_resp': 'متاح للاستفسارات المهنية',
       'hero.card_cta': 'ابدأ مشروعك ←',
       'toast.email_copied': 'تم نسخ البريد الإلكتروني إلى الحافظة بنجاح!',
 
@@ -711,6 +732,8 @@
       'exp.t1c': 'استكشاف أعطال الاتصال',
       'exp.t1d': 'توثيق تقني ومخططات انسياب',
       'exp.t1e': 'دعم تقني للمجتمع',
+      'exp.gm': 'متدرب تطوير واجهات أمامية · بلدية غزة',
+      'exp.gmper': 'يوليو 2026 – 15 أكتوبر 2026',
 
       'exp.m1': '2026 · شهادة NVIDIA في الذكاء الاصطناعي',
       'exp.m1sub': 'الذكاء الاصطناعي التوليدي · NVIDIA Academy',
@@ -798,6 +821,8 @@
 
       'footer.tag': 'أبني بفضول، أتعلم بإصرار.',
       'footer.rights': 'جميع الحقوق محفوظة',
+      'privacy.summary': 'الخصوصية والتحليلات',
+      'privacy.text': 'تستخدم التحليلات الداخلية معرّفًا عشوائيًا للزائر في localStorage ومعرّفًا للجلسة الحالية في sessionStorage. عند تفعيلها، تُرسل إلى خادم الموقع مسارات الصفحات ونطاق الإحالة ومعلمات UTM وأحداث التفاعل ومعلومات تقريبية عن الجهاز والمتصفح ونظام التشغيل والدولة والمنطقة. يستخدم الخادم عنوان IP مؤقتًا لتحديد معدل الطلبات، ولا يضيفه التطبيق إلى سجلات التحليلات المحفوظة. لا تُهيّأ التحليلات عند تفعيل إشارة Global Privacy Control. تُرسل بيانات نموذج التواصل إلى نقطة الاتصال المهيأة، أو تُفتح في برنامج البريد عند تعذّر الإرسال عبر الخادم.',
 
 
       'theme.label': 'المظهر',
@@ -1561,7 +1586,7 @@
    * @returns {void}
    */
   function setupScrollReveal() {
-    const SELECTORS = '.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .section-head, .section-header, .animate-on-scroll';
+    const SELECTORS = '.animate-on-scroll';
     const els = $$(SELECTORS);
     if (!els.length) return;
 
@@ -1581,7 +1606,7 @@
           let parentDelay = 0;
           if (parent) {
             const siblings = Array.from(parent.children).filter((child) =>
-              child.className.match(/reveal|animate-on-scroll|section-header|section-head/)
+              child.classList.contains('animate-on-scroll')
             );
             const idx = siblings.indexOf(el);
             if (idx > -1) {
@@ -1817,6 +1842,10 @@
 
       fallback.style.display = 'none';
       img.style.display = '';
+      const dimensions = CERT_DIMENSIONS[src] || { width: 1200, height: 900 };
+      img.setAttribute('width', String(dimensions.width));
+      img.setAttribute('height', String(dimensions.height));
+      img.alt = titleEl.textContent || 'Certificate preview';
       img.onload = () => {
         img.style.display = '';
         fallback.style.display = 'none';
@@ -2104,10 +2133,10 @@
       },
       p2: {
         tag: 'Completed',
-        title: 'Enterprise Network Design',
-        problem: 'A growing business needed a scalable network with no traffic segmentation between departments and no centralized services.',
-        solution: 'Designed a segmented network with per-department VLANs, DHCP/DNS/NAT services, subnetting, and a Router-on-a-Stick architecture in Cisco Packet Tracer.',
-        result: 'A scalable, documented topology with isolated broadcast domains and centralized services.',
+        title: 'Segmented Network Design',
+        problem: 'A sample office network needed traffic separation between departments and centralized network services.',
+        solution: 'Designed and simulated departmental VLANs, DHCP/DNS/NAT services, subnetting, and Router-on-a-Stick routing in Cisco Packet Tracer.',
+        result: 'A documented simulated topology with isolated broadcast domains and centralized services.',
         architecture: 'Hierarchical campus topology with 5 isolated VLANs, 802.1Q sub-interfaces for inter-VLAN routing, dynamic DHCP pools, and NAT overload (PAT).',
         tech: ['Cisco Packet Tracer', 'VLAN', 'DHCP', 'DNS', 'NAT', 'Routing'],
         links: [
@@ -2172,9 +2201,9 @@
       p8: {
         tag: 'Featured · Live',
         title: 'NEXORA — Modern Luxury E-Commerce Platform',
-        problem: 'Modern e-commerce requires high-performance storefronts, strictly authoritative checkout calculations to prevent price tampering, zero-loss webhook order reconciliation, and real-time inventory management.',
-        solution: 'Engineered a production-ready luxury commerce platform with Next.js 16 (App Router) and React 19. Features server-authoritative cart quotes, Stripe Checkout integration with cryptographically verified webhook idempotency, optimistic UI updates, and an administrative analytics dashboard.',
-        result: 'Sub-second page navigation, bulletproof financial transaction processing, atomic inventory reservations, and 100% type safety from database schema to UI components.',
+        problem: 'The project required server-side price validation, reliable payment-event handling, and consistent inventory updates.',
+        solution: 'Built a full-stack luxury e-commerce project with Next.js 16 (App Router) and React 19. It includes server-authoritative cart quotes, Stripe Checkout, signature-verified webhook events with idempotent processing, and an administration dashboard.',
+        result: 'Checkout quotes are recalculated on the server, duplicate webhook deliveries are handled idempotently, and stock decrements are guarded inside a database transaction.',
         architecture: 'Next.js 16 Server Components & Server Actions, Prisma 7 ORM over PostgreSQL, Stripe Checkout session lifecycle, better-auth session management, and Tailwind CSS v4 design system.',
         tech: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'better-auth'],
         links: [
@@ -2198,10 +2227,10 @@
       },
       p2: {
         tag: 'مكتمل',
-        title: 'تصميم شبكة مؤسسية',
-        problem: 'شركة متنامية تحتاج شبكة قابلة للتوسع، بلا فصل لحركة المرور بين الأقسام وبلا خدمات مركزية.',
-        solution: 'صممت شبكة مقسّمة بـ VLAN لكل قسم وخدمات DHCP/DNS/NAT وعنونة فرعية ومعمارية Router-on-a-Stick في Cisco Packet Tracer.',
-        result: 'بنية موثقة قابلة للتوسع مع نطاقات بث معزولة وخدمات مركزية.',
+        title: 'تصميم شبكة مقسّمة',
+        problem: 'احتاج نموذج شبكة مكتبية إلى فصل حركة المرور بين الأقسام وتوفير خدمات شبكية مركزية.',
+        solution: 'صممت ومحاكيت شبكات VLAN للأقسام مع خدمات DHCP/DNS/NAT والعنونة الفرعية وتوجيه Router-on-a-Stick في Cisco Packet Tracer.',
+        result: 'طوبولوجيا محاكاة موثقة بنطاقات بث معزولة وخدمات شبكية مركزية.',
         architecture: 'طوبولوجيا شبكية هرمية مع 5 شبكات VLAN معزولة، ومنافذ 802.1Q للتوجيه بين الشبكات، وحزم DHCP ديناميكية وتحويل عناوين NAT.',
         tech: ['Cisco Packet Tracer', 'VLAN', 'DHCP', 'DNS', 'NAT', 'Routing'],
         links: [
@@ -2266,9 +2295,9 @@
       p8: {
         tag: 'مشروع مميز · مباشر',
         title: 'منصة نكسورا للتجارة الإلكترونية والمنتجات الفاخرة (NEXORA)',
-        problem: 'تتطلب منصات التجارة الإلكترونية الحديثة واجهات فائقة السرعة، وحساباً صارماً للأسعار عبر الخادم لمنع التلاعب بالقيمة، ومعالجة غير منقوصة للطلبات عبر Webhooks، وإدارة دقيقة للمخزون.',
-        solution: 'طوّرت منصة متكاملة للتجارة الإلكترونية للمنتجات الفاخرة باستخدام Next.js 16 (App Router) و React 19. تتضمن تدقيقاً صارماً لسلة المشتريات من الخادم، وتكاملاً مع بوابة Stripe Checkout مع التحقق المشفر من الـ Webhooks لمنع تكرار العمليات، وتحديثات واجهة فورية، ولوحة تحكم إدارية شاملة.',
-        result: 'تصفح فائق السرعة، ومعالجة مالية محكمة وموثوقة، وحجز فوري للكميات بالمخزون، وتوافق تام للأنواع البرمجية (Type-Safe) عبر كافة الطبقات.',
+        problem: 'احتاج المشروع إلى التحقق من الأسعار على الخادم، ومعالجة موثوقة لأحداث الدفع، وتحديثات متسقة للمخزون.',
+        solution: 'طوّرت مشروع تجارة إلكترونية متكاملًا للمنتجات الفاخرة باستخدام Next.js 16 (App Router) وReact 19. يتضمن تسعيرًا معتمدًا من الخادم، وStripe Checkout، والتحقق من توقيع Webhook مع معالجة الأحداث دون تكرار، ولوحة إدارة.',
+        result: 'يعاد احتساب أسعار سلة الشراء على الخادم، وتُعالج عمليات Webhook المكررة مرة واحدة، وتُحدّث كميات المخزون ضمن معاملة قاعدة بيانات محمية.',
         architecture: 'مكونات خادم وإجراءات Next.js 16 Server Actions، وقاعدة بيانات PostgreSQL مع Prisma 7 ORM، ودورة دفع Stripe، ومصادقة better-auth، وتصميم عصري بـ Tailwind CSS v4.',
         tech: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'better-auth'],
         links: [
