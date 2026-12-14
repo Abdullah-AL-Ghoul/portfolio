@@ -8,9 +8,11 @@
   <script>
     (function () {
       try {
-        var lang = new URLSearchParams(location.search).get('lang') ||
-          localStorage.getItem('lang') ||
-          (navigator.language && navigator.language.toLowerCase().startsWith('ar') ? 'ar' : 'en');
+        var queryLang = new URLSearchParams(location.search).get('lang');
+        var storedLang = localStorage.getItem('lang');
+        var lang = queryLang === 'ar' || queryLang === 'en' ? queryLang :
+          (storedLang === 'ar' || storedLang === 'en' ? storedLang :
+            (navigator.language && navigator.language.toLowerCase().startsWith('ar') ? 'ar' : 'en'));
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       } catch (e) {}
@@ -133,9 +135,6 @@
         opacity: 1 !important; transform: none !important; animation: none !important;
       }
     </style>
-    <div style="position:fixed;top:0;left:0;right:0;z-index:10000;background:#ef4444;color:#fff;text-align:center;padding:0.75rem;font-family:system-ui;font-size:0.9rem;">
-      JavaScript is required for the best experience on this portfolio.
-    </div>
   </noscript>
   <!-- V3 (audit P1-01): the /_vercel/insights tag removed — the Web Analytics
        addon is not enabled on this project, so it 404'd on every page load.
@@ -145,6 +144,9 @@
   <script defer src="cms.js"></script>
 </head>
 <body>
+  <noscript><div style="position:fixed;top:0;left:0;right:0;z-index:10000;background:#ef4444;color:#fff;text-align:center;padding:0.75rem;font-family:system-ui;font-size:0.9rem;">
+      JavaScript is required for the best experience on this portfolio.
+    </div></noscript>
 
   <!-- Icon sprite: 56 lucide icons inlined as <symbol> (replaces the 348KB lucide.min.js bundle) -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -222,10 +224,10 @@
 
   <header class="navbar main-header" id="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand logo" aria-label="Home">
+      <a href="#home" class="brand logo" aria-label="Home" data-i18n-aria="nav.homeLabel">
         <span class="brand-prompt">&gt;_</span><span class="brand-name" data-i18n="brand">Abdullah</span>
       </a>
-      <nav class="nav-links main-nav" aria-label="Primary">
+      <nav class="nav-links main-nav" aria-label="Primary" data-i18n-aria="nav.primary">
         <span class="nav-indicator" aria-hidden="true"></span>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
@@ -241,7 +243,7 @@
           <i data-lucide="languages"></i><span id="lang-label">AR</span>
         </button>
         <div class="theme-picker" id="theme-picker">
-          <button class="icon-btn" id="theme-toggle" aria-label="Change theme" aria-haspopup="menu" aria-expanded="false" title="Change theme">
+          <button class="icon-btn" id="theme-toggle" aria-label="Change theme" data-i18n-aria="nav.changeTheme" aria-haspopup="menu" aria-expanded="false" title="Change theme" data-i18n-title="nav.changeTheme">
             <span class="theme-icon theme-icon-dark" data-theme-icon="dark" aria-hidden="true"><i data-lucide="moon"></i></span>
             <span class="theme-icon theme-icon-light" data-theme-icon="light" aria-hidden="true"><i data-lucide="sun"></i></span>
           </button>
@@ -256,7 +258,7 @@
             </button>
           </div>
         </div>
-        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" data-i18n-aria="nav.menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       </div>
     </div>
   </header>
@@ -274,7 +276,7 @@
             <div class="profile-header">
               <div class="avatar-wrapper">
                 <img src="assets/profile-600.jpg" alt="Abdullah AL-Ghoul" class="avatar" width="88" height="88" fetchpriority="high">
-                <span class="status-indicator online" aria-label="Available"></span>
+                <span class="status-indicator online" aria-label="Available" data-i18n-aria="about.availability"></span>
               </div>
               <div class="profile-info">
                 <h2>Abdullah AL-Ghoul</h2>
@@ -300,10 +302,10 @@
             <a href="#projects" class="btn btn-primary"><span data-i18n="hero.cta1">View my projects</span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
             <a href="#contact" class="btn btn-secondary" data-i18n="hero.cta2">Get in touch</a>
           </div>
-          <div class="social-links animate-on-scroll" aria-label="Social links">
-            <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-            <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-            <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+          <div class="social-links animate-on-scroll" aria-label="Social links" data-i18n-aria="social.links">
+            <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-i18n-aria="social.linkedin"><i data-lucide="linkedin"></i></a>
+            <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-i18n-aria="social.github"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email" data-i18n-aria="social.email"><i data-lucide="mail"></i></a>
           </div>
         </div>
       </div>
@@ -847,7 +849,7 @@
           <h2 class="section-title" data-i18n="certs.title">Credentials & Learning</h2>
           <div class="title-underline" aria-hidden="true"></div>
           <p class="credentials-intro" data-i18n="certs.intro">A documented record of certifications, course completions and structured training.</p>
-          <div class="cert-filter-bar" role="group" aria-label="Filter credentials">
+          <div class="cert-filter-bar" role="group" aria-label="Filter credentials" data-i18n-aria="certs.filterLabel">
             <button type="button" class="cert-filter is-active" data-cert-filter="all" aria-pressed="true" data-i18n="certs.filter.all">All</button>
             <button type="button" class="cert-filter" data-cert-filter="ai" aria-pressed="false" data-i18n="certs.filter.ai">AI & Data</button>
             <button type="button" class="cert-filter" data-cert-filter="development" aria-pressed="false" data-i18n="certs.filter.dev">Software & Web</button>
@@ -964,10 +966,10 @@
               <summary data-i18n="certs.icdl.summary">ICDL Base · 4 module completions</summary>
               <p data-i18n="certs.icdl.note">Four level-completion documents supporting the ICDL Base credential, not four separate Base certifications.</p>
               <ul class="credential-course-list">
-                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="12" data-cert-title="ICDL Computer Essentials" data-cert-org="ICDL Base" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m1">Computer Essentials</span><time>16 Jan 2026</time></li>
-                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="13" data-cert-title="ICDL Internet &amp; Email Essentials" data-cert-org="ICDL Base" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m2">Internet & Email Essentials</span><time>17 Jan 2026</time></li>
-                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="14" data-cert-title="ICDL Word Processing" data-cert-org="ICDL Base" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m3">Word Processing</span><time>18 Jan 2026</time></li>
-                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="15" data-cert-title="ICDL Excel Spreadsheets" data-cert-org="ICDL Base" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m4">Excel Spreadsheets</span><time>21 Jan 2026</time></li>
+                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="12" data-cert-title="ICDL Computer Essentials" data-cert-org="ICDL Base" data-cert-title-key="certs.icdl.m1" data-i18n-aria="certs.previewImage" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m1">Computer Essentials</span><time>16 Jan 2026</time></li>
+                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="13" data-cert-title="ICDL Internet &amp; Email Essentials" data-cert-org="ICDL Base" data-cert-title-key="certs.icdl.m2" data-i18n-aria="certs.previewImage" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m2">Internet & Email Essentials</span><time>17 Jan 2026</time></li>
+                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="14" data-cert-title="ICDL Word Processing" data-cert-org="ICDL Base" data-cert-title-key="certs.icdl.m3" data-i18n-aria="certs.previewImage" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m3">Word Processing</span><time>18 Jan 2026</time></li>
+                <li class="credential-module-row"><button type="button" class="credential-preview credential-preview-compact" data-credential-preview data-preview-index="15" data-cert-title="ICDL Excel Spreadsheets" data-cert-org="ICDL Base" data-cert-title-key="certs.icdl.m4" data-i18n-aria="certs.previewImage" aria-label="View original module certificate"><span class="credential-preview-art" aria-hidden="true"></span></button><span data-i18n="certs.icdl.m4">Excel Spreadsheets</span><time>21 Jan 2026</time></li>
               </ul>
             </details>
             <details class="credential-group" data-category="training">
@@ -982,7 +984,7 @@
           </div>
           <div class="credential-records">
             <article class="credential-entry" data-category="ai">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="0" data-cert-title="Google Crash Course on Python" data-cert-org="Google · Coursera" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="0" data-cert-title="Google Crash Course on Python" data-cert-org="Google · Coursera" data-cert-title-key="certs.c13t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="bot"></i></span><span class="credential-entry-date" data-i18n="certs.c13d">9 Oct 2026</span></div>
               <div class="credential-entry-org">Google · Coursera</div>
               <h3 data-i18n="certs.c13t">Crash Course on Python</h3>
@@ -992,7 +994,7 @@
               <a class="credential-verify" href="https://coursera.org/verify/WW9VHP9NSEB7" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Verify online</span> <i data-lucide="arrow-up-right"></i></a></div>
             </article>
             <article class="credential-entry" data-category="ai">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="1" data-cert-title="AI Fluency: Framework &amp; Foundations" data-cert-org="Anthropic" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="1" data-cert-title="AI Fluency: Framework &amp; Foundations" data-cert-org="Anthropic" data-cert-title-key="certs.c14t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span><span class="credential-entry-date" data-i18n="certs.c14d">Date not stated on certificate</span></div>
               <div class="credential-entry-org">Anthropic</div>
               <h3 data-i18n="certs.c14t">AI Fluency: Framework & Foundations</h3>
@@ -1002,7 +1004,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="ai development">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="2" data-cert-title="Claude with the Anthropic API" data-cert-org="Anthropic" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="2" data-cert-title="Claude with the Anthropic API" data-cert-org="Anthropic" data-cert-title-key="certs.c15t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="terminal"></i></span><span class="credential-entry-date" data-i18n="certs.c15d">Date not stated on certificate</span></div>
               <div class="credential-entry-org">Anthropic</div>
               <h3 data-i18n="certs.c15t">Claude with the Anthropic API</h3>
@@ -1012,7 +1014,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="ai">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="3" data-cert-title="Generative AI Literacy" data-cert-org="SkillQuest" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="3" data-cert-title="Generative AI Literacy" data-cert-org="SkillQuest" data-cert-title-key="certs.c16t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span><span class="credential-entry-date" data-i18n="certs.c16d">12 Oct 2026</span></div>
               <div class="credential-entry-org">SkillQuest</div>
               <h3 data-i18n="certs.c16t">Generative AI Literacy</h3>
@@ -1022,7 +1024,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="ai digital">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="4" data-cert-title="Introduction to AI for Digital Freelancers" data-cert-org="Go Digital Palestine · ITC" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="4" data-cert-title="Introduction to AI for Digital Freelancers" data-cert-org="Go Digital Palestine · ITC" data-cert-title-key="certs.c17t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span><span class="credential-entry-date" data-i18n="certs.c17d">12 Oct 2026</span></div>
               <div class="credential-entry-org">Go Digital Palestine · ITC</div>
               <h3 data-i18n="certs.c17t">Introduction to AI for Digital Freelancers</h3>
@@ -1032,7 +1034,7 @@
               <a class="credential-verify" href="https://learning.intracen.org/verify" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Verify online</span> <i data-lucide="arrow-up-right"></i></a></div>
             </article>
             <article class="credential-entry" data-category="ai development training">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="5" data-cert-title="AI Coding — Beginner" data-cert-org="TAQAT Academy" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="5" data-cert-title="AI Coding — Beginner" data-cert-org="TAQAT Academy" data-cert-title-key="certs.c18t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="code"></i></span><span class="credential-entry-date" data-i18n="certs.c18d">9 Nov 2026 · 12 hours</span></div>
               <div class="credential-entry-org">TAQAT Academy</div>
               <h3 data-i18n="certs.c18t">AI Coding — Beginner</h3>
@@ -1042,7 +1044,7 @@
               <a class="credential-verify" href="https://taqat.academy/verify/TQ-2026-01084" target="_blank" rel="noopener noreferrer"><span data-i18n="certs.verify">Verify online</span> <i data-lucide="arrow-up-right"></i></a></div>
             </article>
             <article class="credential-entry" data-category="digital training">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="6" data-cert-title="Digital Presence &amp; Professional Visibility on LinkedIn" data-cert-org="Avatar Information Technology" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="6" data-cert-title="Digital Presence &amp; Professional Visibility on LinkedIn" data-cert-org="Avatar Information Technology" data-cert-title-key="certs.c19t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="user-round-check"></i></span><span class="credential-entry-date" data-i18n="certs.c19d">26 Jul–5 Aug 2026 · 10 hours</span></div>
               <div class="credential-entry-org">Avatar Information Technology · Gaza</div>
               <h3 data-i18n="certs.c19t">Digital Presence & Professional Visibility on LinkedIn</h3>
@@ -1052,7 +1054,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="ai training">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="7" data-cert-title="AI-Powered Productivity, Automation &amp; Digital Workflows" data-cert-org="Avatar Information Technology" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="7" data-cert-title="AI-Powered Productivity, Automation &amp; Digital Workflows" data-cert-org="Avatar Information Technology" data-cert-title-key="certs.c20t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="workflow"></i></span><span class="credential-entry-date" data-i18n="certs.c20d">6–17 Aug 2026 · 10 hours</span></div>
               <div class="credential-entry-org">Avatar Information Technology · Gaza</div>
               <h3 data-i18n="certs.c20t">AI-Powered Productivity, Automation & Digital Workflows</h3>
@@ -1062,7 +1064,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="digital training">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="8" data-cert-title="Freelancing &amp; Remote Work Enablement" data-cert-org="Avatar Information Technology" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="8" data-cert-title="Freelancing &amp; Remote Work Enablement" data-cert-org="Avatar Information Technology" data-cert-title-key="certs.c21t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="briefcase-business"></i></span><span class="credential-entry-date" data-i18n="certs.c21d">22 Aug–10 Oct 2026 · 70 hours</span></div>
               <div class="credential-entry-org">Avatar Information Technology · Gaza</div>
               <h3 data-i18n="certs.c21t">Freelancing & Remote Work Enablement</h3>
@@ -1072,7 +1074,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="ai">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="9" data-cert-title="Artificial Intelligence for Beginners" data-cert-org="HP LIFE" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="9" data-cert-title="Artificial Intelligence for Beginners" data-cert-org="HP LIFE" data-cert-title-key="certs.c22t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="brain"></i></span><span class="credential-entry-date" data-i18n="certs.c22d">1 Feb 2026</span></div>
               <div class="credential-entry-org">HP LIFE</div>
               <h3 data-i18n="certs.c22t">Artificial Intelligence for Beginners</h3>
@@ -1082,7 +1084,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="digital">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="10" data-cert-title="Introduction to Digital Business Skills" data-cert-org="HP LIFE" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="10" data-cert-title="Introduction to Digital Business Skills" data-cert-org="HP LIFE" data-cert-title-key="certs.c23t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="monitor-smartphone"></i></span><span class="credential-entry-date" data-i18n="certs.c23d">17 Feb 2026</span></div>
               <div class="credential-entry-org">HP LIFE</div>
               <h3 data-i18n="certs.c23t">Introduction to Digital Business Skills</h3>
@@ -1092,7 +1094,7 @@
               </div>
             </article>
             <article class="credential-entry" data-category="development">
-              <button type="button" class="credential-preview" data-credential-preview data-preview-index="11" data-cert-title="Advanced HTML" data-cert-org="M3aarf Platform" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
+              <button type="button" class="credential-preview" data-credential-preview data-preview-index="11" data-cert-title="Advanced HTML" data-cert-org="M3aarf Platform" data-cert-title-key="certs.c24t" data-i18n-aria="certs.previewImage" aria-label="View original certificate image"><span class="credential-preview-art" aria-hidden="true"></span><span class="credential-preview-label" data-i18n="certs.previewImage">View certificate image</span></button>
               <div class="credential-entry-top"><span class="credential-entry-icon" aria-hidden="true"><i data-lucide="braces"></i></span><span class="credential-entry-date" data-i18n="certs.c24d">29 Jul 2026 · 4.21 hours</span></div>
               <div class="credential-entry-org">M3aarf Platform</div>
               <h3 data-i18n="certs.c24t">Advanced HTML</h3>
@@ -1138,7 +1140,7 @@
                 <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m1">2026 · NVIDIA AI Certification</h4>
                   <span class="t-period" data-i18n="exp.m1sub">Generative AI · NVIDIA Academy</span>
-                  <button type="button" class="t-open" data-tl-open="m1" aria-label="View details" title="View details">
+                  <button type="button" class="t-open" data-tl-open="m1" aria-label="View details" data-i18n-aria="timeline.view" title="View details" data-i18n-title="timeline.view">
                     <i data-lucide="chevron-right"></i>
                   </button>
                 </div>
@@ -1265,7 +1267,7 @@
             Have an opportunity, scholarship, or a project to discuss? I'd love to hear from you.
           </p>
 
-          <div class="availability" aria-label="Response availability">
+          <div class="availability" aria-label="Response availability" data-i18n-aria="contact.availability">
             <span class="availability-dot" aria-hidden="true"></span>
             <span class="availability-text" data-i18n="contact.avail">Replies within 24 hours</span>
           </div>
@@ -1303,8 +1305,8 @@
             <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="form-status" />
           </div>
           <div class="field">
-            <label data-i18n="form.topic">Quick Topic</label>
-            <div class="quick-topics" aria-label="Suggested topics">
+            <span id="quick-topic-label" class="field-label" data-i18n="form.topic">Quick Topic</span>
+            <div class="quick-topics" role="group" aria-labelledby="quick-topic-label">
               <button type="button" class="topic-chip" data-topic-en="Full-Stack Web Application" data-topic-ar="مشروع تطبيق ويب متكامل">💼 <span data-i18n="topic.app">Web App</span></button>
               <button type="button" class="topic-chip" data-topic-en="Engineering Opportunity" data-topic-ar="فرصة عمل وتطوير برمجيات">🚀 <span data-i18n="topic.role">Job Role</span></button>
               <button type="button" class="topic-chip" data-topic-en="Technical Consultation" data-topic-ar="استشارة هندسية وتقنية">💡 <span data-i18n="topic.consult">Consultation</span></button>
@@ -1375,7 +1377,7 @@
   <div class="case-modal" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title" hidden>
     <div class="case-modal-backdrop" data-case-close></div>
     <div class="case-modal-content" role="document">
-      <button class="case-modal-close" data-case-close aria-label="Close case study">
+      <button class="case-modal-close" data-case-close aria-label="Close case study" data-i18n-aria="modal.close">
         <i data-lucide="x"></i>
       </button>
       <div class="case-modal-head">
@@ -1392,7 +1394,7 @@
   <div class="tl-modal" id="tl-modal" role="dialog" aria-modal="true" aria-labelledby="tl-modal-title" hidden>
     <div class="tl-modal-backdrop" data-tl-close></div>
     <div class="tl-modal-content" role="document">
-      <button class="tl-modal-close" data-tl-close aria-label="Close details">
+      <button class="tl-modal-close" data-tl-close aria-label="Close details" data-i18n-aria="modal.close">
         <i data-lucide="x"></i>
       </button>
       <div class="tl-modal-head">
@@ -1408,7 +1410,7 @@
   <div class="rec-modal" id="rec-modal" role="dialog" aria-modal="true" aria-labelledby="rec-modal-title" hidden>
     <div class="rec-modal-backdrop" data-rec-close></div>
     <div class="rec-modal-content" role="document">
-      <button class="rec-modal-close" data-rec-close aria-label="Close recommendation">
+      <button class="rec-modal-close" data-rec-close aria-label="Close recommendation" data-i18n-aria="modal.close">
         <i data-lucide="x"></i>
       </button>
       <div class="rec-modal-header">
@@ -1437,7 +1439,7 @@
   <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
     <div class="cert-modal-backdrop" data-close></div>
     <div class="cert-modal-content" role="document">
-      <button class="cert-modal-close" data-close aria-label="Close certificate viewer">
+      <button class="cert-modal-close" data-close aria-label="Close certificate viewer" data-i18n-aria="modal.close">
         <i data-lucide="x"></i>
       </button>
       <div class="cert-modal-header">
@@ -1462,7 +1464,7 @@
   </div>
 
   <!-- ====== Floating WhatsApp contact (V3.4) ====== -->
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" data-i18n-aria="nav.backToTop" title="Back to top" data-i18n-title="nav.backToTop">
     <i data-lucide="arrow-up"></i>
   </button>
 
