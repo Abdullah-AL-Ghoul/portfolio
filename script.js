@@ -462,6 +462,7 @@
       'certs.countLabel': 'records',
       'certs.file': 'Document reviewed',
       'certs.verify': 'Verify online',
+      'certs.previewImage': 'View certificate image',
       'certs.referenceLabel': 'Certificate ID',
       'certs.groups.title': 'Course breakdowns & supporting evidence',
       'certs.google.summary': 'Google AI Professional Certificate · 8 included courses',
@@ -905,6 +906,7 @@
       'certs.countLabel': 'سجلًا',
       'certs.file': 'تمت مراجعة الوثيقة',
       'certs.verify': 'التحقق عبر الإنترنت',
+      'certs.previewImage': 'عرض صورة الشهادة',
       'certs.referenceLabel': 'رقم الشهادة',
       'certs.groups.title': 'تفاصيل الدورات والأدلة المرتبطة',
       'certs.google.summary': 'شهادة Google AI Professional · تشمل 8 دورات',
@@ -2005,8 +2007,35 @@
     const dlBtn = $('#cert-modal-download');
     let lastFocused = null;
     let removeTrap = null;
-
-    function open(src, title, org, verifyUrl) {
+    let spritePromise = null;
+    const spritePartUrls = ['assets/certs/credentials-preview-sprite.part1', 'assets/certs/credentials-preview-sprite.part2'];
+    function loadCredentialSprite() {
+      if (!spritePromise) {
+        spritePromise = Promise.all(spritePartUrls.map((url) => fetch(url, { cache: 'force-cache' }).then((response) => {
+          if (!response.ok) throw new Error('Credential image part could not be loaded');
+          return response.arrayBuffer();
+        }))).then((parts) => new Promise((resolve, reject) => {
+          const spriteUrl = URL.createObjectURL(new Blob(parts, { type: 'image/webp' }));
+          const sprite = new Image();
+          sprite.onload = () => resolve({ image: sprite, url: spriteUrl });
+          sprite.onerror = () => reject(new Error('Credential preview image could not be decoded'));
+          sprite.src = spriteUrl;
+        }));
+      }
+      return spritePromise;
+    }
+    function applyCredentialPreviewBackgrounds() {
+      loadCredentialSprite().then((asset) => {
+        document.querySelectorAll('.credential-preview[data-preview-index] .credential-preview-art').forEach((art) => {
+          const index = Number(art.closest('[data-preview-index]')?.dataset.previewIndex);
+          if (!Number.isInteger(index) || index < 0 || index > 15) return;
+          art.style.backgroundImage = 'url("' + asset.url + '")';
+          art.style.backgroundSize = '400% 400%';
+          art.style.backgroundPosition = (index % 4) * (100 / 3) + '% ' + Math.floor(index / 4) * (100 / 3) + '%';
+        });
+      }).catch(() => {});
+    }
+    function open(src, title, org, verifyUrl, previewIndex = null) {
       lastFocused = document.activeElement;
       const dict = i18n[state.lang];
       const idx = CERT_INDEX[src];
@@ -2018,6 +2047,7 @@
       dlBtn.href = src;
       dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\w\-]+/g, '_'));
 
+      fallback.hidden = true;
       fallback.style.display = 'none';
       img.style.display = '';
       const dimensions = CERT_DIMENSIONS[src] || { width: 1200, height: 900 };
@@ -2026,13 +2056,35 @@
       img.alt = titleEl.textContent || 'Certificate preview';
       img.onload = () => {
         img.style.display = '';
+        fallback.hidden = true;
         fallback.style.display = 'none';
       };
       img.onerror = () => {
         img.style.display = 'none';
+        fallback.hidden = false;
         fallback.style.display = '';
       };
-      img.src = src;
+      if (previewIndex !== null && previewIndex !== undefined) {
+        const index = Number(previewIndex);
+        loadCredentialSprite().then((asset) => {
+          const sprite = asset.image;
+          if (!Number.isInteger(index) || index < 0 || index > 15) throw new Error('Invalid certificate preview index');
+          const tileWidth = Math.floor(sprite.naturalWidth / 4);
+          const tileHeight = Math.floor(sprite.naturalHeight / 4);
+          const canvas = document.createElement('canvas');
+          canvas.width = tileWidth;
+          canvas.height = tileHeight;
+          const context = canvas.getContext('2d');
+          if (!context) throw new Error('Canvas is unavailable');
+          context.drawImage(sprite, (index % 4) * tileWidth, Math.floor(index / 4) * tileHeight, tileWidth, tileHeight, 0, 0, tileWidth, tileHeight);
+          const imageUrl = canvas.toDataURL('image/webp', 0.94);
+          img.src = imageUrl;
+          dlBtn.href = imageUrl;
+          dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\\w\\-]+/g, '_') + '.webp');
+        }).catch(() => img.onerror());
+      } else {
+        img.src = src;
+      }
       const verifyBtn = $('#cert-modal-verify');
       if (verifyBtn) {
         const safeVerifyUrl = typeof verifyUrl === 'string' && /^https?:\/\//i.test(verifyUrl);
@@ -2064,8 +2116,12 @@
       const card = e.target.closest('.cert-card[data-cert]');
       if (card) {
         open(card.dataset.cert, card.dataset.certTitle, card.dataset.certOrg, card.dataset.certVerify);
+        return;
       }
+      const preview = e.target.closest('[data-credential-preview][data-preview-index]');
+      if (preview) open('', preview.dataset.certTitle, preview.dataset.certOrg, null, preview.dataset.previewIndex);
     });
+    applyCredentialPreviewBackgrounds();
 
     modal.addEventListener('click', (e) => {
       // Use closest() so clicks on the SVG icon inside the close button
