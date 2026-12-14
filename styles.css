@@ -193,24 +193,6 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   background:var(--gradient);
   box-shadow:0 0 12px var(--accent-glow);
 }
-.cursor,.cursor-follower {
-  position:fixed;
-  inset:0 auto auto 0;
-  z-index:2500;
-  pointer-events:none;
-  opacity:0;
-  border-radius:50%;
-}
-.cursor { width:9px; height:9px; background:var(--accent-pink); }
-.cursor-follower {
-  width:32px;
-  height:32px;
-  border:1px solid rgba(192,132,252,.6);
-  transition:width .2s ease,height .2s ease,border-color .2s ease;
-}
-.cursor.active,.cursor-follower.active { opacity:1; }
-.cursor-follower.hover { width:46px; height:46px; border-color:var(--accent-pink); }
-
 /* Header: floating pill, hidden at the top and revealed after the Hero. */
 .navbar.main-header {
   position:fixed;
@@ -1165,7 +1147,6 @@ body.recruiter-mode .animate-on-scroll,body.recruiter-mode .reveal-up,body.recru
   opacity:1 !important;
   transform:none !important;
 }
-body.recruiter-mode .cursor,body.recruiter-mode .cursor-follower { display:none !important; }
 
 /* Responsive layout. */
 @media (max-width:1100px) {
@@ -1263,7 +1244,7 @@ body.recruiter-mode .cursor,body.recruiter-mode .cursor-follower { display:none 
 }
 @media print {
   :root { color-scheme:light; --bg:#fff; --text:#111; --text-dim:#333; --bg-elev:#fff; --border:#ddd; }
-  .navbar,.scroll-progress,.back-to-top,.social-links,.hero-buttons,.cursor,.cursor-follower { display:none !important; }
+  .navbar,.scroll-progress,.back-to-top,.social-links,.hero-buttons { display:none !important; }
   body { color:#111; background:#fff; }
   .content-section { padding:1.5rem 0; break-inside:avoid; }
   .glass-card,.showcase-card { box-shadow:none; backdrop-filter:none; }
