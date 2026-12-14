@@ -1210,20 +1210,19 @@
     const bar = $('#scroll-progress');
     if (!bar) return;
 
-    let rafId = null;
     let ticking = false;
 
     function update() {
       const doc = document.documentElement;
       const max = (doc.scrollHeight - doc.clientHeight) || 1;
       const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
-      bar.style.transform = `scaleX(${progress})`;
+      bar.style.width = `${progress * 100}%`;
       ticking = false;
     }
 
     function onScroll() {
       if (!ticking) {
-        rafId = requestAnimationFrame(update);
+        requestAnimationFrame(update);
         ticking = true;
       }
     }
