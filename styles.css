@@ -468,7 +468,7 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 }
 .status-indicator.online { background:#22c55e; }
 .profile-info { min-width:0; }
-.profile-info h2 { color:#18181b; font-size:1.04rem; font-weight:800; line-height:1.3; }
+.profile-info .profile-name { margin:0; color:#18181b; font-size:1.04rem; font-weight:800; line-height:1.3; }
 .profile-info .job-title { margin:.25rem 0 0; color:#52525b; font-size:.78rem; line-height:1.5; }
 .profile-details { display:grid; gap:.72rem; margin-top:1.25rem; color:#52525b; font-size:.78rem; }
 .profile-details p {
