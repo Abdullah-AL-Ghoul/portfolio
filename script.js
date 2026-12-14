@@ -370,8 +370,8 @@
       'certs.title': 'Verified Credentials',
       'certs.view': 'View certificate',
       'certs.download': 'Download',
-      'certs.noimage': 'Certificate image not uploaded yet.',
-      'certs.noimageHint': 'Drop the file into assets/certs/ and reload.',
+      'certs.noimage': 'Certificate preview is temporarily unavailable.',
+      'certs.noimageHint': 'Check your connection and try again.',
 
       'exp.eyebrow': '// Experience',
       'exp.title': 'Experience & Education',
@@ -552,6 +552,21 @@
       'privacy.summary': 'Privacy & Analytics',
       'privacy.text': 'First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events and their targets (such as clicked links), and approximate device, browser, operating-system, country, and region information to this site’s backend. The server temporarily processes the request IP in an in-memory rate limiter; the raw IP is not included in the analytics database payload. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.',
 
+
+      'nav.homeLabel': 'Go to homepage',
+      'nav.primary': 'Primary navigation',
+      'nav.menu': 'Open navigation menu',
+      'nav.changeTheme': 'Change theme',
+      'nav.backToTop': 'Back to top',
+      'modal.close': 'Close dialog',
+      'toast.dismiss': 'Dismiss notification',
+      'social.email': 'Email',
+      'social.linkedin': 'LinkedIn',
+      'social.github': 'GitHub',
+      'social.links': 'Social links',
+      'contact.availability': 'Response availability',
+      'certs.filterLabel': 'Filter credentials',
+      'timeline.view': 'View details',
 
       'theme.label': 'Theme',
       'theme.dark': 'Dark',
@@ -979,6 +994,29 @@
       'privacy.text': 'تستخدم التحليلات الداخلية معرّفًا عشوائيًا للزائر في localStorage ومعرّفًا للجلسة الحالية في sessionStorage. عند تفعيلها، تُرسل إلى خادم الموقع مسارات الصفحات ونطاق الإحالة ومعلمات UTM وأحداث التفاعل وأهدافها مثل الروابط التي يضغط عليها الزائر، ومعلومات تقريبية عن الجهاز والمتصفح ونظام التشغيل والدولة والمنطقة. يعالج الخادم عنوان IP مؤقتًا داخل محدد معدل طلبات يعمل في الذاكرة، ولا يضمّنه التطبيق في بيانات التحليلات المرسلة إلى قاعدة البيانات. لا تُهيّأ التحليلات عند تفعيل إشارة Global Privacy Control. تُرسل بيانات نموذج التواصل إلى نقطة الاتصال المهيأة، أو تُفتح في برنامج البريد عند تعذّر الإرسال عبر الخادم.',
 
 
+      'about.availability': 'متاح للفرص المهنية',
+      'about.year_label': 'موعد التخرج المتوقع',
+      'about.download_cv': 'تنزيل السيرة الذاتية',
+      'contact.info': 'معلومات التواصل',
+      'footer.quick': 'روابط سريعة',
+      'footer.connect': 'تواصل معي',
+      'nav.resume': 'السيرة الذاتية',
+      'proj.preview': 'معاينة المشروع',
+      'nav.homeLabel': 'الانتقال إلى الصفحة الرئيسية',
+      'nav.primary': 'التنقل الرئيسي',
+      'nav.menu': 'فتح قائمة التنقل',
+      'nav.changeTheme': 'تغيير المظهر',
+      'nav.backToTop': 'العودة إلى الأعلى',
+      'modal.close': 'إغلاق النافذة',
+      'toast.dismiss': 'إغلاق الإشعار',
+      'social.email': 'البريد الإلكتروني',
+      'social.linkedin': 'LinkedIn',
+      'social.github': 'GitHub',
+      'social.links': 'روابط التواصل الاجتماعي',
+      'contact.availability': 'حالة التوفر للرد',
+      'certs.filterLabel': 'تصفية الشهادات',
+      'timeline.view': 'عرض التفاصيل',
+
       'theme.label': 'المظهر',
       'theme.dark': 'داكن',
       'theme.light': 'فاتح',
@@ -995,10 +1033,18 @@
     return 'dark';
   };
 
+  function getInitialLanguage() {
+    try {
+      const queryLang = new URLSearchParams(location.search).get('lang');
+      if (queryLang === 'ar' || queryLang === 'en') return queryLang;
+      const storedLang = localStorage.getItem('lang');
+      if (storedLang === 'ar' || storedLang === 'en') return storedLang;
+    } catch (error) {}
+    return (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  }
+
   const state = {
-    lang: new URLSearchParams(location.search).get('lang') ||
-      localStorage.getItem('lang') ||
-      (navigator.language?.startsWith('ar') ? 'ar' : 'en'),
+    lang: getInitialLanguage(),
     theme: getInitialTheme()
   };
 
@@ -1023,7 +1069,18 @@
   const $ = (sel, root = document) => root.querySelector(sel);
 
   /** @type {(sel: string, root?: ParentNode) => Element[]} */
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const $ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function safeNavigationHref(value) {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    try {
+      const url = new URL(value.trim(), window.location.href);
+      if (url.origin === window.location.origin && (url.protocol === 'http:' || url.protocol === 'https:')) return url.href;
+      return url.protocol === 'https:' ? url.href : '';
+    } catch (error) {
+      return '';
+    }
+  }
 
   /**
    * Applies the selected language to the entire page.
@@ -1032,9 +1089,9 @@
    * @returns {void}
    */
   function applyLang(lang) {
+    lang = lang === 'ar' ? 'ar' : 'en';
     state.lang = lang;
     const dict = i18n[lang];
-    if (!dict) return;
 
     if (window.PFTrack) window.PFTrack('language_change', lang);
 
@@ -1096,7 +1153,7 @@
     // language switch, not just the first.
     document.dispatchEvent(new CustomEvent('langchange'));
 
-    localStorage.setItem('lang', lang);
+    try { localStorage.setItem('lang', lang); } catch (error) {}
 
     // Keep the ?lang= param in sync so shared links reflect the current language.
     const url = new URL(location.href);
@@ -1149,7 +1206,7 @@
         if (window.lucide) window.lucide.createIcons();
       }
     }
-    localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (error) {}
   }
 
   /**
@@ -1943,14 +2000,22 @@
     toast.setAttribute('aria-live', 'assertive');
 
     const icon = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'info';
-    toast.innerHTML = `
-      <i data-lucide="${icon}"></i>
-      <span>${message}</span>
-      <button class="toast-close" aria-label="Dismiss" onclick="this.parentElement.remove()">
-        <i data-lucide="x"></i>
-      </button>
-    `;
+    const iconEl = document.createElement('i');
+    iconEl.setAttribute('data-lucide', icon);
 
+    const messageEl = document.createElement('span');
+    messageEl.textContent = String(message == null ? '' : message);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'toast-close';
+    closeBtn.setAttribute('aria-label', (i18n[state.lang] || i18n.en)['toast.dismiss'] || 'Dismiss notification');
+    const closeIcon = document.createElement('i');
+    closeIcon.setAttribute('data-lucide', 'x');
+    closeBtn.appendChild(closeIcon);
+    closeBtn.addEventListener('click', () => toast.remove());
+
+    toast.append(iconEl, messageEl, closeBtn);
     document.body.appendChild(toast);
     if (window.lucide) window.lucide.createIcons();
 
@@ -1982,15 +2047,18 @@
         button.setAttribute('aria-pressed', String(active));
       });
       const items = Array.from(root.querySelectorAll('.certs-grid .cert-card, .credential-records .credential-entry'));
+      const groups = Array.from(root.querySelectorAll('.credential-group'));
       items.forEach((item) => {
         const categories = (item.dataset.category || '').split(/\s+/).filter(Boolean);
         item.hidden = filter !== 'all' && !categories.includes(filter);
       });
-      root.querySelectorAll('.credential-group').forEach((group) => {
+      groups.forEach((group) => {
         const categories = (group.dataset.category || '').split(/\s+/).filter(Boolean);
         group.hidden = filter !== 'all' && !categories.includes(filter);
       });
-      if (count) count.textContent = String(items.filter((item) => !item.hidden).length);
+      if (count) count.textContent = String(
+        items.filter((item) => !item.hidden).length + groups.filter((group) => !group.hidden).length
+      );
     };
     buttons.forEach((button) => button.addEventListener('click', () => apply(button.dataset.certFilter || 'all')));
     apply('all');
@@ -2018,9 +2086,15 @@
           const spriteUrl = URL.createObjectURL(new Blob(parts, { type: 'image/webp' }));
           const sprite = new Image();
           sprite.onload = () => resolve({ image: sprite, url: spriteUrl });
-          sprite.onerror = () => reject(new Error('Credential preview image could not be decoded'));
+          sprite.onerror = () => {
+            URL.revokeObjectURL(spriteUrl);
+            reject(new Error('Credential preview image could not be decoded'));
+          };
           sprite.src = spriteUrl;
-        }));
+        })).catch((error) => {
+          spritePromise = null;
+          throw error;
+        });
       }
       return spritePromise;
     }
@@ -2035,14 +2109,15 @@
         });
       }).catch(() => {});
     }
-    function open(src, title, org, verifyUrl, previewIndex = null) {
+    function open(src, title, org, verifyUrl, previewIndex = null, previewTitleKey = null) {
       lastFocused = document.activeElement;
       const dict = i18n[state.lang];
       const idx = CERT_INDEX[src];
       const localized = idx
         ? { title: dict[idx + 't'], org: dict[idx + 'o'] }
         : null;
-      titleEl.textContent = (localized && localized.title) || title || 'Certificate';
+      const localizedPreviewTitle = previewTitleKey && dict[previewTitleKey] ? dict[previewTitleKey] : null;
+      titleEl.textContent = localizedPreviewTitle || (localized && localized.title) || title || 'Certificate';
       orgEl.textContent = (localized && localized.org) || org || '';
       dlBtn.href = src;
       dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\w\-]+/g, '_'));
@@ -2119,7 +2194,7 @@
         return;
       }
       const preview = e.target.closest('[data-credential-preview][data-preview-index]');
-      if (preview) open('', preview.dataset.certTitle, preview.dataset.certOrg, null, preview.dataset.previewIndex);
+      if (preview) open('', preview.dataset.certTitle, preview.dataset.certOrg, null, preview.dataset.previewIndex, preview.dataset.certTitleKey);
     });
     applyCredentialPreviewBackgrounds();
 
@@ -2625,10 +2700,11 @@
 
       const foot = [];
       data.links.forEach((l) => {
-        if (l.href) {
-          foot.push(`<a class="btn btn-sm btn-primary" href="${esc(l.href)}" target="_blank" rel="noopener"><i data-lucide="${l.icon}"></i> ${esc(l.label)}</a>`);
+        const safeHref = safeNavigationHref(l.href);
+        if (safeHref) {
+          foot.push(`<a class="btn btn-sm btn-primary" href="${esc(safeHref)}" target="_blank" rel="noopener noreferrer"><i data-lucide="${esc(l.icon)}"></i> ${esc(l.label)}</a>`);
         } else {
-          foot.push(`<span class="btn btn-sm btn-outline"><i data-lucide="${l.icon}"></i> ${esc(l.label)}</span>`);
+          foot.push(`<span class="btn btn-sm btn-outline"><i data-lucide="${esc(l.icon)}"></i> ${esc(l.label)}</span>`);
         }
       });
       if (!foot.length) {
@@ -2857,8 +2933,9 @@
       dateEl.textContent = data.date || '';
       titleEl.textContent = data.title;
       bodyEl.innerHTML = `<ul class="tl-points">${data.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`;
-      linksEl.innerHTML = data.link
-        ? `<a class="btn btn-sm btn-primary" href="${esc(data.link.href)}" target="_blank" rel="noopener"><i data-lucide="badge-check"></i> ${esc(data.link.label)}</a>`
+      const timelineHref = data.link ? safeNavigationHref(data.link.href) : '';
+      linksEl.innerHTML = timelineHref
+        ? `<a class="btn btn-sm btn-primary" href="${esc(timelineHref)}" target="_blank" rel="noopener noreferrer"><i data-lucide="badge-check"></i> ${esc(data.link.label)}</a>`
         : '';
 
       modal.hidden = false;
