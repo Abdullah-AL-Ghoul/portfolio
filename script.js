@@ -1026,8 +1026,10 @@
 
   // ============== State ==============
   const getInitialTheme = () => {
-    const saved = localStorage.getItem('theme');
-    if (saved && THEME_ORDER.includes(saved)) return saved;
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved && THEME_ORDER.includes(saved)) return saved;
+    } catch (error) {}
     const docTheme = document.documentElement.getAttribute('data-theme');
     if (docTheme && THEME_ORDER.includes(docTheme)) return docTheme;
     return 'dark';
@@ -1953,8 +1955,10 @@
    * @returns {(() => void) | null} Cleanup function to remove the trap, or null if no focusable elements
    */
   function trapFocus(container) {
-    const focusable = container.querySelectorAll(
+    const focusable = Array.from(container.querySelectorAll(
       'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter((el) =>
+      !el.closest('[hidden], [aria-hidden="true"]') && el.getClientRects().length > 0
     );
     if (!focusable.length) return null;
 
