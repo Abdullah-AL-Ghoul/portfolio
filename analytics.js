@@ -85,11 +85,17 @@
   function send() {
     if (sendTimer) { clearTimeout(sendTimer); sendTimer = null; }
     if (!queue.length || !enabled) return;
+    var sessionCount = 1;
+    try {
+      var storedSessionCount = Number(localStorage.getItem('pf_session_count') || '1');
+      if (Number.isFinite(storedSessionCount) && storedSessionCount > 0) sessionCount = storedSessionCount;
+    } catch (e) {}
+
     var payload = {
       visitor_id: visitorId,
       session_id: sessionId,
       is_new_visitor: isNewVisitor && isNewSession,
-      session_count: Number(localStorage.getItem('pf_session_count') || '1'),
+      session_count: sessionCount,
       page_count: pageCount,
       entry_page: location.pathname,
       exit_page: currentPath(),
