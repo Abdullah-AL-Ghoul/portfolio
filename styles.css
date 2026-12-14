@@ -1245,10 +1245,9 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   opacity:0;
   transition:opacity .6s ease-out,transform .6s ease-out;
 }
-.reveal,.reveal-up,.section-head,.section-header { transform:translateY(22px); }
-.reveal-left { transform:translateX(-22px); }
-.reveal-right { transform:translateX(22px); }
-.reveal-scale { transform:scale(.975); }
+.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.section-head,.section-header {
+  transform:translateY(30px);
+}
 .reveal.is-visible,.reveal-up.is-visible,.reveal-left.is-visible,.reveal-right.is-visible,.reveal-scale.is-visible,.section-head.is-visible,.section-header.is-visible {
   opacity:1;
   transform:none;

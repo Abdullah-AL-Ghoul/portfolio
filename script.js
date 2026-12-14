@@ -1197,6 +1197,13 @@
 
     links.forEach((link) => link.addEventListener('click', () => moveIndicator(link)));
     window.addEventListener('resize', () => moveIndicator(activeLink), { passive: true });
+    const directionObserver = new MutationObserver(() => {
+      requestAnimationFrame(() => moveIndicator(activeLink));
+    });
+    directionObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['dir']
+    });
 
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
