@@ -129,28 +129,28 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:.65rem;
+  gap:.5rem;
   min-height:48px;
-  padding:.78rem 1.25rem;
+  padding:.75rem 1.5rem;
   border:1px solid transparent;
-  border-radius:12px;
-  font-weight:700;
+  border-radius:.5rem;
+  font-weight:600;
   font-size:.88rem;
   line-height:1.2;
   cursor:pointer;
-  transition:transform .22s var(--ease-out),box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease;
+  transition:transform .2s,box-shadow .2s;
 }
-.btn:hover { transform:translateY(-3px); }
+.btn:hover { transform:translateY(-3px); box-shadow:0 4px 15px rgba(0,0,0,.2); }
 .btn-primary {
   color:#fff;
-  background:var(--gradient);
-  box-shadow:0 9px 24px rgba(192,132,252,.20);
+  background:linear-gradient(to right,#c084fc,#f472b6);
+  box-shadow:none;
 }
-.btn-primary:hover { color:#fff; box-shadow:0 13px 30px rgba(192,132,252,.30); }
+.btn-primary:hover { color:#fff; }
 .btn-secondary,.btn-outline {
-  color:var(--text);
-  background:var(--glass-bg);
-  border-color:var(--border-strong);
+  color:#f4f4f5;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.1);
 }
 .btn-secondary:hover,.btn-outline:hover {
   color:var(--text);
@@ -226,6 +226,11 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   transform:translate(-50%,-100px);
   transition:opacity .5s ease-out,transform .5s ease-out;
 }
+:root[data-theme="light"] .social-links a:hover {
+  color:#18181b;
+  border-color:#9333ea;
+  background:rgba(0,0,0,.05);
+}
 :root[data-theme="light"] .navbar.main-header {
   background:rgba(255,255,255,.8);
   color:#18181b;
@@ -295,15 +300,22 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   align-items:center;
   justify-content:center;
   min-height:36px;
-  padding:.45rem .9rem;
-  border-radius:999px;
-  color:#111827;
-  background:var(--resume-button-bg);
-  font-size:.78rem;
-  font-weight:800;
+  padding:.5rem 1rem;
+  border-radius:9999px;
+  color:#121212;
+  background:#4ade80;
+  font-size:.875rem;
+  font-weight:600;
   white-space:nowrap;
+  transition:transform .2s;
 }
-:root[data-theme="light"] .resume-button { color:#fff; background:#18181b; }
+:root[data-theme="light"] .btn-secondary,:root[data-theme="light"] .btn-outline {
+  color:#18181b;
+  background:rgba(0,0,0,.05);
+  border-color:rgba(24,24,27,.1);
+}
+:root[data-theme="light"] .resume-button { color:#f4f4f5; background:#18181b; }
+.resume-button:hover { transform:scale(1.05); }
 #lang-label { font-family:var(--font-mono); font-size:.72rem; }
 .theme-picker { position:relative; }
 .theme-menu {
@@ -429,9 +441,9 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   position:absolute;
   inset-inline-end:1px;
   bottom:1px;
-  width:12px;
-  height:12px;
-  border:2px solid #fff;
+  width:14px;
+  height:14px;
+  border:3px solid #1c1c22;
   border-radius:50%;
 }
 .status-indicator.online { background:#22c55e; }
@@ -465,9 +477,9 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 .hero-text-content h1 {
   margin:0 0 1.35rem;
   color:var(--text);
-  font-size:clamp(3.2rem,6.2vw,5.7rem);
+  font-size:clamp(3rem,7vw,5.5rem);
   font-weight:800;
-  line-height:1.02;
+  line-height:1.1;
   letter-spacing:-.065em;
   overflow-wrap:anywhere;
 }
@@ -490,18 +502,18 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 .social-links a {
   display:grid;
   place-items:center;
-  width:42px;
-  height:42px;
+  width:40px;
+  height:40px;
   border:1px solid var(--border-strong);
   border-radius:50%;
   color:var(--text-dim);
   background:var(--glass-bg);
-  transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease;
+  transition:color .3s ease,background .3s ease,border-color .3s ease,transform .2s ease;
 }
 .social-links a:hover {
-  color:var(--text);
-  border-color:var(--accent);
-  background:var(--accent-glow);
+  color:#fff;
+  border-color:#c084fc;
+  background:rgba(255,255,255,.1);
   transform:translateY(-3px);
 }
 .social-links i,.social-links svg { width:18px; height:18px; }
@@ -526,12 +538,12 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   border-radius:999px;
   background:var(--text-dim);
   transform:translateX(-50%);
-  animation:scrollCue 1.7s ease-in-out infinite;
+  animation:scrollCue 2s ease-in-out infinite;
 }
 @keyframes scrollCue {
   0% { opacity:0; transform:translate(-50%,0); }
   35% { opacity:1; }
-  100% { opacity:0; transform:translate(-50%,13px); }
+  100% { opacity:0; transform:translate(-50%,16px); }
 }
 
 /* Section rhythm and shared headings. */
@@ -967,7 +979,7 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   transition:border-color .2s ease,box-shadow .2s ease;
 }
 .contact-form textarea { min-height:130px; resize:vertical; }
-.contact-form input:focus,.contact-form textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+.contact-form input:focus,.contact-form textarea:focus { border-color:#c084fc; box-shadow:0 0 0 3px rgba(192,132,252,.2); }
 .contact-form .field-error input,.contact-form .field-error textarea { border-color:var(--danger); }
 .quick-topics { display:flex; flex-wrap:wrap; gap:.45rem; }
 .topic-chip {
@@ -1005,8 +1017,12 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 .footer-location { color:var(--text-faint) !important; }
 .footer-title { margin-bottom:1rem; color:var(--text); font-size:.9rem; font-weight:800; }
 .footer-column ul { display:grid; gap:.55rem; margin:0; padding:0; list-style:none; }
-.footer-column ul a { color:var(--text-dim); font-size:.8rem; }
-.footer-column ul a:hover { color:var(--text); }
+.footer-column ul a {
+  color:var(--text-dim);
+  font-size:.8rem;
+  transition:color .3s,padding .3s;
+}
+.footer-column ul a:hover { color:var(--accent); padding-inline-start:5px; }
 .footer-socials { display:flex; align-items:center; gap:.55rem; }
 .footer-socials a {
   display:grid;
@@ -1679,7 +1695,7 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
 .profile-info .job-title { color:#a1a1aa; }
 .profile-details { color:#a1a1aa; }
 .profile-details i,.profile-details svg { color:#c084fc; }
-.profile-card .status-indicator { border-color:#1c1c22; }
+
 :root[data-theme="light"] .profile-card {
   border-color:rgba(24,24,27,.12);
   background:rgba(255,255,255,.9);
