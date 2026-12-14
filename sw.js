@@ -5,7 +5,7 @@
    for navigations (fresh HTML wins when online).
    ============================================ */
 
-const CACHE = 'abdullah-portfolio-v29';
+const CACHE = 'abdullah-portfolio-v30';
 const MAX_CACHE_ITEMS = 60;
 
 // Core shell — cached at install time for offline first paint.
@@ -22,6 +22,8 @@ const CORE = [
   './assets/certs/credentials-preview-sprite.part1',
   './assets/certs/credentials-preview-sprite.part2'
 ];
+
+const CORE_URLS = new Set(CORE.map((path) => new URL(path, self.location.href).href));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -46,8 +48,9 @@ self.addEventListener('activate', (event) => {
 async function trimCache(name, maxItems) {
   const cache = await caches.open(name);
   const keys = await cache.keys();
-  if (keys.length > maxItems) {
-    await Promise.all(keys.slice(0, keys.length - maxItems).map((key) => cache.delete(key)));
+  const removable = keys.filter((request) => !CORE_URLS.has(request.url));
+  if (removable.length > maxItems) {
+    await Promise.all(removable.slice(0, removable.length - maxItems).map((request) => cache.delete(request)));
   }
 }
 
@@ -56,6 +59,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // API responses are dynamic/private and must always go directly to the network.
+  if (url.origin === self.location.origin && (url.pathname === '/api' || url.pathname.startsWith('/api/'))) return;
 
   // Navigations: network-first, fall back to cache, then to cached index.html.
   if (request.mode === 'navigate') {
