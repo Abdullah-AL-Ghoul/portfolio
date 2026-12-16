@@ -1,55 +1,48 @@
-# Assets Folder
+# Portfolio asset inventory
 
-Drop your image files here, **keeping the exact filenames** below so the
-site picks them up automatically.
+Static image and document assets used by the public portfolio.
 
-## Root Assets
+## Root
+- profile-600.jpg — profile image.
+- og-cover.jpg — 1200×630 social sharing image.
+- Abdullah_ALGhoul_CV.pdf — bundled CV fallback for /api/cv-download.
+- dr-almasri.jpg, dr-ahmed.jpg, yazan.jpg — recommendation portraits; initials are the fallback.
+- project-*.jpg — project thumbnails.
 
-| Filename | Purpose | Recommended size |
-|----------|---------|------------------|
-| `profile-600.jpg` | Hero avatar (square crop, optimized 600×600) | 600×600 |
-| `og-cover.jpg` | Social share preview (Open Graph / Twitter) | 1200×630 |
-| `Abdullah_ALGhoul_CV.pdf` | Downloadable CV | any |
-| `dr-almasri.jpg` | Mr. Almasri photo (Recommendations) | 200×200 |
-| `dr-ahmed.jpg` | Dr. Ahmed photo (Recommendations) | 200×200 |
-| `yazan.jpg` | Yazan photo (Recommendations) | 200×200 |
+## Certificate files
+Standalone legacy images include google-ai-professional.webp, ma3aarf-git-github-certificate.jpg, nvidia-ai.jpg, openai-ai-foundations.jpg, anthropic-claude101.png, anthropic-claude-code-101.png, claude-code-in-action.jpg, icdl.jpg, hp-data-science.jpg, hp-critical-thinking.jpg, google-ai-fundamentals.jpg, saylor-cs101.jpg, and fa03448a.jpg. Some remain only for historic CMS/seed compatibility and are not shown as separate current gallery credentials.
 
-> If a recommendation photo is missing, the site will show colored initials (AB, AA, YW) instead of breaking. So it's optional but recommended.
+## Certificate gallery sprite
+The new text-first gallery records use credentials-preview-sprite.part1 followed by credentials-preview-sprite.part2. Concatenated, they form an 800×532 WebP with a 4×4 grid of sixteen 200×133 thumbnails. These are visual previews, not readable high-resolution certificate scans.
 
-## Certificates (`certs/` subfolder)
+The modal intentionally hides Download for these sprite-backed records and displays an explanation. Do not expose these thumbnail crops as original certificate downloads. Re-upload the original certificate archive to create individual full-resolution files.
 
-Drop your certificate images into `certs/`. Use **JPG or PNG** and keep the
-filenames below — each cert card opens its image in a lightbox when clicked.
+| Tile | Credential |
+|---:|---|
+| 0 | Google Crash Course on Python |
+| 1 | Anthropic AI Fluency: Framework & Foundations |
+| 2 | Claude with the Anthropic API |
+| 3 | SkillQuest Generative AI Literacy |
+| 4 | ITC / Go Digital Palestine — Introduction to AI for Digital Freelancers |
+| 5 | TAQAT AI Coding — Beginner |
+| 6 | Avatar — Digital Presence & Professional Visibility on LinkedIn |
+| 7 | Avatar — AI-Powered Productivity, Automation & Digital Workflows |
+| 8 | Avatar — Freelancing & Remote Work Enablement |
+| 9 | HP LIFE — Artificial Intelligence for Beginners |
+| 10 | HP LIFE — Introduction to Digital Business Skills |
+| 11 | M3aarf — Advanced HTML |
+| 12 | ICDL — Computer Essentials |
+| 13 | ICDL — Internet & Email Essentials |
+| 14 | ICDL — Word Processing |
+| 15 | ICDL — Excel Spreadsheets |
 
-| Filename | Certificate |
-|----------|-------------|
-| `ma3aarf-git-github-certificate.jpg` | M3aarf Platform — Learn Git & GitHub |
-| `google-ai-professional.webp` | Google · Coursera — AI Professional Certificate |
-| `google-ai-fundamentals.jpg` | Google · Coursera — AI Fundamentals (included course) |
-| `nvidia-ai.jpg` | NVIDIA AI for All: From Basics to GenAI Practice |
-| `openai-ai-foundations.jpg` | OpenAI Academy — AI Foundations |
-| `anthropic-claude101.png` | Anthropic — Claude 101 |
-| `anthropic-claude-code-101.png` | Anthropic — Claude Code 101 |
-| `claude-code-in-action.jpg` | Anthropic · Coursera — Claude Code in Action |
-| `saylor-cs101.jpg` | Saylor Academy CS101: Intro to Programming I |
-| `icdl.jpg` | Edraak ICDL Base Certification |
-| `hp-data-science.jpg` | HP LIFE — Data Science & Analytics |
-| `hp-critical-thinking.jpg` | HP LIFE — Critical Thinking in the Age of AI |
+Google AI Professional has its own standalone parent-certificate image; its component courses are nested beneath it. Saylor CS101 is not shown as a verified credential because the supplied completion PDF could not be validated; its legacy asset remains for compatibility.
 
-> Legacy compatibility: `fa03448a.jpg` is retained temporarily for existing Supabase/CMS records and seed data. Use the descriptive filename above for all new references.
+## Fallbacks
+- A missing profile image uses the built-in monogram.
+- A missing recommendation portrait uses initials.
+- An unavailable certificate image shows the modal fallback.
+- CV download uses configured storage when available, otherwise the bundled CV.
+- Without Supabase, static content remains available; CMS is skipped and contact falls back to the visitor's email client when server submission is unavailable.
 
-> **Tip:** if you don't have a certificate image yet, the modal will still
-> open but show a graceful "image not uploaded yet" message.
-
-## Fallback Behavior
-
-Every photo on the site has a built-in fallback:
-
-- Missing **profile-600.jpg** → shows a stylized `>_` monogram
-- Missing **recommendation photo** → shows colored initials (AB / AA / YW)
-- Missing **certificate image** → modal opens with a "not uploaded" notice
-- Missing **CV.pdf** → link breaks (404); upload the file or hide the button
-- Hero background — John Towner, “Foggy Yosemite Valley Floor” (Unsplash photo 89PFnHKg8HE); requested from the Unsplash image CDN as an optimized WebP.
-
-
-`google-ai-professional.webp` is a crop of the original certificate supplied for the Google AI Professional Certificate. Individual course completions are listed under this parent credential to avoid double-counting.
+Do not place private identifiers or unredacted personal documents in public assets.
