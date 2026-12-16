@@ -372,6 +372,7 @@
       'certs.download': 'Download',
       'certs.noimage': 'Certificate preview is temporarily unavailable.',
       'certs.noimageHint': 'Check your connection and try again.',
+      'certs.previewOnly': 'Preview image only. The original high-resolution certificate file is not available in this build.',
 
       'exp.eyebrow': '// Experience',
       'exp.title': 'Experience & Education',
@@ -462,7 +463,7 @@
       'certs.countLabel': 'records',
       'certs.file': 'Document reviewed',
       'certs.verify': 'Verify online',
-      'certs.previewImage': 'View certificate image',
+      'certs.previewImage': 'View certificate preview',
       'certs.referenceLabel': 'Certificate ID',
       'certs.groups.title': 'Course breakdowns & supporting evidence',
       'certs.google.summary': 'Google AI Professional Certificate · 8 included courses',
@@ -553,8 +554,9 @@
       'privacy.text': 'First-party analytics use a random visitor ID in localStorage and a per-tab session ID in sessionStorage. When enabled, they send page paths, referring domain, UTM parameters, interaction events and their targets (such as clicked links), and approximate device, browser, operating-system, country, and region information to this site’s backend. The server temporarily processes the request IP in an in-memory rate limiter; the raw IP is not included in the analytics database payload. Analytics is not initialized when Global Privacy Control is enabled. Contact form details are sent to the configured contact endpoint or opened in your email client if server submission is unavailable.',
 
 
-      'nav.homeLabel': 'Go to homepage',
+      'nav.homeLabel': 'Abdullah — Go to homepage',
       'nav.primary': 'Primary navigation',
+      'nav.langDescription': 'Switch language to Arabic',
       'nav.menu': 'Open navigation menu',
       'nav.closeMenu': 'Close navigation menu',
       'nav.changeTheme': 'Change theme',
@@ -814,6 +816,7 @@
       'certs.download': 'تحميل',
       'certs.noimage': 'معاينة الشهادة غير متاحة حاليًا.',
       'certs.noimageHint': 'تحقق من الاتصال ثم حاول مجددًا.',
+      'certs.previewOnly': 'هذه صورة معاينة مصغّرة فقط؛ ملف الشهادة الأصلي عالي الدقة غير متوفر في هذه النسخة.',
 
       'exp.eyebrow': '# الخبرة',
       'exp.title': 'الخبرة والإنجازات',
@@ -922,7 +925,7 @@
       'certs.countLabel': 'سجلًا',
       'certs.file': 'تمت مراجعة الوثيقة',
       'certs.verify': 'التحقق عبر الإنترنت',
-      'certs.previewImage': 'عرض صورة الشهادة',
+      'certs.previewImage': 'عرض معاينة الشهادة',
       'certs.referenceLabel': 'رقم الشهادة',
       'certs.groups.title': 'تفاصيل الدورات والأدلة المرتبطة',
       'certs.google.summary': 'شهادة Google AI Professional · تشمل 8 دورات',
@@ -1003,8 +1006,9 @@
       'footer.connect': 'تواصل معي',
       'nav.resume': 'السيرة الذاتية',
       'proj.preview': 'معاينة المشروع',
-      'nav.homeLabel': 'الانتقال إلى الصفحة الرئيسية',
+      'nav.homeLabel': 'عبدالله — الانتقال إلى الصفحة الرئيسية',
       'nav.primary': 'التنقل الرئيسي',
+      'nav.langDescription': 'تبديل اللغة إلى الإنجليزية',
       'nav.menu': 'فتح قائمة التنقل',
       'nav.closeMenu': 'إغلاق قائمة التنقل',
       'nav.changeTheme': 'تغيير المظهر',
@@ -2149,15 +2153,24 @@
       const localizedPreviewTitle = previewTitleKey && dict[previewTitleKey] ? dict[previewTitleKey] : null;
       titleEl.textContent = localizedPreviewTitle || (localized && localized.title) || title || 'Certificate';
       orgEl.textContent = (localized && localized.org) || org || '';
-      dlBtn.href = src;
-      dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\w\-]+/g, '_'));
+      const isSpritePreview = previewIndex !== null && previewIndex !== undefined;
+      const previewNote = $('#cert-modal-preview-note');
+      if (previewNote) previewNote.hidden = !isSpritePreview;
+      if (isSpritePreview) {
+        dlBtn.removeAttribute('href');
+        dlBtn.removeAttribute('download');
+        dlBtn.style.display = 'none';
+      } else {
+        dlBtn.href = src;
+        dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\\w\\-]+/g, '_'));
+        dlBtn.style.display = '';
+      }
 
       img.onload = null;
       img.onerror = null;
       img.removeAttribute('src');
       fallback.hidden = true;
       fallback.style.display = 'none';
-      const isSpritePreview = previewIndex !== null && previewIndex !== undefined;
       img.style.display = 'none';
       const dimensions = CERT_DIMENSIONS[src] || { width: 1200, height: 900 };
       img.setAttribute('width', String(dimensions.width));
@@ -2168,7 +2181,6 @@
         img.style.display = '';
         fallback.hidden = true;
         fallback.style.display = 'none';
-        if (isSpritePreview) dlBtn.style.display = '';
       };
       img.onerror = () => {
         img.style.display = 'none';
@@ -2193,8 +2205,6 @@
           img.setAttribute('width', String(tileWidth));
           img.setAttribute('height', String(tileHeight));
           img.src = imageUrl;
-          dlBtn.href = imageUrl;
-          dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\\w\\-]+/g, '_') + '.webp');
         }).catch(() => {
           img.onerror();
           dlBtn.style.display = 'none';
@@ -2208,7 +2218,7 @@
         verifyBtn.hidden = !safeVerifyUrl;
         if (safeVerifyUrl) verifyBtn.href = verifyUrl;
       }
-      dlBtn.style.display = '';
+      if (!isSpritePreview) dlBtn.style.display = '';
 
       modal.hidden = false;
       document.body.classList.add('no-scroll');
