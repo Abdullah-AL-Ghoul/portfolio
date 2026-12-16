@@ -5,7 +5,7 @@
    for navigations (fresh HTML wins when online).
    ============================================ */
 
-const CACHE = 'abdullah-portfolio-v32';
+const CACHE = 'abdullah-portfolio-v33';
 const MAX_CACHE_ITEMS = 60;
 
 // Core shell — cached at install time for offline first paint.
@@ -21,8 +21,22 @@ const CORE = [
   './assets/profile-600.jpg',
   './assets/hero-forest-1920.webp',
   './assets/hero-forest-960.webp',
-  './assets/certs/credentials-preview-sprite.part1',
-  './assets/certs/credentials-preview-sprite.part2'
+  './assets/certs/previews/credential-00.webp',
+  './assets/certs/previews/credential-01.webp',
+  './assets/certs/previews/credential-02.webp',
+  './assets/certs/previews/credential-03.webp',
+  './assets/certs/previews/credential-04.webp',
+  './assets/certs/previews/credential-05.webp',
+  './assets/certs/previews/credential-06.webp',
+  './assets/certs/previews/credential-07.webp',
+  './assets/certs/previews/credential-08.webp',
+  './assets/certs/previews/credential-09.webp',
+  './assets/certs/previews/credential-10.webp',
+  './assets/certs/previews/credential-11.webp',
+  './assets/certs/previews/credential-12.webp',
+  './assets/certs/previews/credential-13.webp',
+  './assets/certs/previews/credential-14.webp',
+  './assets/certs/previews/credential-15.webp'
 ];
 
 const CORE_URLS = new Set(CORE.map((path) => new URL(path, self.location.href).href));

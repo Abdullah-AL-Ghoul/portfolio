@@ -2244,3 +2244,32 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
     min-height:44px;
   }
 }
+
+.credential-preview-art {
+  display:grid;
+  place-items:center;
+  width:100%;
+  aspect-ratio:200 / 133;
+  overflow:hidden;
+  border-radius:8px;
+  background:var(--bg-elev);
+}
+.credential-preview-image {
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:200 / 133;
+  object-fit:cover;
+  border-radius:8px;
+}
+.credential-preview-fallback {
+  padding:.5rem;
+  color:var(--text-faint);
+  font-size:.68rem;
+  line-height:1.45;
+  text-align:center;
+}
+.credential-preview-art.is-unavailable {
+  border:1px dashed var(--border-strong);
+}
+.credential-preview-fallback[hidden] { display:none!important; }

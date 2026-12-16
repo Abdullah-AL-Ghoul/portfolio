@@ -481,6 +481,7 @@
       'certs.taqat.verify': 'Verify online — Verify certificate: TAQAT AI Coding — Beginner',
       'certs.verifyNamedPrefix': 'Verify online — Verify certificate: ',
       'certs.previewImage': 'View certificate preview',
+      'certs.previewUnavailable': 'Preview unavailable',
       'certs.referenceLabel': 'Certificate ID',
       'certs.groups.title': 'Course breakdowns & supporting evidence',
       'certs.google.summary': 'Google AI Professional Certificate · 8 included courses',
@@ -960,6 +961,7 @@
       'certs.taqat.verify': 'التحقق عبر الإنترنت — التحقق من شهادة: برمجة الذكاء الاصطناعي — المستوى المبتدئ من طاقات',
       'certs.verifyNamedPrefix': 'التحقق عبر الإنترنت — التحقق من شهادة: ',
       'certs.previewImage': 'عرض معاينة الشهادة',
+      'certs.previewUnavailable': 'تعذرت معاينة الشهادة',
       'certs.referenceLabel': 'رقم الشهادة',
       'certs.groups.title': 'تفاصيل الدورات والأدلة المرتبطة',
       'certs.google.summary': 'شهادة Google AI Professional · تشمل 8 دورات',
@@ -2190,41 +2192,20 @@
     const dlBtn = $('#cert-modal-download');
     let lastFocused = null;
     let removeTrap = null;
-    let spritePromise = null;
-    const spritePartUrls = ['assets/certs/credentials-preview-sprite.part1', 'assets/certs/credentials-preview-sprite.part2'];
-    function loadCredentialSprite() {
-      if (!spritePromise) {
-        spritePromise = Promise.all(spritePartUrls.map((url) => fetch(url, { cache: 'force-cache' }).then((response) => {
-          if (!response.ok) throw new Error('Credential image part could not be loaded');
-          return response.arrayBuffer();
-        }))).then((parts) => new Promise((resolve, reject) => {
-          const spriteUrl = URL.createObjectURL(new Blob(parts, { type: 'image/webp' }));
-          const sprite = new Image();
-          sprite.onload = () => resolve({ image: sprite, url: spriteUrl });
-          sprite.onerror = () => {
-            URL.revokeObjectURL(spriteUrl);
-            reject(new Error('Credential preview image could not be decoded'));
-          };
-          sprite.src = spriteUrl;
-        })).catch((error) => {
-          spritePromise = null;
-          throw error;
-        });
-      }
-      return spritePromise;
+    function setupCredentialPreviewFallbacks() {
+      document.querySelectorAll('.credential-preview-image').forEach((image) => {
+        image.addEventListener('error', () => {
+          image.hidden = true;
+          const art = image.closest('.credential-preview-art');
+          const fallbackLabel = art && art.querySelector('.credential-preview-fallback');
+          if (fallbackLabel) {
+            fallbackLabel.hidden = false;
+            art.classList.add('is-unavailable');
+          }
+        }, { once: true });
+      });
     }
-    function applyCredentialPreviewBackgrounds() {
-      loadCredentialSprite().then((asset) => {
-        document.querySelectorAll('.credential-preview[data-preview-index] .credential-preview-art').forEach((art) => {
-          const index = Number(art.closest('[data-preview-index]')?.dataset.previewIndex);
-          if (!Number.isInteger(index) || index < 0 || index > 15) return;
-          art.style.backgroundImage = 'url("' + asset.url + '")';
-          art.style.backgroundSize = '400% 400%';
-          art.style.backgroundPosition = (index % 4) * (100 / 3) + '% ' + Math.floor(index / 4) * (100 / 3) + '%';
-        });
-      }).catch(() => {});
-    }
-    function open(src, title, org, verifyUrl, previewIndex = null, previewTitleKey = null) {
+    function open(src, title, org, verifyUrl, previewTitleKey = null, previewOnly = false) {
       lastFocused = document.activeElement;
       const dict = i18n[state.lang];
       const idx = CERT_INDEX[src];
@@ -2234,10 +2215,10 @@
       const localizedPreviewTitle = previewTitleKey && dict[previewTitleKey] ? dict[previewTitleKey] : null;
       titleEl.textContent = localizedPreviewTitle || (localized && localized.title) || title || 'Certificate';
       orgEl.textContent = (localized && localized.org) || org || '';
-      const isSpritePreview = previewIndex !== null && previewIndex !== undefined;
+      const isPreviewOnly = previewOnly === true;
       const previewNote = $('#cert-modal-preview-note');
-      if (previewNote) previewNote.hidden = !isSpritePreview;
-      if (isSpritePreview) {
+      if (previewNote) previewNote.hidden = !isPreviewOnly;
+      if (isPreviewOnly) {
         dlBtn.removeAttribute('href');
         dlBtn.removeAttribute('download');
         dlBtn.style.display = 'none';
@@ -2253,11 +2234,11 @@
       fallback.hidden = true;
       fallback.style.display = 'none';
       img.style.display = 'none';
-      const dimensions = CERT_DIMENSIONS[src] || { width: 1200, height: 900 };
+      const dimensions = isPreviewOnly ? { width: 200, height: 133 } : (CERT_DIMENSIONS[src] || { width: 1200, height: 900 });
       img.setAttribute('width', String(dimensions.width));
       img.setAttribute('height', String(dimensions.height));
       img.alt = titleEl.textContent || 'Certificate preview';
-      dlBtn.style.display = isSpritePreview ? 'none' : '';
+      dlBtn.style.display = isPreviewOnly ? 'none' : '';
       img.onload = () => {
         img.style.display = '';
         fallback.hidden = true;
@@ -2267,32 +2248,9 @@
         img.style.display = 'none';
         fallback.hidden = false;
         fallback.style.display = '';
-        if (isSpritePreview) dlBtn.style.display = 'none';
+        if (isPreviewOnly) dlBtn.style.display = 'none';
       };
-      if (isSpritePreview) {
-        const index = Number(previewIndex);
-        loadCredentialSprite().then((asset) => {
-          const sprite = asset.image;
-          if (!Number.isInteger(index) || index < 0 || index > 15) throw new Error('Invalid certificate preview index');
-          const tileWidth = Math.floor(sprite.naturalWidth / 4);
-          const tileHeight = Math.floor(sprite.naturalHeight / 4);
-          const canvas = document.createElement('canvas');
-          canvas.width = tileWidth;
-          canvas.height = tileHeight;
-          const context = canvas.getContext('2d');
-          if (!context) throw new Error('Canvas is unavailable');
-          context.drawImage(sprite, (index % 4) * tileWidth, Math.floor(index / 4) * tileHeight, tileWidth, tileHeight, 0, 0, tileWidth, tileHeight);
-          const imageUrl = canvas.toDataURL('image/webp', 0.94);
-          img.setAttribute('width', String(tileWidth));
-          img.setAttribute('height', String(tileHeight));
-          img.src = imageUrl;
-        }).catch(() => {
-          img.onerror();
-          dlBtn.style.display = 'none';
-        });
-      } else {
-        img.src = src;
-      }
+      img.src = src;
       const verifyBtn = $('#cert-modal-verify');
       if (verifyBtn) {
         const safeVerifyUrl = typeof verifyUrl === 'string' && /^https?:\/\//i.test(verifyUrl);
@@ -2304,7 +2262,7 @@
           verifyBtn.title = verifyName;
         }
       }
-      if (!isSpritePreview) dlBtn.style.display = '';
+      if (!isPreviewOnly) dlBtn.style.display = '';
 
       modal.hidden = false;
       document.body.classList.add('no-scroll');
@@ -2331,10 +2289,10 @@
         open(card.dataset.cert, card.dataset.certTitle, card.dataset.certOrg, card.dataset.certVerify);
         return;
       }
-      const preview = e.target.closest('[data-credential-preview][data-preview-index]');
-      if (preview) open('', preview.dataset.certTitle, preview.dataset.certOrg, null, preview.dataset.previewIndex, preview.dataset.certTitleKey);
+      const preview = e.target.closest('[data-credential-preview][data-preview-src]');
+      if (preview) open(preview.dataset.previewSrc, preview.dataset.certTitle, preview.dataset.certOrg, null, preview.dataset.certTitleKey, true);
     });
-    applyCredentialPreviewBackgrounds();
+    setupCredentialPreviewFallbacks();
 
     modal.addEventListener('click', (e) => {
       // Use closest() so clicks on the SVG icon inside the close button
