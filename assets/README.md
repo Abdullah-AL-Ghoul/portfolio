@@ -5,6 +5,7 @@ Static image and document assets used by the public portfolio.
 ## Root
 - profile-600.jpg — profile image.
 - og-cover.jpg — 1200×630 social sharing image.
+- Hero background — photograph by John Towner, [original Unsplash photo](https://unsplash.com/photos/89PFnHKg8HE) (`photo-1482192596544-9eb780fc7f66`). The local WebP derivatives are used to avoid third-party image requests at runtime.
 - Abdullah_ALGhoul_CV.pdf — bundled CV fallback for /api/cv-download.
 - dr-almasri.jpg, dr-ahmed.jpg, yazan.jpg — recommendation portraits; initials are the fallback.
 - project-*.jpg — project thumbnails.
