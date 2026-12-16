@@ -2202,3 +2202,45 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
       url("assets/hero-forest-960.webp");
   }
 }
+
+/* Coarse-pointer controls meet the 44px minimum touch target without enlarging icon artwork. */
+@media (pointer:coarse) {
+  .icon-btn,
+  .timeline .t-open,
+  .nav-toggle,
+  .social-links a {
+    min-width:44px;
+    min-height:44px;
+  }
+}
+
+@media (pointer:coarse) {
+  .footer-socials a,
+  .topic-chip,
+  .cert-filter,
+  .nav-links.main-nav a,
+  .footer-column ul a,
+  .contact-list a,
+  .credential-entry-footer .credential-verify,
+  .credential-supplementary a,
+  .credential-course-list li a {
+    min-height:44px;
+  }
+
+  .nav-links.main-nav a,
+  .footer-column ul a,
+  .contact-list a,
+  .credential-entry-footer .credential-verify,
+  .credential-supplementary a,
+  .credential-course-list li a {
+    display:inline-flex;
+    align-items:center;
+  }
+}
+
+@media (pointer:coarse) {
+  .brand.logo,
+  .resume-button {
+    min-height:44px;
+  }
+}
