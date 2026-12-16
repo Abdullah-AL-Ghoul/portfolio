@@ -5,27 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#101318" />
   <meta name="color-scheme" content="dark light" />
-  <script>
-    (function () {
-      try {
-        var queryLang = new URLSearchParams(location.search).get('lang');
-        var storedLang = localStorage.getItem('lang');
-        var lang = queryLang === 'ar' || queryLang === 'en' ? queryLang :
-          (storedLang === 'ar' || storedLang === 'en' ? storedLang :
-            (navigator.language && navigator.language.toLowerCase().startsWith('ar') ? 'ar' : 'en'));
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      } catch (e) {}
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        var theme = savedTheme || 'dark';
-        var colors = { dark: '#08090a', light: '#f4f5f9' };
-        document.documentElement.setAttribute('data-theme', colors[theme] ? theme : 'dark');
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', colors[theme] || '#101318');
-      } catch (e) {}
-    })();
-  </script>
+  <script src="theme-init.js"></script>
 
   <title>Abdullah AL-Ghoul · Full-Stack Developer &amp; Computer Science Student</title>
   <meta name="description" content="Portfolio of Abdullah AL-Ghoul, Computer Science student at Al-Azhar University, focused on front-end engineering, full-stack development, and practical AI integrations." />
@@ -124,7 +104,7 @@
   <link rel="preload" as="image" href="assets/hero-forest-1920.webp" fetchpriority="high" media="(min-width: 768px)" />
   <link rel="preload" as="image" href="assets/hero-forest-960.webp" fetchpriority="high" media="(max-width: 767px)" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
   <noscript>
@@ -1204,7 +1184,7 @@
             </blockquote>
             <div class="testimonial-caption stagger-item">
               <div class="t-avatar">
-                <img src="assets/dr-almasri.jpg" alt="Mr. Abdelbaset R. Almasri" width="64" height="64" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+                <img src="assets/dr-almasri.jpg" alt="Mr. Abdelbaset R. Almasri" width="64" height="64" loading="lazy" decoding="async" data-hide-on-error />
                 <span class="t-avatar-fallback" aria-hidden="true">AB</span>
               </div>
               <div>
@@ -1220,7 +1200,7 @@
             </blockquote>
             <div class="testimonial-caption stagger-item">
               <div class="t-avatar">
-                <img src="assets/dr-ahmed.jpg" alt="Dr. Adel A. Ahmed" width="64" height="64" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+                <img src="assets/dr-ahmed.jpg" alt="Dr. Adel A. Ahmed" width="64" height="64" loading="lazy" decoding="async" data-hide-on-error />
                 <span class="t-avatar-fallback" aria-hidden="true">AA</span>
               </div>
               <div>
@@ -1236,7 +1216,7 @@
             </blockquote>
             <div class="testimonial-caption stagger-item">
               <div class="t-avatar">
-                <img src="assets/yazan.jpg" alt="Yazan W. Abo_Elqomboz" width="64" height="64" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+                <img src="assets/yazan.jpg" alt="Yazan W. Abo_Elqomboz" width="64" height="64" loading="lazy" decoding="async" data-hide-on-error />
                 <span class="t-avatar-fallback" aria-hidden="true">YW</span>
               </div>
               <div>

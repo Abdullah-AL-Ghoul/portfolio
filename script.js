@@ -3535,3 +3535,11 @@
 })();
 // Reference-inspired navigation: hidden at top, visible after scrolling.
 (function portfolioReferenceHeader(){const h=document.getElementById('navbar');if(!h)return;const update=()=>h.classList.toggle('visible',window.scrollY>100);window.addEventListener('scroll',update,{passive:true});update();})();
+
+/* CSP-safe fallback for testimonial portraits: replaces inline onerror handlers. */
+document.addEventListener('error', (event) => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.hasAttribute('data-hide-on-error')) {
+    image.style.display = 'none';
+  }
+}, true);

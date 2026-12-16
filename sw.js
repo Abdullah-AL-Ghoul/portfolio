@@ -5,7 +5,7 @@
    for navigations (fresh HTML wins when online).
    ============================================ */
 
-const CACHE = 'abdullah-portfolio-v33';
+const CACHE = 'abdullah-portfolio-v34';
 const MAX_CACHE_ITEMS = 60;
 
 // Core shell — cached at install time for offline first paint.
@@ -13,6 +13,8 @@ const CORE = [
   './',
   './index.html',
   './404.html',
+  './theme-init.js',
+  './404-init.js',
   './styles.css',
   './script.js',
   './analytics.js',
