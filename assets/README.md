@@ -10,7 +10,7 @@ Static image and document assets used by the public portfolio.
 - project-*.jpg — project thumbnails.
 
 ## Certificate files
-Standalone legacy images include google-ai-professional.webp, ma3aarf-git-github-certificate.jpg, nvidia-ai.jpg, openai-ai-foundations.jpg, anthropic-claude101.png, anthropic-claude-code-101.png, claude-code-in-action.jpg, icdl.jpg, hp-data-science.jpg, hp-critical-thinking.jpg, google-ai-fundamentals.jpg, saylor-cs101.jpg, and fa03448a.jpg. Some remain only for historic CMS/seed compatibility and are not shown as separate current gallery credentials.
+Standalone legacy images include google-ai-professional.webp, ma3aarf-git-github-certificate.jpg, nvidia-ai.jpg, openai-ai-foundations.jpg, anthropic-claude101.png, anthropic-claude-code-101.png, claude-code-in-action.jpg, icdl.jpg, hp-data-science.jpg, hp-critical-thinking.jpg, google-ai-fundamentals.jpg, saylor-cs101.jpg. Some remain only for historic CMS/seed compatibility and are not shown as separate current gallery credentials.
 
 ## Certificate gallery previews
 

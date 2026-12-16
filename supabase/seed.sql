@@ -159,7 +159,7 @@ on conflict (slug) do nothing;
 -- ---------- certifications (11, exactly as on the live site) ----------
 insert into public.certifications (title_en, title_ar, issuer_en, issuer_ar, issued_on, image_path, icon, sort_order, status) values
   ('AI Fundamentals', 'أساسيات الذكاء الاصطناعي', 'Google · Coursera', 'Google · Coursera', 'Aug 2026', 'assets/certs/google-ai-fundamentals.jpg', 'brain', 1, 'published'),
-  ('Learn Git & GitHub', 'تعلّم Git و GitHub', 'M3aarf Platform', 'منصة معارف', 'Aug 2026', 'assets/certs/fa03448a.jpg', 'folder-git-2', 2, 'published'),
+  ('Learn Git & GitHub', 'تعلّم Git و GitHub', 'M3aarf Platform', 'منصة معارف', 'Aug 2026', 'assets/certs/ma3aarf-git-github-certificate.jpg', 'folder-git-2', 2, 'published'),
   ('AI for All: From Basics to GenAI Practice', 'AI for All: من الأساسيات إلى ممارسة GenAI', 'NVIDIA Academy', 'أكاديمية NVIDIA', 'Mar 2026', 'assets/certs/nvidia-ai.jpg', 'cpu', 3, 'published'),
   ('AI Foundations', 'AI Foundations', 'OpenAI Academy', 'أكاديمية OpenAI', 'Jul 2026', 'assets/certs/openai-ai-foundations.jpg', 'sparkles', 4, 'published'),
   ('Claude Code in Action', 'كود كلاود بالتطبيق', 'Anthropic · Coursera', 'Anthropic · Coursera', 'Aug 2026', 'assets/certs/claude-code-in-action.jpg', 'brain-circuit', 5, 'published'),
