@@ -34,8 +34,8 @@
   </style>
 </head>
 <body>
-  <button class="icon-btn lang-pill" id="lang-toggle" aria-label="Switch language" title="Switch language">
-    <span id="lang-label">AR</span>
+  <button type="button" class="icon-btn lang-pill" id="lang-toggle" aria-labelledby="lang-label" aria-describedby="lang-toggle-description" title="Switch language">
+    <span id="lang-label">AR</span><span id="lang-toggle-description" data-i18n="langHint" hidden>Switch language to Arabic</span>
   </button>
   <main class="error-container">
     <div class="error-code">404</div>
@@ -62,17 +62,21 @@
           title: 'Page not found',
           desc: "The page you're looking for doesn't exist or has been moved. Let's get you back on track.",
           home: 'Back to home',
-          contact: 'Contact me'
+          contact: 'Contact me',
+          langHint: 'Switch language to Arabic'
         },
         ar: {
           title: 'الصفحة غير موجودة',
           desc: 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها. خلّنا نوصلك للمسار الصحيح.',
           home: 'العودة للرئيسية',
-          contact: 'تواصل معي'
+          contact: 'تواصل معي',
+          langHint: 'تبديل اللغة إلى الإنجليزية'
         }
       };
-      const stored = localStorage.getItem('lang') || (navigator.language?.startsWith('ar') ? 'ar' : 'en');
-      const lang = stored === 'ar' ? 'ar' : 'en';
+      let stored = '';
+      try { stored = localStorage.getItem('lang') || ''; } catch (error) { /* storage may be blocked */ }
+      const preferredLanguage = stored || (navigator.language?.startsWith('ar') ? 'ar' : 'en');
+      const lang = preferredLanguage === 'ar' ? 'ar' : 'en';
       const label = document.getElementById('lang-label');
       function applyLang(l) {
         document.documentElement.lang = l;
@@ -90,7 +94,7 @@
       if (btn) {
         btn.addEventListener('click', () => {
           const next = document.documentElement.lang === 'ar' ? 'en' : 'ar';
-          localStorage.setItem('lang', next);
+          try { localStorage.setItem('lang', next); } catch (error) { /* current-page language still works */ }
           applyLang(next);
         });
       }
