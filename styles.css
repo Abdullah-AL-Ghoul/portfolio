@@ -1269,7 +1269,7 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 .back-to-top.visible { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); }
 .back-to-top:hover { border-color:var(--accent); }
 
-/* Single reveal system: .animate-on-scroll + .is-visible. Legacy .reveal* classes are not used. */
+/* Single scroll-reveal system. */
 .animate-on-scroll {
   opacity:0;
   transform:translateY(30px);
