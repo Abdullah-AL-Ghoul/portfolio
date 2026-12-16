@@ -2216,14 +2216,15 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
 
 @media (pointer:coarse) {
   .footer-socials a,
+  .footer-column ul a,
   .topic-chip,
   .cert-filter,
   .nav-links.main-nav a,
-  .footer-column ul a,
   .contact-list a,
   .credential-entry-footer .credential-verify,
   .credential-supplementary a,
   .credential-course-list li a {
+    min-width:44px;
     min-height:44px;
   }
 
@@ -2241,6 +2242,7 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
 @media (pointer:coarse) {
   .brand.logo,
   .resume-button {
+    min-width:44px;
     min-height:44px;
   }
 }
