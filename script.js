@@ -337,6 +337,8 @@
       'proj.p8d': 'Full-stack luxury e-commerce platform built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL (Prisma 7), Stripe checkout with webhook idempotency, server-authoritative cart pricing, and role-based admin dashboard.',
 
       'proj.intro': 'Selected web applications, full-stack projects, and case studies built with modern development practices.',
+      'proj.showAll': 'Show all projects',
+      'proj.showLess': 'Show fewer projects',
       'proj.open_live': 'Open Live Site',
       'proj.open_store': 'Open Live Store',
       'proj.tier_fullstack': 'Flagship Full-Stack',
@@ -455,6 +457,8 @@
       'certs.c11d': 'Aug 2026',
 
       'certs.intro': 'A documented record of certifications, course completions and structured training.',
+      'certs.showAll': 'Show all credentials',
+      'certs.showLess': 'Show fewer credentials',
       'certs.filter.all': 'All',
       'certs.filter.ai': 'AI & Data',
       'certs.filter.dev': 'Software & Web',
@@ -794,6 +798,8 @@
       'proj.p8d': 'منصة تجارة إلكترونية متكاملة للمنتجات الفاخرة مبنية بـ Next.js 16 و React 19 و TypeScript و PostgreSQL عبر Prisma 7، مزودة ببوابة دفع Stripe بنظام التحقق والتفويض، وحساب أسعار صارم من الخادم، ولوحة تحكم إدارية متعددة الصلاحيات.',
 
       'proj.intro': 'تطبيقات ويب مختارة ومشاريع متكاملة ودراسات حالة توضح ممارسات تطوير حديثة.',
+      'proj.showAll': 'عرض جميع المشاريع',
+      'proj.showLess': 'عرض عدد أقل من المشاريع',
       'proj.open_live': 'زيارة الموقع المباشر',
       'proj.open_store': 'زيارة المتجر المباشر',
       'proj.tier_fullstack': 'مشروع رئيسي متكامل',
@@ -930,6 +936,8 @@
       'certs.c11d': 'أغسطس 2026',
 
       'certs.intro': 'سجل موثق للشهادات وإتمام الدورات والبرامج التدريبية المنظمة.',
+      'certs.showAll': 'عرض جميع الشهادات والسجلات',
+      'certs.showLess': 'عرض عدد أقل من الشهادات والسجلات',
       'certs.filter.all': 'الكل',
       'certs.filter.ai': 'الذكاء الاصطناعي والبيانات',
       'certs.filter.dev': 'البرمجيات والويب',
@@ -2102,26 +2110,73 @@
     if (!root) return;
     const buttons = Array.from(root.querySelectorAll('[data-cert-filter]'));
     const count = document.getElementById('certs-result-count');
+    const toggle = document.getElementById('credentials-toggle');
+    const items = Array.from(root.querySelectorAll('.certs-grid .cert-card, .credential-records .credential-entry'));
+    const groups = Array.from(root.querySelectorAll('.credential-group'));
+    const visibleLimit = Math.max(1, Number.parseInt(root.querySelector('.certs-grid')?.dataset.visibleCount || '8', 10) || 8);
+    let expanded = false;
+    let activeFilter = 'all';
+
+    const updateToggle = () => {
+      if (!toggle) return;
+      toggle.hidden = activeFilter !== 'all' || items.length <= visibleLimit;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      const key = expanded ? 'certs.showLess' : 'certs.showAll';
+      toggle.textContent = i18n[state.lang][key] || (expanded ? 'Show fewer credentials' : 'Show all credentials');
+    };
+
     const apply = (filter) => {
+      activeFilter = filter;
       buttons.forEach((button) => {
         const active = button.dataset.certFilter === filter;
         button.classList.toggle('is-active', active);
         button.setAttribute('aria-pressed', String(active));
       });
-      const items = Array.from(root.querySelectorAll('.certs-grid .cert-card, .credential-records .credential-entry'));
-      const groups = Array.from(root.querySelectorAll('.credential-group'));
-      items.forEach((item) => {
+      const matches = (item) => {
         const categories = (item.dataset.category || '').split(/\s+/).filter(Boolean);
-        item.hidden = filter !== 'all' && !categories.includes(filter);
+        return filter === 'all' || categories.includes(filter);
+      };
+      items.forEach((item, index) => {
+        const progressiveHidden = filter === 'all' && !expanded && index >= visibleLimit;
+        item.hidden = !matches(item) || progressiveHidden;
       });
       groups.forEach((group) => {
         const categories = (group.dataset.category || '').split(/\s+/).filter(Boolean);
         group.hidden = filter !== 'all' && !categories.includes(filter);
       });
-      if (count) count.textContent = String(items.filter((item) => !item.hidden).length);
+      if (count) count.textContent = String(items.filter(matches).length);
+      updateToggle();
     };
+
     buttons.forEach((button) => button.addEventListener('click', () => apply(button.dataset.certFilter || 'all')));
+    if (toggle) toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      apply(activeFilter);
+    });
     apply('all');
+  }
+
+  function setupProjectDisclosure() {
+    const grid = document.getElementById('projects-grid');
+    const toggle = document.getElementById('projects-toggle');
+    if (!grid || !toggle) return;
+
+    const limit = Math.max(1, Number.parseInt(grid.dataset.visibleCount || '4', 10) || 4);
+    const projects = Array.from(grid.querySelectorAll('.project-card'));
+    let expanded = false;
+
+    const update = () => {
+      projects.forEach((project, index) => { project.hidden = !expanded && index >= limit; });
+      toggle.hidden = projects.length <= limit;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      const key = expanded ? 'proj.showLess' : 'proj.showAll';
+      toggle.textContent = i18n[state.lang][key] || (expanded ? 'Show fewer projects' : 'Show all projects');
+    };
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      update();
+    });
+    update();
   }
 
   function setupCertModal() {
@@ -3470,6 +3525,7 @@
     setupBackToTop();
     setupKeyboardShortcuts();
     setupCredentialFilters();
+    setupProjectDisclosure();
     setupCertModal();
     setupRecruiterMode();
     setupTestimonialModal();

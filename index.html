@@ -440,7 +440,7 @@
           <p class="section-intro" data-i18n="proj.intro">Selected web applications, full-stack projects, and case studies built with modern development practices.</p>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-grid" id="projects-grid" data-visible-count="4">
           <article class="project-card featured featured-primary animate-on-scroll project-showcase-grid" data-project="p8" data-slug="nexora" data-category="fullstack">
             <div class="showcase-card">
               <div class="showcase-header"><span data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</span><span class="showcase-label">PROJECT</span></div>
@@ -834,6 +834,7 @@
             </div>
           </article>
         </div>
+        <button type="button" class="progressive-toggle" id="projects-toggle" aria-expanded="false" aria-controls="projects-grid" data-i18n="proj.showAll">Show all projects</button>
 
       </div>
     </section>
@@ -859,7 +860,7 @@
           
         </div>
 
-        <div class="certs-grid">
+        <div class="certs-grid" id="certs-grid" data-visible-count="8">
           <button type="button" class="cert-card animate-on-scroll" data-category="ai" data-cert="assets/certs/google-ai-professional.webp" data-cert-title="Google AI Professional Certificate" data-cert-org="Google · Coursera" data-cert-verify="https://coursera.org/verify/professional-cert/9OCLNO9M6MBF">
             <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/google-ai-professional.webp" alt="" width="360" height="240" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain"></i></span>
@@ -1103,6 +1104,7 @@
               </div>
             </article>
           </div>
+        <button type="button" class="progressive-toggle" id="credentials-toggle" aria-expanded="false" aria-controls="certs" data-i18n="certs.showAll">Show all credentials</button>
       </div>
     </section>
 
