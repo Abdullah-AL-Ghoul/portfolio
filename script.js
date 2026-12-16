@@ -463,6 +463,19 @@
       'certs.countLabel': 'records',
       'certs.file': 'Document reviewed',
       'certs.verify': 'Verify online',
+      'certs.google.course1.verify': 'Verify certificate: AI Fundamentals',
+      'certs.google.course2.verify': 'Verify certificate: AI for Brainstorming and Planning',
+      'certs.google.course3.verify': 'Verify certificate: AI for Research and Insights',
+      'certs.google.course4.verify': 'Verify certificate: AI for Writing and Communicating',
+      'certs.google.course5.verify': 'Verify certificate: AI for Content Creation',
+      'certs.google.course6.verify': 'Verify certificate: AI for Data Analysis',
+      'certs.google.course7.verify': 'Verify certificate: AI for App Building',
+      'certs.google.course8.verify': 'Verify certificate: AI for App Deployment',
+      'certs.google.badgeFund.verify': 'Verify certificate: AI Fundamentals Credly badge',
+      'certs.google.badgeApp.verify': 'Verify certificate: AI for App Building Credly badge',
+      'certs.python.verify': 'Verify online — Verify certificate: Google Crash Course on Python',
+      'certs.taqat.verify': 'Verify online — Verify certificate: TAQAT AI Coding — Beginner',
+      'certs.verifyNamedPrefix': 'Verify online — Verify certificate: ',
       'certs.previewImage': 'View certificate preview',
       'certs.referenceLabel': 'Certificate ID',
       'certs.groups.title': 'Course breakdowns & supporting evidence',
@@ -925,6 +938,19 @@
       'certs.countLabel': 'سجلًا',
       'certs.file': 'تمت مراجعة الوثيقة',
       'certs.verify': 'التحقق عبر الإنترنت',
+      'certs.google.course1.verify': 'التحقق من شهادة: أساسيات الذكاء الاصطناعي',
+      'certs.google.course2.verify': 'التحقق من شهادة: الذكاء الاصطناعي للعصف الذهني والتخطيط',
+      'certs.google.course3.verify': 'التحقق من شهادة: الذكاء الاصطناعي للبحث والرؤى',
+      'certs.google.course4.verify': 'التحقق من شهادة: الذكاء الاصطناعي للكتابة والتواصل',
+      'certs.google.course5.verify': 'التحقق من شهادة: الذكاء الاصطناعي لإنشاء المحتوى',
+      'certs.google.course6.verify': 'التحقق من شهادة: الذكاء الاصطناعي لتحليل البيانات',
+      'certs.google.course7.verify': 'التحقق من شهادة: الذكاء الاصطناعي لبناء التطبيقات',
+      'certs.google.course8.verify': 'التحقق من شهادة: الذكاء الاصطناعي لنشر التطبيقات',
+      'certs.google.badgeFund.verify': 'التحقق من شارة: أساسيات الذكاء الاصطناعي على Credly',
+      'certs.google.badgeApp.verify': 'التحقق من شارة: الذكاء الاصطناعي لبناء التطبيقات على Credly',
+      'certs.python.verify': 'التحقق عبر الإنترنت — التحقق من شهادة: دورة Google المكثفة في Python',
+      'certs.taqat.verify': 'التحقق عبر الإنترنت — التحقق من شهادة: برمجة الذكاء الاصطناعي — المستوى المبتدئ من طاقات',
+      'certs.verifyNamedPrefix': 'التحقق عبر الإنترنت — التحقق من شهادة: ',
       'certs.previewImage': 'عرض معاينة الشهادة',
       'certs.referenceLabel': 'رقم الشهادة',
       'certs.groups.title': 'تفاصيل الدورات والأدلة المرتبطة',
@@ -2217,6 +2243,11 @@
         const safeVerifyUrl = typeof verifyUrl === 'string' && /^https?:\/\//i.test(verifyUrl);
         verifyBtn.hidden = !safeVerifyUrl;
         if (safeVerifyUrl) verifyBtn.href = verifyUrl;
+        if (safeVerifyUrl) {
+          const verifyName = (dict['certs.verifyNamedPrefix'] || 'Verify certificate: ') + (titleEl.textContent || title || 'Certificate');
+          verifyBtn.setAttribute('aria-label', verifyName);
+          verifyBtn.title = verifyName;
+        }
       }
       if (!isSpritePreview) dlBtn.style.display = '';
 
