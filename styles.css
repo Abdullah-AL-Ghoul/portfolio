@@ -316,6 +316,20 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   background:rgba(0,0,0,.05);
   border-color:rgba(24,24,27,.1);
 }
+/* Light-mode hero CTA: preserve strong contrast over the dark forest image. */
+:root[data-theme="light"] .hero-buttons .btn-secondary {
+  color:#111827;
+  background:rgba(255,255,255,.97);
+  border-color:rgba(255,255,255,.98);
+  box-shadow:0 8px 24px rgba(8,18,24,.20);
+  text-shadow:none;
+}
+:root[data-theme="light"] .hero-buttons .btn-secondary:hover {
+  color:#111827;
+  background:#fff;
+  border-color:#fff;
+}
+
 :root[data-theme="light"] .resume-button { color:#f4f4f5; background:#18181b; }
 .resume-button:hover { transform:scale(1.05); }
 #theme-toggle {
