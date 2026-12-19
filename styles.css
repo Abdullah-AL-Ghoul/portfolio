@@ -222,11 +222,11 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   box-shadow:none;
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
-  opacity:0;
+  opacity:1;
   visibility:visible;
   pointer-events:none;
   transform:translate(-50%,-100px);
-  transition:opacity .5s ease-out,transform .5s ease-out;
+  transition:transform .5s ease-out;
 }
 :root[data-theme="light"] .social-links a:hover {
   color:#18181b;
@@ -238,7 +238,6 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
   color:#18181b;
 }
 .navbar.main-header.visible,.navbar.main-header:focus-within {
-  opacity:1;
   pointer-events:auto;
   transform:translateX(-50%);
 }
@@ -1285,12 +1284,13 @@ h1,h2,h3,h4 { margin:0; line-height:1.2; }
 
 /* Single scroll-reveal system. */
 .animate-on-scroll {
-  opacity:0;
-  transform:translateY(30px);
-  transition:opacity .6s ease-out,transform .6s ease-out;
+  /* Keep text fully opaque during scroll reveal so contrast never fades below WCAG. */
+  opacity:1;
+  transform:translateY(18px);
+  transition:transform .6s ease-out;
 }
 .animate-on-scroll.is-visible { opacity:1; transform:translateY(0); }
-.stagger-container .stagger-item { opacity:0; transform:translateY(14px); transition:opacity .45s ease,transform .45s var(--ease-out); }
+.stagger-container .stagger-item { opacity:1; transform:translateY(8px); transition:transform .45s var(--ease-out); }
 .stagger-container.is-visible .stagger-item { opacity:1; transform:none; }
 [data-theme-switching] *,[data-theme-switching] *::before,[data-theme-switching] *::after { transition:none !important; animation:none !important; }
 
