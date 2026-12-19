@@ -2432,7 +2432,9 @@
       card.style.cursor = 'pointer';
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', i18n[state.lang]['recs.open'] || 'View recommendation');
+      // Preserve the visible recommendation and author in the accessible name.
+      // A generic aria-label would mask the card's actual text from assistive technology.
+      card.removeAttribute('aria-label');
 
       card.addEventListener('click', () => open(card));
       card.addEventListener('keydown', (e) => {
