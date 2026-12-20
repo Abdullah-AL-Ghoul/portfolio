@@ -2322,3 +2322,7 @@ html[dir="rtl"] .layout-reversed .project-links { justify-content:flex-end; }
       url("assets/hero-forest-960.webp");
   }
 }
+
+/* Owner-approved portrait framing for refresh 2026-12-19. */
+.avatar { object-position: center 23%; }
+.about-image-wrapper img { object-position: center 28%; }

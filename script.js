@@ -478,7 +478,7 @@
       'certs.python.verify': 'Verify online — Verify certificate: Google Crash Course on Python',
       'certs.taqat.verify': 'Verify online — Verify certificate: TAQAT AI Coding — Beginner',
       'certs.verifyNamedPrefix': 'Verify online — Verify certificate: ',
-      'certs.previewImage': 'View certificate preview',
+      'certs.previewImage': 'View certificate',
       'certs.previewUnavailable': 'Preview unavailable',
       'certs.referenceLabel': 'Certificate ID',
       'certs.groups.title': 'Course breakdowns & supporting evidence',
@@ -958,7 +958,7 @@
       'certs.python.verify': 'التحقق عبر الإنترنت — التحقق من شهادة: دورة Google المكثفة في Python',
       'certs.taqat.verify': 'التحقق عبر الإنترنت — التحقق من شهادة: برمجة الذكاء الاصطناعي — المستوى المبتدئ من طاقات',
       'certs.verifyNamedPrefix': 'التحقق عبر الإنترنت — التحقق من شهادة: ',
-      'certs.previewImage': 'عرض معاينة الشهادة',
+      'certs.previewImage': 'عرض الشهادة',
       'certs.previewUnavailable': 'تعذرت معاينة الشهادة',
       'certs.referenceLabel': 'رقم الشهادة',
       'certs.groups.title': 'تفاصيل الدورات والأدلة المرتبطة',
@@ -2222,7 +2222,11 @@
         dlBtn.style.display = 'none';
       } else {
         dlBtn.href = src;
-        dlBtn.setAttribute('download', (title || 'certificate').replace(/[^\\w\\-]+/g, '_'));
+        const downloadName = String(title || 'certificate')
+          .normalize('NFKD')
+          .replace(/[^A-Za-z0-9_-]+/g, '_')
+          .replace(/^_+|_+$/g, '') || 'certificate';
+        dlBtn.setAttribute('download', downloadName);
         dlBtn.style.display = '';
       }
 
@@ -2238,6 +2242,12 @@
       img.alt = titleEl.textContent || 'Certificate preview';
       dlBtn.style.display = isPreviewOnly ? 'none' : '';
       img.onload = () => {
+        const intrinsicWidth = Number(img.naturalWidth);
+        const intrinsicHeight = Number(img.naturalHeight);
+        if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+          img.setAttribute('width', String(intrinsicWidth));
+          img.setAttribute('height', String(intrinsicHeight));
+        }
         img.style.display = '';
         fallback.hidden = true;
         fallback.style.display = 'none';
@@ -2288,7 +2298,7 @@
         return;
       }
       const preview = e.target.closest('[data-credential-preview][data-preview-src]');
-      if (preview) open(preview.dataset.previewSrc, preview.dataset.certTitle, preview.dataset.certOrg, null, preview.dataset.certTitleKey, true);
+      if (preview) open(preview.dataset.previewSrc, preview.dataset.certTitle, preview.dataset.certOrg, null, preview.dataset.certTitleKey, false);
     });
     setupCredentialPreviewFallbacks();
 
