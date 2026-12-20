@@ -332,10 +332,23 @@ html[lang="ar"] .section-title { font-family: var(--font-heading); letter-spacin
 #projects-grid .project-showcase-grid { gap: clamp(1.3rem, 3vw, 2.4rem); }
 #projects-grid .showcase-card {
   border: 1px solid rgba(150, 134, 190, .18);
-  border-top: 5px solid transparent;
-  border-image: var(--gradient) 1;
+  border-top: 5px solid var(--accent);
   border-radius: 24px;
   box-shadow: 0 18px 46px rgba(0,0,0,.14);
+}
+:root[data-theme="dark"] #projects-grid .showcase-card {
+  color: var(--text);
+  border-color: rgba(181, 140, 255, .20);
+  border-top-color: var(--accent);
+  background: #171b29;
+  box-shadow: 0 18px 46px rgba(0,0,0,.24);
+}
+:root[data-theme="dark"] #projects-grid .showcase-header { color: var(--text-dim); }
+:root[data-theme="dark"] #projects-grid .text-features .showcase-title { color: var(--text); }
+:root[data-theme="dark"] #projects-grid .text-features ul { color: #c2c6d5; }
+:root[data-theme="dark"] #projects-grid .showcase-img {
+  border-color: rgba(220,224,255,.15);
+  background: #10131d;
 }
 #projects-grid .showcase-header {
   padding-bottom: .9rem;
