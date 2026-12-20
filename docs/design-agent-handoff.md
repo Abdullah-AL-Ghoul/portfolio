@@ -9,10 +9,9 @@ Review the existing website and the isolated redesign branch as a professional s
 ## Reference and current build
 
 - Live reference for visual language: https://tranhuudat2004.github.io/
-- Current redesign Preview: https://abdullah-portfolio-dj1l2o0bh-abdallhalghoul200-1055s-projects.vercel.app/
 - Repository: https://github.com/Abdullah-AL-Ghoul/portfolio
 - Review branch: `redesign/portfolio-visual-overhaul-2026-12-20`
-- Current frontend commit: `1f99f12dfbe7e344a34a8f81dd137917461e6179`
+- Use the current HEAD of the review branch when opening the source.
 
 The reference is a composition and quality benchmark only. Do not copy its owner's name, portrait, biography, project data, certificates, wallpaper, music, or other personal assets.
 
@@ -22,10 +21,13 @@ The reference is a composition and quality benchmark only. Do not copy its owner
 - Dark mode: retain Abdullah's misty-forest Hero image, deep graphite surfaces, restrained purple/pink accents, and clear white typography.
 - Light mode: use Abdullah's selected 2048×1365 pastel background image with sufficient color presence while keeping foreground text readable.
 - Typography: Sora headings, Inter English body, Cairo Arabic, JetBrains Mono only for compact technical labels.
-- Hero: profile card opposite a large two-line “Building Digital / Experiences” introduction, concise factual copy, two primary CTAs, and LinkedIn/GitHub/email shortcuts.
+- Hero: profile card opposite the owner-approved headline “أبني تطبيقات ويب متكاملة” / “Building Full-Stack Web Applications”, concise factual copy, two primary CTAs, and LinkedIn/GitHub/email shortcuts.
 - Main page: About, Skills, Projects, Credentials & Learning, Experience & Education, Recommendations, Contact, Footer.
 - Projects should read as real case-study showcases. Do not invent project outcomes, client work, performance numbers, or users.
 - Credentials should make title, issuer, date, and genuine verification URL easy to scan.
+- Do not add Quick Highlights / Quick Stats metrics or certificate category filters; both were explicitly removed by the owner.
+- Show each project title once per card; keep the real project screenshots and links.
+- Preserve Google Fonts, education completion year 2028, GPA 3.68/4.00, municipality training details, and all factual project/credential records.
 - All controls must remain bilingual and keyboard-operable.
 
 ## Required visual-review viewports
