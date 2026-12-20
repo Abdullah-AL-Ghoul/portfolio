@@ -346,6 +346,7 @@ html[lang="ar"] .section-title { font-family: var(--font-heading); letter-spacin
 :root[data-theme="dark"] #projects-grid .showcase-header { color: var(--text-dim); }
 :root[data-theme="dark"] #projects-grid .text-features .showcase-title { color: var(--text); }
 :root[data-theme="dark"] #projects-grid .text-features ul { color: #c2c6d5; }
+:root[data-theme="dark"] #projects-grid .text-features li { color: #c2c6d5; }
 :root[data-theme="dark"] #projects-grid .feature-title { color: #d2b4ff; }
 :root[data-theme="dark"] #projects-grid .showcase-img {
   border-color: rgba(220,224,255,.15);
