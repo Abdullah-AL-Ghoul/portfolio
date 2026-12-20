@@ -2749,3 +2749,33 @@ footer {
   background-position: center, center, center, center 48%;
   background-size: auto, auto, auto, cover;
 }
+
+/* QA fix — deterministic Light Mode hero artwork.
+   Keep the selected pastel image as the only hero image layer. The former
+   stacked radial/linear gradients and the older forest override created
+   inconsistent edge blending at the hero boundary. */
+:root[data-theme="light"] .hero-background {
+  background-color: #f6f7fc;
+  background-image: url("assets/portfolio-light-background.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+:root[data-theme="light"] .hero-background::after {
+  background: none;
+}
+:root[data-theme="light"] .hero-background .shape {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  :root[data-theme="light"] .hero-background {
+    background-image: url("assets/portfolio-light-background.webp");
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* QA fix — give named non-interactive regions valid accessible roles. */
+.social-links[aria-label] {
+  /* The role is supplied in HTML; retain layout-only styling here. */
+}
