@@ -64,7 +64,21 @@ Axe was run against the latest frontend deployment for the four configurations a
 
 ## Not run / not claimed
 
-- This correction commit requires a fresh Preview run; do not carry forward prior Lighthouse, Core Web Vitals, Axe, or interaction results as final acceptance evidence.
+### Fresh Preview verification — correction build
+
+The correction build was deployed as a Vercel Preview from commit `c0947d30f825ec4a91c8e85f05b227f5fa956159` and reached READY.
+
+- Protected Preview fetch: HTTP 200; page title and EN/LTR metadata correct.
+- Hero heading: English `Building Full-Stack Web Applications`; Arabic `أبني تطبيقات ويب متكاملة`, with RTL direction verified.
+- Quick Highlights and certificate category filter markup are absent from the deployed HTML.
+- Project cards expose one primary project heading each; the duplicate showcase title rows are absent.
+- The show-all credentials disclosure expands the credential list and changes its label to “Show fewer credentials”; the filter controls remain absent.
+- Mobile viewport 390px: measured document scroll width 375px against 390px inner width; no horizontal overflow. The mobile navigation opens and returns to its closed state after navigation.
+- Light Hero computed background uses the selected image with `no-repeat` and `cover`; decorative blurred shapes are hidden in Light Mode. The floating header has a transparent outer shell and one visible inner pill surface in CSS. The screenshot-level visual judgment of the reported lower-edge artifact remains a manual review item.
+- Career facts checked in the rendered page: expected graduation 2028, GPA 3.68/4.00, and Gaza Municipality trainee dates July 2026–15 October 2026.
+- The contact form was not submitted. Lighthouse, Core Web Vitals, final Axe, and modal keyboard tests were not run on this correction build and remain open QA items.
+
+
 - No formal WCAG conformance claim is made; the remaining incomplete Axe checks need manual inspection.
 - The independent reviewer handoff remains a brief only; no completed external review is claimed.
 - Canva URL import was attempted previously but failed because the Preview URL could not be fetched by Canva; no Canva review is claimed.
