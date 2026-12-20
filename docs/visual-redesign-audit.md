@@ -2,30 +2,28 @@
 
 **Branch:** `redesign/portfolio-visual-overhaul-2026-12-20`  
 **Starting point:** `2a6da9a39e46e9833e67252bfb3ec8f84b9b91e4`  
-**Latest frontend commit:** `1f99f12dfbe7e344a34a8f81dd137917461e6179`  
-**Preview deployment:** `dpl_6BBdMJKWncekLFv9uMGGUkgcfPtN`  
-**Preview URL:** https://abdullah-portfolio-dj1l2o0bh-abdallhalghoul200-1055s-projects.vercel.app/  
+**Preview access:** shared separately by the repository owner; no deployment URL or bypass token is stored in this repository.
 **Production:** untouched; no change to `main` or Production.
 
 ## Verified baseline
 
 - The portfolio is a static vanilla HTML/CSS/JavaScript application. There is no `package.json` or framework build step.
-- The rendered content currently contains 8 project cards, 10 credential-category cards, and 28 technology chips. The Quick Highlights strip reads these counts from the DOM; it does not hardcode project or skill totals.
+- Project and credential content is presented directly in its relevant sections; the Quick Highlights metrics strip has been removed by owner decision.
 - The original Hero already followed the reference's two-column composition (profile card plus large introduction). The redesign retains it and improves the typography, background treatment, spacing, surfaces, and CTAs rather than replacing the site with a generic template.
 - The baseline CSS applied the forest image in both themes. The Light theme therefore did not use the separately selected background.
 - The selected asset `portfolio-light-background.webp` is 2048×1365 and is now loaded in Light Mode. Dark Mode retains the misty-forest photo.
-- The Service Worker cache is `abdullah-portfolio-v38` and includes the new CSS, enhancement script, and Light Mode image.
+- The Service Worker cache is `abdullah-portfolio-v39`; styling is consolidated into `styles.css` and the removed metrics script is no longer cached.
 
 ## Implemented
 
 1. A coherent dark graphite and pastel editorial Light design system, retaining the restrained purple/pink accent identity.
 2. Sora display headings, Inter English body text, Cairo Arabic text, and JetBrains Mono for technical labels.
 3. Restored the selected independent Light Mode background for the Hero and page canvas. The forest remains the Dark Mode Hero image.
-4. Refined the Hero headline to “Building Digital / Experiences” and the Arabic equivalent, without changing the user's factual professional status.
-5. Added a DOM-derived Quick Highlights strip: Projects, Credential categories, Technologies & tools.
-6. Improved navigation, section surfaces, skills, project showcase panels, credential cards, timeline, contact form surfaces, controls, focus rings, and responsive spacing.
-7. Dark project panels now use theme-aware surfaces and readable foreground colors, including the feature-list text.
-8. Added this audit and a separate product-design / visual-QA handoff brief.
+4. Set the Hero headline to the owner-approved wording: “أبني تطبيقات ويب متكاملة” / “Building Full-Stack Web Applications”.
+5. Removed Quick Highlights metrics and certificate category filters; retained the separate show-all credentials disclosure.
+6. Removed repeated project titles from the showcase panel so each project card has one primary title.
+7. Fixed Light Hero background layers and clipped decorative shapes, and removed the doubled Light navigation surface.
+8. Consolidated the visual refinement layer into `styles.css`; removed the extra stylesheet and metrics script.
 
 ## QA evidence on the deployed Preview
 
@@ -66,10 +64,10 @@ Axe was run against the latest frontend deployment for the four configurations a
 
 ## Not run / not claimed
 
-- Lighthouse and field Core Web Vitals were **not run** after this redesign.
+- This correction commit requires a fresh Preview run; do not carry forward prior Lighthouse, Core Web Vitals, Axe, or interaction results as final acceptance evidence.
 - No formal WCAG conformance claim is made; the remaining incomplete Axe checks need manual inspection.
-- No external review was actually submitted to MagicPath or Product Design. Their connection state was confirmed by the user, but their design actions were not exposed as callable tools in this execution session. The review brief is ready for those tools.
-- Canva was not connected in this session and no design was sent there.
+- The independent reviewer handoff remains a brief only; no completed external review is claimed.
+- Canva URL import was attempted previously but failed because the Preview URL could not be fetched by Canva; no Canva review is claimed.
 - No independent external agents were dispatched. The reviewer split and expected outputs are documented in `docs/design-agent-handoff.md`.
 
 ## Scope guard
