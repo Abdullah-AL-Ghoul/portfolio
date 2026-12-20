@@ -103,10 +103,12 @@
   <link rel="preload" as="image" href="assets/profile-600.jpg" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/hero-forest-1920.webp" fetchpriority="high" media="(min-width: 768px)" />
   <link rel="preload" as="image" href="assets/hero-forest-960.webp" fetchpriority="high" media="(max-width: 767px)" />
+  <link rel="preload" as="image" href="assets/portfolio-light-background.webp" fetchpriority="low" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="redesign-2026.css" />
   <noscript>
     <style>
       .hero-text > *, .hero-visual, .hero-visual .floating-card,
@@ -121,6 +123,7 @@
   <script defer src="analytics.js"></script>
   <script defer src="script.js"></script>
   <script defer src="cms.js"></script>
+  <script defer src="portfolio-enhancements.js"></script>
 </head>
 <body>
   <noscript><div style="position:fixed;top:0;left:0;right:0;z-index:10000;background:#ef4444;color:#fff;text-align:center;padding:0.75rem;font-family:system-ui;font-size:0.9rem;">
@@ -273,8 +276,8 @@
         <div class="hero-text-content">
           <div class="welcome-badge animate-on-scroll" data-i18n="hero.greet">Welcome to my Portfolio</div>
           <h1 id="hero-title" class="animate-on-scroll">
-            <span data-i18n="hero.title">I build full-stack</span><br>
-            <span class="gradient-text" data-i18n="hero.role">web applications</span>
+            <span data-i18n="hero.title">Building digital</span><br>
+            <span class="gradient-text" data-i18n="hero.role">experiences</span>
           </h1>
           <p class="animate-on-scroll" data-i18n="hero.desc">I build practical web applications, responsive interfaces, and reliable integrations — combining thoughtful frontend experiences with dependable application services and AI capabilities where they add real value.</p>
           <div class="hero-buttons animate-on-scroll">
@@ -292,6 +295,24 @@
     </section>
 
     
+
+
+    <section class="quick-stats" aria-label="Portfolio highlights">
+      <div class="container quick-stats-panel" role="list">
+        <div class="quick-stat" role="listitem">
+          <strong class="quick-stat-value" data-metric="projects">08</strong>
+          <span class="quick-stat-label"><span lang="en">Projects</span><span lang="ar">مشاريع</span></span>
+        </div>
+        <div class="quick-stat" role="listitem">
+          <strong class="quick-stat-value" data-metric="credentials">10</strong>
+          <span class="quick-stat-label"><span lang="en">Credential collections</span><span lang="ar">مجموعات الشهادات</span></span>
+        </div>
+        <div class="quick-stat" role="listitem">
+          <strong class="quick-stat-value" data-metric="technologies">28</strong>
+          <span class="quick-stat-label"><span lang="en">Technologies &amp; tools</span><span lang="ar">تقنيات وأدوات</span></span>
+        </div>
+      </div>
+    </section>
 
     <div class="section-divider" aria-hidden="true">
       <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
