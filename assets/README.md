@@ -23,7 +23,7 @@ filenames below — each cert card opens its image in a lightbox when clicked.
 
 | Filename | Certificate |
 |----------|-------------|
-| `fa03448a.jpg` | M3aarf Platform — Learn Git & GitHub |
+| `ma3aarf-git-github-certificate.jpg` | M3aarf Platform — Learn Git & GitHub |
 | `google-ai-fundamentals.jpg` | Google · Coursera — AI Fundamentals |
 | `nvidia-ai.jpg` | NVIDIA AI for All: From Basics to GenAI Practice |
 | `openai-ai-foundations.jpg` | OpenAI Academy — AI Foundations |
@@ -34,6 +34,8 @@ filenames below — each cert card opens its image in a lightbox when clicked.
 | `icdl.jpg` | Edraak ICDL Base Certification |
 | `hp-data-science.jpg` | HP LIFE — Data Science & Analytics |
 | `hp-critical-thinking.jpg` | HP LIFE — Critical Thinking in the Age of AI |
+
+> Legacy compatibility: `fa03448a.jpg` is retained temporarily for existing Supabase/CMS records and seed data. Use the descriptive filename above for all new references.
 
 > **Tip:** if you don't have a certificate image yet, the modal will still
 > open but show a graceful "image not uploaded yet" message.

@@ -53,9 +53,9 @@
   'use strict';
 
   // ============== Constants ==============
-  const THEME_ICONS = { dark: 'moon', gold: 'sparkles', light: 'sun', cyberpunk: 'zap', forest: 'tree-pine', sunset: 'sunset' };
-  const THEME_COLORS = { dark: '#08090a', gold: '#101318', light: '#f4f5f9', cyberpunk: '#0a0014', forest: '#0b1410', sunset: '#160c08' };
-  const THEME_ORDER = ['gold', 'dark', 'light', 'cyberpunk', 'forest', 'sunset'];
+  const THEME_ICONS = { dark: 'moon', light: 'sun' };
+  const THEME_COLORS = { dark: '#08090a', light: '#f4f5f9' };
+  const THEME_ORDER = ['dark', 'light'];
   const SCROLL_THRESHOLD = 600;
   const NAV_SCROLL_THRESHOLD = 10;
   const STAGGER_DELAY_MS = 150;
@@ -69,18 +69,11 @@
   const FORMSPREE_ENDPOINT = '';
   const CONTACT_EMAIL = 'abdallhalghoul200@gmail.com';
 
-  // Floating WhatsApp action — international number without '+' or spaces, plus the
-  // pre-filled message per language (editable here; re-applied on every lang switch).
-  const WHATSAPP_NUMBER = '970592127061';
-  const WHATSAPP_MESSAGES = {
-    en: "Hi Abdullah, I found your portfolio and I'd like to talk about a project.",
-    ar: 'مرحباً عبدالله، شاهدت موقعك وأودّ التحدث معك حول مشروع.'
-  };
-
   // Maps each certificate asset to its i18n key prefix ('certs.c1' etc.) so the
   // cert modal can show localized titles/orgs.
   const CERT_INDEX = {
     'assets/certs/google-ai-fundamentals.jpg': 'certs.c10',
+    'assets/certs/ma3aarf-git-github-certificate.jpg': 'certs.c11',
     'assets/certs/fa03448a.jpg': 'certs.c11',
     'assets/certs/nvidia-ai.jpg': 'certs.c1',
     'assets/certs/openai-ai-foundations.jpg': 'certs.c2',
@@ -114,8 +107,8 @@
   // ============== Translations ==============
   const i18n = {
     en: {
-      'meta.title': "Abdullah AL-Ghoul · Full-Stack Web Application Developer",
-      'meta.desc': "Portfolio of Abdullah AL-Ghoul — full-stack web application developer at Al-Azhar University building web apps, APIs, and practical AI integrations.",
+      'meta.title': "Abdullah AL-Ghoul · Full-Stack Developer & Computer Science Student",
+      'meta.desc': "Portfolio of Abdullah AL-Ghoul, Computer Science student at Al-Azhar University, focused on front-end engineering, full-stack development, and practical AI integrations.",
 
       'brand': 'Abdullah',
 
@@ -127,25 +120,24 @@
       'nav.certs': 'Certifications',
       'nav.exp': 'Experience',
       'nav.experience': 'Experience',
-      'nav.feedback': 'Feedback',
+      'nav.feedback': 'Recommendations',
       'nav.contact': 'Contact',
       'nav.lang': 'Switch language',
 
       'hero.status': 'Open to opportunities',
-      'hero.greet': "Hi, I'm",
-      'hero.role': 'Full-Stack Web Application Developer',
-      'hero.desc': "I build web applications end to end — responsive bilingual front ends, dependable APIs, and AI features that do real work.",
-      'hero.ai': 'AI integrations are part of the stack — from chat assistants to workflow automation.',
-      'hero.cta1': 'See my work',
-      'hero.cta2': 'Contact',
+      'hero.title': 'I build full-stack',
+      'profile.role': 'Full-Stack Developer · CS Student',
+      'profile.education': 'B.Sc. Computer Science · Al-Azhar University · Expected 2028',
+      'profile.focus': 'Web Engineering & AI Integrations',
+      'hero.greet': 'Welcome to my Portfolio',
+      'hero.role': 'web applications',
+      'hero.desc': 'I build practical web applications, responsive interfaces, and reliable integrations — combining thoughtful frontend experiences with dependable application services and AI capabilities where they add real value.',
+      'hero.cta1': 'View my projects',
+      'hero.cta2': 'Get in touch',
       'hero.cta3': 'Download CV',
       'hero.loc': 'Gaza, Palestine',
       'hero.uni': 'Al-Azhar University',
 
-      'stats.certs': 'Certifications',
-      'stats.years': 'Years Learning',
-      'stats.projects': 'Projects',
-      'stats.recs': 'Recommendation Letters',
 
       'services.eyebrow': '// Services',
       'services.title': 'What I Build',
@@ -188,44 +180,8 @@
       'freelance.g4': 'Post-Launch Support',
       'freelance.view': 'View profile',
 
-      'planner.kicker': '// Interactive Scope Estimator',
-      'planner.title': 'Calculate Your Project Timeline & Architecture',
-      'planner.desc': 'Select your desired project type, core features, and target schedule to see an estimated sprint roadmap.',
-      'planner.l_type': '1. Project Type',
-      'planner.t_webapp': 'Full-Stack Web App',
-      'planner.t_ai': 'AI Agent / Workflow',
-      'planner.t_landing': 'Modern Landing / Corporate',
-      'planner.t_api': 'Backend API & Database',
-      'planner.l_caps': '2. Key Requirements',
-      'planner.c_bilingual': 'Bilingual AR/EN & RTL',
-      'planner.c_dashboard': 'Custom Admin / CMS',
-      'planner.c_auth': 'Auth & User Roles',
-      'planner.c_speed': '95+ Lighthouse Performance',
-      'planner.l_speed': '3. Target Pace',
-      'planner.p_std': 'Standard Sprints (2–4 wks)',
-      'planner.p_fast': 'Fast-Track MVP (1–2 wks)',
-      'planner.p_flex': 'Phased Roadmap (4+ wks)',
-      'planner.res_est': 'Estimated Sprint',
-      'planner.res_stack': 'Recommended Stack',
-      'planner.deliv1': '100% Code Ownership',
-      'planner.deliv2': 'Automated Tests',
-      'planner.deliv3': 'Live Milestone Demos',
-      'planner.proceed': 'Proceed With This Scope',
-      'planner.reset': 'Reset',
 
-      'faq.kicker': '// Client FAQ',
-      'faq.title': 'Frequently Asked Questions',
-      'faq.desc': 'Straightforward answers about collaboration, code ownership, and delivery guarantees.',
-      'faq.q1': 'How do we communicate and track sprint progress?',
-      'faq.a1': 'We work in agile sprints with scheduled milestone reviews and live staging preview links. Direct communication happens via WhatsApp, Slack, or Email with guaranteed sub-24h response times.',
-      'faq.q2': 'Who owns the code and intellectual property?',
-      'faq.a2': 'You own 100% of all intellectual property, source repositories, documentation, and database configurations. No lock-in, no hidden proprietary licenses.',
-      'faq.q3': 'How do you ensure high quality, security, and performance?',
-      'faq.a3': 'Every deliverable is backed by automated test suites, WCAG AA accessibility compliance, strict input validation, and Lighthouse 95+ performance optimization.',
-      'faq.q4': 'What support is included after the project is launched?',
-      'faq.a4': 'Every launch includes a dedicated warranty period for bug fixes and adjustments, along with full deployment documentation and flexible ongoing maintenance arrangements.',
 
-      'nav.terminal': 'Developer Terminal (>_)',
       'nav.architecture': 'Architecture',
 
       'arch.eyebrow': '// System Architecture & Modeling',
@@ -255,20 +211,20 @@
       'arch.copy_sql': 'Copy SQL',
 
       'about.eyebrow': '// About',
-      'about.title': 'Who am I?',
-      'about.p1': "I'm Abdullah Al-Ghoul, a Computer Science student who believes technology is one of the most powerful tools for solving real-world problems. I enjoy learning, experimenting, and building practical solutions that combine logic, creativity, and innovation.",
-      'about.p2': 'My interests span software engineering, networking, cybersecurity, and artificial intelligence. I constantly seek opportunities to improve my skills, explore new concepts, and contribute to meaningful technical projects.',
+      'about.title': 'A little about me',
+      'about.p1': "I'm a Computer Science student at Al-Azhar University, focused on building thoughtful web experiences. I enjoy turning ideas into practical products, learning how software systems fit together, and solving real technical problems.",
+      'about.p2': "I'm strengthening my front-end foundations while exploring AI engineering in parallel. My next step is expanding into backend development and full-stack systems, with an emphasis on usability, clear architecture, and reliable integrations.",
       'about.p3': 'My long-term goal is to become a highly skilled Software Engineer with strong foundations in networking, cybersecurity, and modern software development practices.',
       'about.edu': 'Education',
       'about.school': 'B.Sc. Computer Science · Al-Azhar University',
-      'about.year': '2023 – 2027/2028 (expected)',
+      'about.year': '2023–2028 · Expected',
       'about.loc': 'Location',
       'about.city': 'Gaza, Palestine',
       'about.langs': 'Languages',
       'about.ar': 'Arabic — Native',
-      'about.en': 'English — Professional',
-      'about.focus': 'Focus Areas',
-      'about.focusv': 'Software · Networks · Security · AI',
+      'about.en': 'English — Upper-intermediate (B2)',
+      'about.focus': 'Current Focus',
+      'about.focusv': 'Frontend Engineering · Full-Stack Development · AI Engineering',
       'about.s1': 'Problem Solving',
       'about.s2': 'Teamwork',
       'about.s3': 'Communication',
@@ -281,14 +237,29 @@
       'about.p1_title': 'Simplicity Over Complexity',
       'about.p1_desc': 'Minimal moving parts, straightforward folder structures, and self-documenting code over convoluted abstractions.',
       'about.p2_title': 'Performance by Default',
-      'about.p2_desc': 'Sub-second TTFB, zero bundle waste, and 95+ Lighthouse scores baked in from sprint zero, never patched on later.',
+      'about.p2_desc': 'I prioritize responsive layouts, efficient assets, and clear code structure from the beginning of each project.',
       'about.p3_title': 'Clean Contracts & Security',
       'about.p3_desc': 'Strict schema validation, defensive API boundaries, and type safety across every layer of the data stack.',
       'about.p4_title': 'Zero Technical Debt',
       'about.p4_desc': 'Modular boundaries, continuous automated test gates, and clear documentation that makes future handovers seamless.',
 
       'skills.eyebrow': '// Skills',
-      'skills.title': 'Tech Stack',
+      'skills.title': 'Technologies & Tools',
+      'about.gpa': 'Academic GPA',
+      'about.availability': 'Available for professional opportunities',
+      'about.year_label': 'Expected graduation',
+      'about.download_cv': 'Download CV',
+      'contact.info': 'Contact Information',
+      'footer.quick': 'Quick Links',
+      'footer.connect': 'Connect with me',
+      'nav.resume': 'Resume',
+      'proj.preview': 'PROJECT SHOWCASE',
+      'proj.features': 'HIGHLIGHTS',
+      'skills.intro': 'A practical toolkit shaped by projects, coursework, and continuous learning.',
+      'skills.frontend': 'Frontend Engineering',
+      'skills.backend': 'Backend & Data',
+      'skills.ai': 'AI & Integrations',
+      'skills.networks': 'Networks & Systems',
       'skills.prog': 'Programming',
       'skills.net': 'Networking & Infra',
       'skills.tools': 'Tools & Platforms',
@@ -328,7 +299,7 @@
 
       'proj.p4tag': 'Live',
       'proj.p4t': 'AL-Azher IT Hub',
-      'proj.p4d': 'Bilingual educational platform for Al-Azhar University IT students — lectures, resources, and study materials, built with React, Tailwind CSS, and Firebase with PWA support for offline access.',
+      'proj.p4d': 'Bilingual learning platform for Al-Azhar University IT students, built with React, Vite, Tailwind CSS, and Supabase. It brings courses, lectures, and study resources together in one place.',
 
       'proj.p5tag': 'Team Project',
       'proj.p5t': 'Task Manager',
@@ -347,10 +318,6 @@
       'proj.p8d': 'Full-stack luxury e-commerce platform built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL (Prisma 7), Stripe checkout with webhook idempotency, server-authoritative cart pricing, and role-based admin dashboard.',
 
       'proj.intro': 'Production-grade web applications, full-stack systems, and engineering case studies built with modern architecture and strict performance standards.',
-      'proj.f_all': 'All Projects',
-      'proj.f_fullstack': 'Full-Stack & Web',
-      'proj.f_network': 'Networking & Cloud',
-      'proj.f_software': 'Software & Systems',
       'proj.open_live': 'Open Live Site',
       'proj.open_store': 'Open Live Store',
       'proj.tier_fullstack': 'Flagship Full-Stack',
@@ -365,12 +332,6 @@
       'proj.peek_code': 'Architecture',
       'proj.copy_code': 'Copy',
       'proj.code_copied': 'Copied!',
-      'proj.search_label': 'Search projects by name, technology, or keywords',
-      'proj.search_placeholder': 'Search projects (e.g. Next.js, AI, Stripe, Python)...',
-      'proj.clear_search': 'Clear search',
-      'proj.empty_title': 'No projects match your search',
-      'proj.empty_desc': 'Try searching for another technology or reset your active filters.',
-      'proj.reset_filters': 'Reset Filters',
 
       'nav.recruiter': 'Recruiter Snapshot',
       'nav.recruiter_title': 'Toggle recruiter summary view',
@@ -384,7 +345,6 @@
       'hero.card_focus_val': 'Production Web Apps & Systems',
       'hero.card_resp': 'Response < 2h',
       'hero.card_cta': 'Start a Project →',
-      'nav.process': 'Process & Planner',
       'toast.email_copied': 'Email copied to clipboard! (abdallhalghoul200@gmail.com)',
 
       'certs.eyebrow': '// Certifications',
@@ -395,7 +355,7 @@
       'certs.noimageHint': 'Drop the file into assets/certs/ and reload.',
 
       'exp.eyebrow': '// Experience',
-      'exp.title': 'Experience & Milestones',
+      'exp.title': 'Experience & Education',
       'exp.techh': 'Technical Experience',
       'exp.milestone': 'Milestones',
       'exp.t1': 'Networking & IT Support Projects',
@@ -414,8 +374,8 @@
       'exp.m2sub': 'Edraak · Word, Excel, Internet Security',
       'exp.m3': '2024 · Networking Projects',
       'exp.m3sub': 'VLAN, DHCP/NAT segments',
-      'exp.m4': '2023 · CS Journey Begins',
-      'exp.m4sub': 'Al-Azhar University',
+      'exp.m4': 'B.Sc. Computer Science',
+      'exp.m4sub': 'Al-Azhar University · 2023–2028 (Expected)',
 
       'test.eyebrow': '// Feedback',
       'test.title': 'Recommendations',
@@ -432,10 +392,8 @@
       'contact.eyebrow': '// Contact',
       'contact.title': "Let's Connect",
       'contact.desc': 'Have an opportunity, scholarship, or a project to discuss? I would love to hear from you.',
-      'contact.avail': 'Replies within 24 hours',
+      'contact.avail': 'Open to professional opportunities',
       'contact.loc': 'Gaza, Palestine',
-      'whatsapp.aria': 'Chat with me on WhatsApp',
-      'whatsapp.label': "Let's Talk",
 
       'contact.hire': 'Hire me',
 
@@ -474,6 +432,7 @@
       'certs.c11o': 'M3aarf Platform',
       'certs.c11d': 'Aug 2026',
 
+      'form.title': 'Send Me a Message',
       'form.name': 'Name',
       'form.email': 'Email',
       'form.topic': 'Quick Topic',
@@ -494,31 +453,16 @@
       'footer.tag': 'Building with curiosity, learning with intent.',
       'footer.rights': 'All rights reserved',
 
-      'preloader.loading': 'Loading portfolio…',
 
       'theme.label': 'Theme',
       'theme.dark': 'Dark',
-      'theme.gold': 'Gold',
       'theme.light': 'Light',
-      'theme.cyberpunk': 'Cyberpunk',
-      'theme.forest': 'Forest',
-      'theme.sunset': 'Sunset',
 
-      'ai.title': 'Portfolio Assistant',
-      'ai.status': 'Online · ready to help',
-      'ai.input': 'Ask the assistant',
-      'ai.placeholder': 'Ask me anything about Abdullah’s work…',
-      'ai.voice': 'Use voice input',
-      'ai.speak': 'Read reply aloud',
-      'ai.clear': 'Clear conversation',
-      'ai.minimize': 'Minimize',
-      'ai.send': 'Send message',
-      'ai.suggest': 'Suggested questions'
     },
 
     ar: {
-      'meta.title': 'عبدالله الغول · مطوّر تطبيقات ويب متكامل',
-      'meta.desc': "موقع عبدالله الغول — مطوّر تطبيقات ويب متكامل في جامعة الأزهر، يبني تطبيقات ويب وواجهات برمجية وتكاملات ذكاء اصطناعي عملية.",
+      'meta.title': 'عبدالله أيمن الغول · مطوّر Full-Stack وطالب علوم حاسوب',
+      'meta.desc': "موقع عبدالله أيمن الغول، طالب علوم حاسوب في جامعة الأزهر، مهتم بهندسة الواجهات وتطوير Full-Stack وتكاملات الذكاء الاصطناعي العملية.",
 
       'brand': 'عبدالله',
 
@@ -535,20 +479,19 @@
       'nav.lang': 'تبديل اللغة',
 
       'hero.status': 'متاح للفرص',
-      'hero.greet': 'مرحبًا، أنا',
-      'hero.role': 'مطوّر تطبيقات ويب متكامل',
-      'hero.desc': 'أبني تطبيقات الويب من البداية إلى النهاية — واجهات متجاوبة ثنائية اللغة، وواجهات برمجية موثوقة، وميزات ذكاء اصطناعي تُنجز عملًا حقيقيًا.',
-      'hero.ai': 'تكاملات الذكاء الاصطناعي جزء من أعمالي — من المساعدات الذكية إلى أتمتة سير العمل.',
-      'hero.cta1': 'شاهد أعمالي',
-      'hero.cta2': 'تواصل',
+      'hero.title': 'أبني تطبيقات ويب',
+      'profile.role': 'مطوّر Full-Stack · طالب علوم حاسوب',
+      'profile.education': 'علوم الحاسوب · جامعة الأزهر · متوقع 2028',
+      'profile.focus': 'هندسة الويب وتكاملات الذكاء الاصطناعي',
+      'hero.greet': 'مرحبًا بك في موقعي',
+      'hero.role': 'متكاملة',
+      'hero.desc': 'أبني تطبيقات ويب عملية وواجهات متجاوبة وتكاملات موثوقة، مع التركيز على تجربة المستخدم وجودة البرمجيات ودمج الذكاء الاصطناعي عندما يضيف قيمة حقيقية.',
+      'hero.cta1': 'استعرض مشاريعي',
+      'hero.cta2': 'تواصل معي',
       'hero.cta3': 'تحميل السيرة',
       'hero.loc': 'غزة، فلسطين',
       'hero.uni': 'جامعة الأزهر',
 
-      'stats.certs': 'شهادة',
-      'stats.years': 'سنوات تعلم',
-      'stats.projects': 'مشاريع',
-      'stats.recs': 'خطابات توصية',
 
       'services.eyebrow': '# الخدمات',
       'services.title': 'ماذا أبني',
@@ -591,44 +534,8 @@
       'freelance.g4': 'دعم فني بعد التسليم',
       'freelance.view': 'عرض الملف',
 
-      'planner.kicker': '// حاسبة نطاق العمل التفاعلية',
-      'planner.title': 'خطط لمشروعك واحسب الجدول الزمني والمعمارية',
-      'planner.desc': 'حدد نوع مشروعك، والمتطلبات الأساسية، والجدول المستهدف للحصول على خارطة زمنية ومعمارية مقترحة.',
-      'planner.l_type': '1. نوع المشروع',
-      'planner.t_webapp': 'تطبيق ويب متكامل (SaaS/Web App)',
-      'planner.t_ai': 'دمج ذكاء اصطناعي وأتمتة',
-      'planner.t_landing': 'موقع تعريفي معاصر عالي التحويل',
-      'planner.t_api': 'واجهات برمجية وقواعد بيانات',
-      'planner.l_caps': '2. المتطلبات والخصائص الأساسية',
-      'planner.c_bilingual': 'ثنائي اللغة (عربي/إنجليزي) وRTL',
-      'planner.c_dashboard': 'لوحة تحكم وإدارة محتوى مخصصة',
-      'planner.c_auth': 'نظام تسجيل دخول وصلاحيات',
-      'planner.c_speed': 'أداء قياسي (Lighthouse 95+)',
-      'planner.l_speed': '3. سرعة التنفيذ المستهدفة',
-      'planner.p_std': 'سبرنت قياسي (2–4 أسابيع)',
-      'planner.p_fast': 'إطلاق سريع MVP (1–2 أسبوع)',
-      'planner.p_flex': 'خطة عمل متدرجة (4+ أسابيع)',
-      'planner.res_est': 'المدة المتوقعة',
-      'planner.res_stack': 'التقنيات المقترحة',
-      'planner.deliv1': 'ملكية كاملة للكود 100%',
-      'planner.deliv2': 'اختبارات جودة آلية',
-      'planner.deliv3': 'عروض حية دورية للتقدم',
-      'planner.proceed': 'ابدأ بهذا النطاق',
-      'planner.reset': 'إعادة ضبط',
 
-      'faq.kicker': '// أسئلة العملاء الشائعة',
-      'faq.title': 'الأسئلة الأكثر شيوعاً',
-      'faq.desc': 'إجابات واضحة ومباشرة حول التعاون، وملكية الكود، وضمانات الجودة والتسليم.',
-      'faq.q1': 'كيف نتواصل ونتابع تقدم العمل أثناء المشروع؟',
-      'faq.a1': 'نعمل وفق دورات رشيقة (Agile Sprints) مع اجتماعات مراجعة دورية وروابط معاينة حية للمشروع. يتم التواصل المباشر عبر واتساب أو سلاك أو الإيميل مع رد سريع خلال 24 ساعة كحد أقصى.',
-      'faq.q2': 'من يمتلك الكود المصدري والملكية الفكرية للمشروع؟',
-      'faq.a2': 'أنت تمتلك 100% من كافة حقوق الملكية الفكرية، والمستودعات البرمجية، وقواعد البيانات، والتوثيق من اليوم الأول، بدون أي قيود أو تراخيص مغلقة.',
-      'faq.q3': 'كيف تضمن الجودة العالية والأمان والأداء القياسي؟',
-      'faq.a3': 'كل تسليم مدعوم باختبارات برمجية آلية، وتوافق تام مع معايير إمكانية الوصول WCAG AA، وحماية للمدخلات، وضبط سرعة التحميل لتتجاوز 95 على مقياس Lighthouse.',
-      'faq.q4': 'ما هو الدعم المقدم بعد إطلاق المشروع؟',
-      'faq.a4': 'يشمل كل مشروع فترة ضمان مخصصة بعد الإطلاق لمعالجة أي ملاحظات أو أخطاء، مع توثيق شامل للنشر وإمكانية المتابعة والصيانة المستمرة.',
 
-      'nav.terminal': 'طرفية المطور (>_)',
       'nav.architecture': 'المعمارية التقنية',
 
       'arch.eyebrow': '// معمارية الأنظمة ونمذجة البيانات',
@@ -658,20 +565,20 @@
       'arch.copy_sql': 'نسخ شفرة SQL',
 
       'about.eyebrow': '# نبذة',
-      'about.title': 'من أنا؟',
-      'about.p1': 'أنا عبدالله الغول، طالب علوم حاسوب أؤمن بأن التكنولوجيا من أقوى الأدوات لحل المشكلات الواقعية. أستمتع بالتعلم والتجريب وبناء حلول عملية تجمع بين المنطق والإبداع والابتكار.',
-      'about.p2': 'تمتد اهتماماتي عبر هندسة البرمجيات والشبكات والأمن السيبراني والذكاء الاصطناعي. أسعى باستمرار لتحسين مهاراتي واستكشاف مفاهيم جديدة والمساهمة في مشاريع تقنية ذات أثر.',
+      'about.title': 'نبذة عني',
+      'about.p1': 'أنا طالب علوم حاسوب في جامعة الأزهر، أركز على بناء تجارب ويب عملية ومدروسة. أستمتع بتحويل الأفكار إلى منتجات قابلة للاستخدام، وفهم ترابط الأنظمة البرمجية، وحل المشكلات التقنية.',
+      'about.p2': 'أعمل حاليًا على تقوية أساسياتي في تطوير الواجهات الأمامية بالتوازي مع تعلّم هندسة الذكاء الاصطناعي. وخطوتي التالية هي التوسع في تطوير الواجهات الخلفية وبناء أنظمة Full-Stack مع الاهتمام بسهولة الاستخدام ووضوح البنية وموثوقية التكاملات.',
       'about.p3': 'هدفي على المدى البعيد أن أصبح مهندس برمجيات متمكنًا بأساسيات قوية في الشبكات والأمن السيبراني وممارسات تطوير البرمجيات الحديثة.',
       'about.edu': 'التعليم',
       'about.school': 'بكالوريوس علوم الحاسوب · جامعة الأزهر',
-      'about.year': '2023 – 2027/2028 (متوقع)',
+      'about.year': '2023–2028 · متوقع',
       'about.loc': 'الموقع',
       'about.city': 'غزة، فلسطين',
       'about.langs': 'اللغات',
       'about.ar': 'العربية — لغة أم',
-      'about.en': 'الإنجليزية — مستوى مهني',
-      'about.focus': 'مجالات التركيز',
-      'about.focusv': 'برمجيات · شبكات · أمن · ذكاء اصطناعي',
+      'about.en': 'الإنجليزية — فوق المتوسط (B2)',
+      'about.focus': 'التركيز الحالي',
+      'about.focusv': 'هندسة الواجهات · تطوير Full-Stack · هندسة الذكاء الاصطناعي',
       'about.s1': 'حل المشكلات',
       'about.s2': 'العمل الجماعي',
       'about.s3': 'التواصل',
@@ -684,14 +591,20 @@
       'about.p1_title': 'البساطة قبل التعقيد',
       'about.p1_desc': 'أقل عدد من الأجزاء المتحركة، وهيكلة واضحة للمجلدات، وكود يوثّق نفسه بنفسه بعيداً عن التعقيد الزائد.',
       'about.p2_title': 'الأداء المعياري كأولوية',
-      'about.p2_desc': 'استجابة تحت الثانية، واستهلاك صفري للموارد غير الضرورية، ودرجة 95+ على Lighthouse من اليوم الأول.',
+      'about.p2_desc': 'أهتم ببناء واجهات متجاوبة وملفات فعّالة وبنية واضحة منذ بداية المشروع.',
       'about.p3_title': 'عقود واضحة وأمان افتراضي',
       'about.p3_desc': 'التحقق الصارم من المخططات، وحدود دفاعية للـ API، وأمان الأنواع في كافة طبقات البيانات.',
       'about.p4_title': 'منع تراكم الديون التقنية',
       'about.p4_desc': 'حدود معيارية مستقلة، وبوابات اختبارات آلية مستمرة، وتوثيق دقيق يجعل تسليم المشاريع سلساً للغاية.',
 
       'skills.eyebrow': '# المهارات',
-      'skills.title': 'الحزمة التقنية',
+      'skills.title': 'التقنيات والأدوات',
+      'about.gpa': 'المعدل الأكاديمي',
+      'skills.intro': 'مجموعة أدوات عملية طورتها من خلال المشاريع والدراسة والتعلم المستمر.',
+      'skills.frontend': 'هندسة الواجهات الأمامية',
+      'skills.backend': 'الواجهات الخلفية والبيانات',
+      'skills.ai': 'الذكاء الاصطناعي والتكاملات',
+      'skills.networks': 'الشبكات والأنظمة',
       'skills.prog': 'البرمجة',
       'skills.net': 'الشبكات والبنية التحتية',
       'skills.tools': 'الأدوات والمنصات',
@@ -731,7 +644,7 @@
 
       'proj.p4tag': 'مباشر',
       'proj.p4t': 'AL-Azher IT Hub',
-      'proj.p4d': 'منصة تعليمية ثنائية اللغة لطلبة تكنولوجيا المعلومات في جامعة الأزهر — محاضرات وموارد ومواد دراسية، مبنية بـ React وTailwind CSS وFirebase مع دعم PWA للوصول بدون إنترنت.',
+      'proj.p4d': 'منصة تعليمية ثنائية اللغة لطلبة تكنولوجيا المعلومات في جامعة الأزهر، مبنية باستخدام React وVite وTailwind CSS وSupabase، وتجمع المساقات والمحاضرات والموارد الدراسية في مكان واحد.',
 
       'proj.p5tag': 'مشروع جماعي',
       'proj.p5t': 'مدير المهام',
@@ -747,13 +660,10 @@
 
       'proj.p8tag': 'مشروع مميز · مباشر',
       'proj.p8t': 'منصة نكسورا للتجارة الإلكترونية والمنتجات الفاخرة (NEXORA)',
+      'proj.features': 'أبرز المميزات',
       'proj.p8d': 'منصة تجارة إلكترونية متكاملة للمنتجات الفاخرة مبنية بـ Next.js 16 و React 19 و TypeScript و PostgreSQL عبر Prisma 7، مزودة ببوابة دفع Stripe بنظام التحقق والتفويض، وحساب أسعار صارم من الخادم، ولوحة تحكم إدارية متعددة الصلاحيات.',
 
       'proj.intro': 'تطبيقات ويب متكاملة، وأنظمة هندسية موزعة، ودراسات حالة مبنية بمعماريات حديثة ومعايير أداء صارمة.',
-      'proj.f_all': 'جميع المشاريع',
-      'proj.f_fullstack': 'تطبيقات الويب و Full-Stack',
-      'proj.f_network': 'الشبكات والسحابة',
-      'proj.f_software': 'البرمجيات والأنظمة',
       'proj.open_live': 'زيارة الموقع المباشر',
       'proj.open_store': 'زيارة المتجر المباشر',
       'proj.tier_fullstack': 'مشروع رئيسي متكامل',
@@ -768,12 +678,6 @@
       'proj.peek_code': 'المعمارية البرمجية',
       'proj.copy_code': 'نسخ',
       'proj.code_copied': 'تم النسخ!',
-      'proj.search_label': 'ابحث في المشاريع بالاسم، التقنية، أو الكلمات المفتاحية',
-      'proj.search_placeholder': 'ابحث في المشاريع (مثل Next.js، الذكاء الاصطناعي، Stripe، Python)...',
-      'proj.clear_search': 'مسح البحث',
-      'proj.empty_title': 'لا توجد مشاريع تطابق بحثك',
-      'proj.empty_desc': 'جرب البحث عن تقنية أخرى أو أعد ضبط تصنيفات التصفية.',
-      'proj.reset_filters': 'إعادة ضبط التصفية',
 
       'nav.recruiter': 'نظرة سريعة للمسؤولين',
       'nav.recruiter_title': 'تبديل وضع ملخص التوظيف',
@@ -787,7 +691,6 @@
       'hero.card_focus_val': 'تطبيقات ويب متكاملة وأنظمة قابلة للتوسع',
       'hero.card_resp': 'الرد خلال أقل من ساعتين',
       'hero.card_cta': 'ابدأ مشروعك ←',
-      'nav.process': 'المنهجية والتخطيط',
       'toast.email_copied': 'تم نسخ البريد الإلكتروني إلى الحافظة بنجاح!',
 
       'certs.eyebrow': '# الشهادات',
@@ -818,7 +721,7 @@
       'exp.m3': '2024 · مشاريع الشبكات',
       'exp.m3sub': 'VLAN, DHCP/NAT segments',
       'exp.m4': '2023 · بداية رحلة علوم الحاسوب',
-      'exp.m4sub': 'جامعة الأزهر',
+      'exp.m4sub': 'جامعة الأزهر · 2023–2028 (متوقع)',
 
       'test.eyebrow': '# التوصيات',
       'test.title': 'آراء وتوصيات',
@@ -835,13 +738,12 @@
       'contact.eyebrow': '# تواصل',
       'contact.title': 'لنبني تواصلًا',
       'contact.desc': 'عندك فرصة أو منحة دراسية أو مشروع تحب تناقشه؟ يسعدني أن أسمع منك.',
-      'contact.avail': 'أرد خلال 24 ساعة',
+      'contact.avail': 'متاح للفرص المهنية والتعاون',
       'contact.loc': 'غزة، فلسطين',
-      'whatsapp.aria': 'تواصل معي عبر واتساب',
-      'whatsapp.label': 'لنتواصل',
 
       'contact.hire': 'وظّفني',
 
+      'form.title': 'أرسل لي رسالة',
       'form.name': 'الاسم',
       'form.email': 'البريد الإلكتروني',
       'form.topic': 'موضوع سريع',
@@ -897,26 +799,11 @@
       'footer.tag': 'أبني بفضول، أتعلم بإصرار.',
       'footer.rights': 'جميع الحقوق محفوظة',
 
-      'preloader.loading': 'جاري تحميل الموقع…',
 
       'theme.label': 'المظهر',
       'theme.dark': 'داكن',
-      'theme.gold': 'ذهبي',
       'theme.light': 'فاتح',
-      'theme.cyberpunk': 'سايبربانك',
-      'theme.forest': 'غابة',
-      'theme.sunset': 'غروب',
 
-      'ai.title': 'المساعد الذكي',
-      'ai.status': 'متصل · جاهز للمساعدة',
-      'ai.input': 'اسأل المساعد',
-      'ai.placeholder': 'اسألني أي شيء عن أعمال عبدالله…',
-      'ai.voice': 'استخدم الإدخال الصوتي',
-      'ai.speak': 'اقرأ الرد بصوت عالٍ',
-      'ai.clear': 'مسح المحادثة',
-      'ai.minimize': 'تصغير',
-      'ai.send': 'إرسال',
-      'ai.suggest': 'أسئلة مقترحة'
     }
   };
 
@@ -926,7 +813,7 @@
     if (saved && THEME_ORDER.includes(saved)) return saved;
     const docTheme = document.documentElement.getAttribute('data-theme');
     if (docTheme && THEME_ORDER.includes(docTheme)) return docTheme;
-    return 'gold';
+    return 'dark';
   };
 
   const state = {
@@ -1019,14 +906,6 @@
       if (val !== undefined) el.setAttribute('placeholder', val);
     });
 
-    // WhatsApp floating button — keep the wa.me destination and pre-filled
-    // message in sync with the active language.
-    const wfab = $('#whatsapp-fab');
-    if (wfab) {
-      const msg = WHATSAPP_MESSAGES[lang] || WHATSAPP_MESSAGES.en;
-      wfab.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-    }
-
     // Update lang toggle label
     const langLabel = $('#lang-label');
     if (langLabel) langLabel.textContent = lang === 'en' ? 'AR' : 'EN';
@@ -1051,7 +930,7 @@
   /**
    * Applies the selected theme to the page.
    * Updates the data-theme attribute, icon, and persists to localStorage.
-   * @param {string} theme - Theme name ('dark' | 'light' | 'cyberpunk' | 'forest' | 'sunset')
+   * @param {string} theme - Theme name ('dark' | 'light')
    * @returns {void}
    */
   function applyTheme(theme) {
@@ -1068,15 +947,28 @@
     );
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEME_COLORS[theme] || '#06060e');
-    // Matches both the raw <i data-lucide> placeholder and the rendered
-    // <i data-icon> sprite wrapper — applyTheme runs before first render too.
-    const themeBtn = $('#theme-toggle [data-icon], #theme-toggle i[data-lucide]');
-    if (themeBtn) {
-      const isPlaceholder = themeBtn.hasAttribute('data-lucide');
-      const name = THEME_ICONS[theme] || 'moon';
-      if (isPlaceholder) themeBtn.setAttribute('data-lucide', name);
-      else themeBtn.setAttribute('data-icon', name);
+    // Keep both theme glyphs mounted so the icon pair can slide and fade
+    // independently of the global surface repaint.
+    const themeIcons = Array.from(document.querySelectorAll('#theme-toggle [data-theme-icon]'));
+    if (themeIcons.length) {
+      themeIcons.forEach((wrapper) => {
+        const icon = wrapper.querySelector('[data-icon], i[data-lucide]');
+        if (!icon) return;
+        const name = wrapper.dataset.themeIcon === 'light' ? 'sun' : 'moon';
+        if (icon.hasAttribute('data-lucide')) icon.setAttribute('data-lucide', name);
+        else icon.setAttribute('data-icon', name);
+      });
       if (window.lucide) window.lucide.createIcons();
+    } else {
+      // Backward-compatible fallback for any page variant with a single glyph.
+      const themeBtn = $('#theme-toggle [data-icon], #theme-toggle i[data-lucide]');
+      if (themeBtn) {
+        const isPlaceholder = themeBtn.hasAttribute('data-lucide');
+        const name = THEME_ICONS[theme] || 'moon';
+        if (isPlaceholder) themeBtn.setAttribute('data-lucide', name);
+        else themeBtn.setAttribute('data-icon', name);
+        if (window.lucide) window.lucide.createIcons();
+      }
     }
     localStorage.setItem('theme', theme);
   }
@@ -1273,27 +1165,58 @@
    */
   function setupScrollSpy() {
     const sections = $$('section[id]');
-    const links = $$('.nav-links a');
+    const nav = $('.main-nav');
+    const links = nav ? Array.from(nav.querySelectorAll('a')) : [];
+    const indicator = nav?.querySelector('.nav-indicator');
+    let activeLink = null;
+    if (!nav || !links.length) return;
+
+    function moveIndicator(link) {
+      links.forEach((anchor) => {
+        const isActive = anchor === link;
+        anchor.classList.toggle('is-active', isActive);
+        anchor.classList.toggle('active', isActive);
+        if (isActive) anchor.setAttribute('aria-current', 'location');
+        else anchor.removeAttribute('aria-current');
+      });
+
+      activeLink = link || null;
+      if (!indicator) return;
+      if (!link) {
+        indicator.style.opacity = '0';
+        indicator.style.width = '0px';
+        return;
+      }
+
+      const linkRect = link.getBoundingClientRect();
+      const navRect = link.parentElement.getBoundingClientRect();
+      indicator.style.width = `${linkRect.width}px`;
+      indicator.style.left = `${linkRect.left - navRect.left}px`;
+      indicator.style.opacity = '1';
+    }
+
+    links.forEach((link) => link.addEventListener('click', () => moveIndicator(link)));
+    window.addEventListener('resize', () => moveIndicator(activeLink), { passive: true });
+    const directionObserver = new MutationObserver(() => {
+      requestAnimationFrame(() => moveIndicator(activeLink));
+    });
+    directionObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['dir']
+    });
 
     if (!('IntersectionObserver' in window)) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            links.forEach((l) => {
-              const isActive = l.getAttribute('href') === `#${id}`;
-              l.classList.toggle('active', isActive);
-              if (isActive) l.setAttribute('aria-current', 'location');
-              else l.removeAttribute('aria-current');
-            });
-          }
+          if (!entry.isIntersecting) return;
+          const link = links.find((anchor) => anchor.getAttribute('href') === `#${entry.target.id}`);
+          moveIndicator(link || null);
         });
       },
-      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
     );
-    sections.forEach((s) => observer.observe(s));
+    sections.forEach((section) => observer.observe(section));
   }
 
   // ============== Scroll Progress Bar ==============
@@ -1307,20 +1230,19 @@
     const bar = $('#scroll-progress');
     if (!bar) return;
 
-    let rafId = null;
     let ticking = false;
 
     function update() {
       const doc = document.documentElement;
       const max = (doc.scrollHeight - doc.clientHeight) || 1;
       const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
-      bar.style.transform = `scaleX(${progress})`;
+      bar.style.width = `${progress * 100}%`;
       ticking = false;
     }
 
     function onScroll() {
       if (!ticking) {
-        rafId = requestAnimationFrame(update);
+        requestAnimationFrame(update);
         ticking = true;
       }
     }
@@ -1341,7 +1263,7 @@
     const nav = $('#navbar');
     if (!nav) return;
     const onScroll = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 10);
+      nav.classList.toggle('visible', window.scrollY > 100);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -1630,136 +1552,6 @@
 
   // ============== Section Transition (Active section accent + nav highlight) ==============
 
-  /**
-   * Tracks the section currently in view and:
-   *  1. Toggles data-active on each <section> so CSS can apply per-section accents.
-   *  2. Updates a per-section accent color CSS custom property (--section-accent).
-   *  3. Highlights the matching nav link (in addition to scroll-spy).
-   * Uses IntersectionObserver for performance. No library, no jank.
-   * @returns {void}
-   */
-  function setupSectionTransitions() {
-    const sections = $$('main section[id]');
-    if (!sections.length) return;
-
-    // Per-section accent colors used for cursor themes / glow accents
-    const ACCENTS = {
-      home: 'var(--accent)',
-      about: '#7dcea0',
-      skills: '#5dade2',
-      projects: '#bb8fce',
-      certs: '#f5b041',
-      experience: '#ec7063',
-      feedback: '#48c9b0',
-      contact: '#5d6d7e'
-    };
-
-    const setActive = (id) => {
-      sections.forEach((s) => {
-        const isActive = s.id === id;
-        s.classList.toggle('is-active', isActive);
-        if (isActive) {
-          const accent = ACCENTS[id] || 'var(--accent)';
-          s.style.setProperty('--section-accent', accent);
-        }
-      });
-    };
-
-    if (!('IntersectionObserver' in window)) {
-      setActive(sections[0]?.id || 'home');
-      return;
-    }
-
-    // ratio 0..1 - we want the section with highest visibility ratio
-    const visibility = new Map();
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => visibility.set(e.target.id, e.intersectionRatio));
-        let bestId = null;
-        let bestRatio = 0;
-        visibility.forEach((ratio, id) => {
-          if (ratio > bestRatio) { bestRatio = ratio; bestId = id; }
-        });
-        if (bestId && bestRatio > 0.05) setActive(bestId);
-      },
-      { threshold: [0, 0.15, 0.3, 0.5, 0.7, 0.9] }
-    );
-
-    sections.forEach((s) => obs.observe(s));
-  }
-
-  // ============== Cursor Themes per Section ==============
-
-  /**
-   * Changes the cursor blob color/size based on the active section.
-   * Reads the active section's --section-accent CSS variable (set by
-   * setupSectionTransitions) and applies it to the .cursor-blob element.
-   * Also toggles a "label" tooltip showing the section name.
-   * @returns {void}
-   */
-  function setupCursorThemes() {
-    const blob = document.getElementById('cursor-follower');
-    if (!blob) return;
-
-    const label = document.createElement('div');
-    label.className = 'cursor-label';
-    label.setAttribute('aria-hidden', 'true');
-    blob.appendChild(label);
-
-    const LABELS = {
-      home: { en: 'Home', ar: 'الرئيسية' },
-      about: { en: 'About', ar: 'نبذة' },
-      skills: { en: 'Skills', ar: 'مهارات' },
-      projects: { en: 'Projects', ar: 'مشاريع' },
-      certs: { en: 'Certifications', ar: 'شهادات' },
-      experience: { en: 'Experience', ar: 'خبرة' },
-      feedback: { en: 'Feedback', ar: 'آراء' },
-      contact: { en: 'Contact', ar: 'تواصل' }
-    };
-
-    const applyFor = (id) => {
-      const accent = getComputedStyle(document.getElementById(id) || document.body)
-        .getPropertyValue('--section-accent').trim() || 'var(--accent)';
-      blob.style.setProperty('--cursor-color', accent);
-      const lang = document.documentElement.lang || 'en';
-      const name = LABELS[id] ? LABELS[id][lang] || LABELS[id].en : '';
-      label.textContent = name;
-      label.dataset.text = name; // for CSS pseudo-element fallback
-    };
-
-    // Initial
-    const initial = $('section.is-active')?.id || 'home';
-    applyFor(initial);
-
-    // Listen for changes via MutationObserver on <html class="is-active"> toggles
-    const main = document.querySelector('main');
-    if (!main) return;
-    const obs = new MutationObserver(() => {
-      const active = main.querySelector('section.is-active')?.id;
-      if (active) applyFor(active);
-    });
-    sections_all().forEach((s) => obs.observe(s, { attributes: true, attributeFilter: ['class'] }));
-
-    // Show label briefly on cursor move
-    let labelTimer = 0;
-    document.addEventListener('mousemove', (e) => {
-      // Update label position offset to follow cursor inside blob
-      const x = e.clientX, y = e.clientY;
-      blob.style.setProperty('--cursor-x', `${x}px`);
-      blob.style.setProperty('--cursor-y', `${y}px`);
-      if (blob.classList.contains('active')) {
-        label.classList.add('show');
-        clearTimeout(labelTimer);
-        labelTimer = setTimeout(() => label.classList.remove('show'), 1200);
-      }
-    });
-  }
-
-  // Helper: sections query (used in setupCursorThemes to avoid duplicate selector)
-  function sections_all() {
-    return $$('main section[id]');
-  }
-
   // ============== Scroll Reveal (Premium Staggering) ==============
 
   /**
@@ -1769,54 +1561,100 @@
    * @returns {void}
    */
   function setupScrollReveal() {
-    // Select all our animation classes
-    const SELECTORS = '.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .section-head';
+    const SELECTORS = '.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .section-head, .section-header, .animate-on-scroll';
     const els = $$(SELECTORS);
     if (!els.length) return;
 
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('revealed'));
+      els.forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const el = entry.target;
+          el.classList.toggle('is-visible', entry.isIntersecting);
           if (!entry.isIntersecting) return;
 
-          const el = entry.target;
           const parent = el.parentElement;
-
-          // Smart Stagger: Find siblings in the same container with ANY reveal class
           let parentDelay = 0;
           if (parent) {
-            const siblings = Array.from(parent.children).filter(c =>
-              c.className.match(/reveal/)
+            const siblings = Array.from(parent.children).filter((child) =>
+              child.className.match(/reveal|animate-on-scroll|section-header|section-head/)
             );
             const idx = siblings.indexOf(el);
             if (idx > -1) {
               parentDelay = idx * STAGGER_DELAY_MS;
-              // Stagger delay multiplier for a smooth cascading effect
               el.style.transitionDelay = `${parentDelay}ms`;
             }
           }
 
-          // Handle dynamic stagger for child items BEFORE revealing
           if (el.classList.contains('stagger-container')) {
-            const items = el.querySelectorAll('.stagger-item');
-            items.forEach((item, idx) => {
-              item.style.transitionDelay = `${parentDelay + (idx * ITEM_STAGGER_DELAY_MS)}ms`;
+            el.querySelectorAll('.stagger-item').forEach((item, idx) => {
+              item.style.transitionDelay = `${parentDelay + idx * ITEM_STAGGER_DELAY_MS}ms`;
             });
           }
-
-          el.classList.add('revealed');
-          observer.unobserve(el);
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -5% 0px' }
+      { threshold: 0.1 }
     );
 
     els.forEach((el) => observer.observe(el));
+  }
+
+  // ============== Hero Scroll Parallax ==============
+
+  function setupHeroParallax() {
+    const hero = $('#home');
+    if (!hero) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+
+    const bg = hero.querySelector('.hero-background');
+    const card = hero.querySelector('.profile-card-container');
+    const text = hero.querySelector('.hero-text-content');
+    const shapes = hero.querySelectorAll('.shape');
+    if (!bg || !card || !text || !shapes.length) return;
+
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const y = window.scrollY;
+      if (y > hero.offsetHeight) return;
+
+      bg.style.transform = `translateY(${y * 0.4}px)`;
+      card.style.transform = y === 0 ? '' : `translateY(${y * 0.15}px)`;
+      text.style.transform = `translateY(${y * 0.1}px)`;
+      shapes.forEach((shape, index) => {
+        shape.style.transform = `translateY(${y * (index + 1) * 0.1}px)`;
+      });
+    }
+
+    function onScroll() {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    }
+
+    function onMotionPreferenceChange(event) {
+      if (!event.matches) return;
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      [bg, card, text, ...shapes].forEach((element) => {
+        element.style.transform = '';
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    if (typeof reducedMotion.addEventListener === 'function') {
+      reducedMotion.addEventListener('change', onMotionPreferenceChange);
+    }
+    update();
   }
 
   // ============== Back to Top ==============
@@ -2027,125 +1865,6 @@
     });
   }
 
-  // ============== Cert Filters ==============
-
-  function setupCertFilters() {
-    const filterBtns = $$('.cert-filter-btn');
-    if (!filterBtns.length) return;
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        $$('.certs-grid .cert-card').forEach((card) => {
-          const cat = card.dataset.category || '';
-          if (filter === 'all' || cat.includes(filter)) {
-            card.style.display = '';
-            card.hidden = false;
-          } else {
-            card.style.display = 'none';
-            card.hidden = true;
-          }
-        });
-      });
-    });
-  }
-
-  // ============== Project Filters & Live Search ==============
-
-  function setupProjectFilters() {
-    const filterBtns = $$('.project-filter-btn');
-    const searchInput = $('#project-search-input');
-    const clearBtn = $('#project-search-clear');
-    const emptyState = $('#projects-empty');
-    const resetBtn = $('#projects-reset-filters');
-    const cards = () => $$('.projects-grid .project-card');
-
-    if (!filterBtns.length && !searchInput) return;
-
-    let activeFilter = 'all';
-    let searchQuery = '';
-
-    function applyFilterAndSearch() {
-      const q = (searchQuery || '').trim().toLowerCase();
-      let visibleCount = 0;
-
-      cards().forEach((card) => {
-        const cat = card.dataset.category || '';
-        const catMatch = activeFilter === 'all' || cat === activeFilter;
-        let textMatch = true;
-        if (q) {
-          const text = (card.textContent || '').toLowerCase();
-          const slug = (card.dataset.slug || '').toLowerCase();
-          textMatch = text.includes(q) || slug.includes(q);
-        }
-
-        if (catMatch && textMatch) {
-          card.style.display = '';
-          card.classList.remove('is-hidden');
-          card.hidden = false;
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-          card.classList.add('is-hidden');
-          card.hidden = true;
-        }
-      });
-
-      if (emptyState) {
-        emptyState.hidden = visibleCount > 0;
-      }
-      if (clearBtn) {
-        clearBtn.hidden = !q;
-      }
-    }
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        activeFilter = btn.dataset.filter || 'all';
-        applyFilterAndSearch();
-      });
-    });
-
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value || '';
-        applyFilterAndSearch();
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        if (searchInput) {
-          searchInput.value = '';
-          searchQuery = '';
-          applyFilterAndSearch();
-          searchInput.focus();
-        }
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        searchQuery = '';
-        const allBtn = document.querySelector('.project-filter-btn[data-filter="all"]');
-        if (allBtn) {
-          allBtn.click();
-        } else {
-          activeFilter = 'all';
-          applyFilterAndSearch();
-        }
-      });
-    }
-  }
-
   // ============== Toast Notification ==============
 
   let toastTimer = null;
@@ -2295,843 +2014,6 @@
     });
   }
 
-  // ============== Custom Cursor ==============
-
-  /**
-   * Sets up the custom cursor with smooth following animation.
-   * Disabled on touch devices, small screens, and reduced-motion preference.
-   * Adds hover effect on interactive elements.
-   * @returns {void}
-   */
-  function setupCursor() {
-    const cursor = document.getElementById('cursor');
-    const follower = document.getElementById('cursor-follower');
-    if (!cursor || !follower) return;
-
-    if (window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches) return;
-    if (window.matchMedia('(max-width: 719px)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let followerX = 0, followerY = 0;
-    let isAnimating = false;
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursor.classList.add('active');
-      follower.classList.add('active');
-      if (!isAnimating) {
-        isAnimating = true;
-        animateCursor();
-      }
-    });
-
-    document.addEventListener('mouseleave', () => {
-      cursor.classList.remove('active');
-      follower.classList.remove('active');
-      isAnimating = false;
-    });
-
-    function animateCursor() {
-      const dx = mouseX - cursorX;
-      const dy = mouseY - cursorY;
-
-      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) {
-        cursorX = mouseX;
-        cursorY = mouseY;
-        followerX += (mouseX - followerX) * 0.08;
-        followerY += (mouseY - followerY) * 0.08;
-        cursor.style.transform = `translate(${cursorX - 12}px, ${cursorY - 12}px)`;
-        follower.style.transform = `translate(${followerX - 4}px, ${followerY - 4}px)`;
-        isAnimating = false;
-        return;
-      }
-
-      cursorX += dx * 0.15;
-      cursorY += dy * 0.15;
-      followerX += (mouseX - followerX) * 0.08;
-      followerY += (mouseY - followerY) * 0.08;
-
-      cursor.style.transform = `translate(${cursorX - 12}px, ${cursorY - 12}px)`;
-      follower.style.transform = `translate(${followerX - 4}px, ${followerY - 4}px)`;
-
-      requestAnimationFrame(animateCursor);
-    }
-
-    const hoverElements = document.querySelectorAll('a, button, .cert-card, .skill-card, .project-card');
-    hoverElements.forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-    });
-  }
-
-  // ============== Animated Counters ==============
-
-  /**
-   * Sets up animated number counters for stats section.
-   * Uses IntersectionObserver to trigger animation when visible.
-   * Animates from 0 to target number with cubic easing.
-   * @returns {void}
-   */
-  function setupCounters() {
-    const stats = document.querySelectorAll('.stat-num');
-    if (!stats.length) return;
-
-    // Dynamically derive project and cert counts from the DOM so numbers reflect actual records
-    const projectCards = document.querySelectorAll('.projects-grid .project-card');
-    const certCards = document.querySelectorAll('.certs-grid .cert-card');
-    stats.forEach((el) => {
-      const item = el.closest('.stat-item');
-      if (!item) return;
-      const label = item.querySelector('.stat-label');
-      const key = label ? label.getAttribute('data-i18n') : '';
-      if (key === 'stats.projects' && projectCards.length) {
-        el.textContent = projectCards.length + '+';
-      } else if (key === 'stats.certs' && certCards.length) {
-        el.textContent = certCards.length + '+';
-      }
-    });
-
-    // Stash the original text and reset display to 0 so the actual number
-    // is never visible before the counter animates into place.
-    const prepared = [];
-    stats.forEach((el) => {
-      const text = el.textContent;
-      const match = text.match(/(\d+)/);
-      if (!match) return;
-      prepared.push({
-        el,
-        target: parseInt(match[1], 10),
-        suffix: text.replace(match[1], '')
-      });
-      el.textContent = '0' + text.replace(match[1], '');
-    });
-
-    if (!('IntersectionObserver' in window)) {
-      // Reveal the real values if we can't animate.
-      prepared.forEach(({ el, target, suffix }) => { el.textContent = target + suffix; });
-      return;
-    }
-
-    const resumes = [];
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const data = prepared.find((p) => p.el === entry.target);
-        if (!data) return;
-
-        const { el, target, suffix } = data;
-        const duration = COUNTER_DURATION_MS;
-        let startTime = null;
-        let rafId = null;
-        let cancelled = false;
-        let hiddenAt = null;
-
-        function tick(currentTime) {
-          if (cancelled) return;
-          if (document.hidden) {
-            // Pause while the tab is hidden; visibilitychange resumes below.
-            hiddenAt = performance.now();
-            rafId = null;
-            return;
-          }
-          if (startTime === null) startTime = currentTime;
-          const elapsed = currentTime - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.floor(eased * target) + suffix;
-          if (progress < 1) rafId = requestAnimationFrame(tick);
-        }
-
-        // Resume mid-animation where we left off (shift startTime by the
-        // hidden duration so the count doesn't jump ahead).
-        resumes.push(() => {
-          if (rafId !== null || cancelled) return;
-          if (hiddenAt !== null) {
-            startTime += performance.now() - hiddenAt;
-            hiddenAt = null;
-          }
-          rafId = requestAnimationFrame(tick);
-        });
-
-        rafId = requestAnimationFrame(tick);
-        observer.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) resumes.forEach((resume) => resume());
-    });
-
-    prepared.forEach(({ el }) => observer.observe(el));
-  }
-
-  // ============== Magnetic Buttons ==============
-
-  /**
-   * Sets up magnetic hover effect on primary buttons and icon buttons.
-   * Buttons subtly follow the mouse cursor on hover.
-   * Disabled on touch devices, small screens, and reduced-motion preference.
-   * @returns {void}
-   */
-  function setupMagneticButtons() {
-    if (window.matchMedia('(hover: none)').matches) return;
-    if (window.matchMedia('(max-width: 719px)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const buttons = document.querySelectorAll('.btn-primary, .icon-btn');
-    buttons.forEach(btn => {
-      let raf = null;
-      btn.addEventListener('mousemove', (e) => {
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          const rect = btn.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-          raf = null;
-        });
-      });
-
-      btn.addEventListener('mouseleave', () => {
-        if (raf) { cancelAnimationFrame(raf); raf = null; }
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  // ============== Hero cursor glow ==============
-
-  /**
-   * Adds a soft purple glow that follows the cursor inside the hero section.
-   * Disabled on touch devices, narrow viewports, and reduced-motion preference.
-   * @returns {void}
-   */
-  function setupHeroCursorGlow() {
-    const blob = $('#hero-cursor-glow');
-    const hero = $('.hero');
-    if (!blob || !hero) return;
-    if (window.matchMedia('(hover: none)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-    if (window.matchMedia('(max-width: 719px)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let targetX = 0, targetY = 0;
-    let blobX = 0, blobY = 0;
-    let rafId = null;
-
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      targetX = e.clientX - rect.left;
-      targetY = e.clientY - rect.top;
-      if (!rafId) rafId = requestAnimationFrame(animate);
-    });
-
-    hero.addEventListener('mouseleave', () => {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    });
-
-    function animate() {
-      blobX += (targetX - blobX) * 0.12;
-      blobY += (targetY - blobY) * 0.12;
-      blob.style.left = blobX + 'px';
-      blob.style.top = blobY + 'px';
-      if (Math.abs(targetX - blobX) > 0.5 || Math.abs(targetY - blobY) > 0.5) {
-        rafId = requestAnimationFrame(animate);
-      } else {
-        rafId = null;
-      }
-    }
-  }
-
-  // ============== AI Portfolio Assistant ==============
-
-  /**
-   * Local, zero-deps portfolio assistant.
-   * Smart intent matching + comprehensive knowledge base + bilingual responses.
-   * Architecture: rule-based engine with weighted scoring + context awareness.
-   * Knowledge is fully offline (no API calls, no third-party data).
-   */
-
-  const AI = {
-    KB: {
-      en: {
-        who: {
-          name: 'Abdullah Ayman AL-Ghoul',
-          role: 'Full-Stack Web Application Developer · Computer Science student at Al-Azhar University',
-          uni: 'Al-Azhar University',
-          city: 'Gaza, Palestine',
-          email: 'abdallhalghoul200@gmail.com',
-          linkedin: 'linkedin.com/in/abdullah-al-ghoul-a254763a6',
-          status: 'Open to opportunities'
-        },
-        skills: {
-          programming: [
-            { name: 'Java', tier: 3, label: 'Advanced' },
-            { name: 'JavaScript', tier: 3, label: 'Advanced' },
-            { name: 'HTML5 / CSS3', tier: 4, label: 'Expert' },
-            { name: 'C', tier: 3, label: 'Advanced' }
-          ],
-          networking: [
-            { name: 'TCP/IP', tier: 4, label: 'Expert' },
-            { name: 'VLAN', tier: 3, label: 'Advanced' },
-            { name: 'DHCP / DNS / NAT', tier: 3, label: 'Advanced' },
-            { name: 'Cisco Packet Tracer', tier: 3, label: 'Advanced' }
-          ],
-          tools: [
-            { name: 'Git & GitHub', tier: 3, label: 'Advanced' },
-            { name: 'AI Tools & Prompting', tier: 4, label: 'Expert' },
-            { name: 'Windows', tier: 3, label: 'Advanced' },
-            { name: 'Linux (basics)', tier: 2, label: 'Intermediate' }
-          ],
-          learning: ['Frontend Development', 'Java OOP', 'Data Structures', 'Algorithms', 'Software Engineering Principles']
-        },
-        projects: [
-          { name: 'NEXORA — Luxury Commerce', tag: 'Featured · Live', stack: 'Next.js 16, React 19, TypeScript, Prisma, PostgreSQL, Stripe, Tailwind CSS v4', desc: 'Modern luxury commerce platform with server-authoritative cart validation, Stripe webhook idempotency, and admin analytics.' },
-          { name: 'Personal Portfolio Website', tag: 'Live · This Site', stack: 'HTML5, CSS3, JavaScript, i18n, RTL', desc: 'A responsive, modern, bilingual portfolio — this very site.' },
-          { name: 'Enterprise Network Design', tag: 'Completed', stack: 'Cisco Packet Tracer, VLAN, DHCP, DNS, NAT, Routing', desc: 'Segmented business network using VLANs, DHCP, DNS, NAT, subnetting, and Router-on-a-Stick.' },
-          { name: 'Smart University Virtual Lab', tag: 'Concept Proposal', stack: 'RDP, Windows, Azure, Cloud Infra, VPN', desc: 'Cloud-based virtual desktops for students without PCs to access programming environments via RDP.' },
-          { name: 'AL-Azher IT Hub', tag: 'Live', stack: 'React, Tailwind CSS, Firebase, PWA', desc: 'Bilingual educational platform for Al-Azhar IT students — lectures, resources, and study materials, with offline PWA support.' },
-          { name: 'Task Manager', tag: 'Team Project', stack: 'Java, OOP, File I/O', desc: 'Team task management app with creation, assignment, status tracking, and deadlines.' },
-          { name: 'Library Management System', tag: 'Completed', stack: 'Java, OOP, Data Structures, File I/O', desc: 'Library system with add, search, borrow, return flows and data persistence.' },
-          { name: 'SmartTimeCoach', tag: 'Personal Project', stack: 'Python, Automation, Scheduling', desc: 'Python productivity assistant with automated reminders for tasks and study schedules.' }
-        ],
-        certs: [
-          { name: 'Learn Git & GitHub', org: 'M3aarf Platform', date: 'Aug 2026', detail: 'Hands-on Git & GitHub course — version control, branching, merging, pull requests, and collaborative workflows.' },
-          { name: 'AI Fundamentals', org: 'Google · Coursera', date: 'Aug 2026', detail: "Google's AI Fundamentals course through Coursera — machine learning basics, responsible AI, and how AI products are built." },
-          { name: 'AI for All: From Basics to GenAI Practice', org: 'NVIDIA Academy', date: 'Mar 2026', detail: 'A hands-on NVIDIA track covering generative AI fundamentals, prompt engineering, and practical GenAI workflows.' },
-          { name: 'AI Foundations', org: 'OpenAI Academy', date: 'Jul 2026', detail: "OpenAI's foundation course on large language models — how GPT models work, prompting, and responsible AI use." },
-          { name: 'Claude 101', org: 'Anthropic', date: 'Jul 2026', detail: 'Anthropic\u2019s introduction to Claude — model capabilities, effective prompt design, and building with Claude safely.' },
-          { name: 'Claude Code 101', org: 'Anthropic', date: 'Aug 2026', detail: 'Introduction to Claude Code — using Claude for coding tasks, understanding code generation, and best practices.' },
-          { name: 'Claude Code in Action', org: 'Anthropic · Coursera', date: 'Aug 2026', detail: 'Hands-on course on practical Claude Code applications — real-world coding projects and advanced techniques.' },
-          { name: 'CS101: Introduction to Programming I', org: 'Saylor Academy', date: 'Jan 2026', detail: 'A self-paced intro to programming — variables, control flow, functions, and algorithmic thinking.' },
-          { name: 'ICDL Base Certification', org: 'Edraak', date: 'Jan 2026', detail: 'Core digital skills certification covering essential computer use, document editing, and online collaboration.' },
-          { name: 'Critical Thinking in the Age of AI', org: 'HP LIFE', date: '2025', detail: 'HP LIFE course on evaluating AI outputs, spotting bias, and applying critical thinking to modern information.' },
-          { name: 'Data Science & Analytics', org: 'HP LIFE', date: '2025', detail: 'HP LIFE course introducing data analysis — collecting, interpreting, and presenting data to support decisions.' }
-        ],
-        experience: {
-          technical: 'Networking & IT Support Projects (2023 – Present): LAN design, Router/DHCP/DNS/NAT config, connectivity troubleshooting, technical documentation, community support.',
-          milestones: [
-            '2026 · NVIDIA AI Certification (Generative AI)',
-            '2026 · OpenAI & Anthropic AI Tracks (AI Foundations, Claude 101, Claude Code)',
-            '2026 · ICDL Certification (Edraak)',
-            '2024 · Networking Projects (VLAN, DHCP/NAT segments)',
-            '2023 · CS Journey Begins (Al-Azhar University)'
-          ]
-        },
-        recommendations: [
-          { author: 'Mr. Abdelbaset R. Almasri', role: 'Lecturer of Computer Science · Al-Azhar University' },
-          { author: 'Dr. Adel A. Ahmed', role: 'Lecturer of Computer Science · Al-Azhar University' },
-          { author: 'Yazan W. Abo_Elqomboz', role: 'Project Team Member' }
-        ]
-      },
-      ar: {
-        who: {
-          name: 'عبدالله أيمن الغول',
-          role: 'مطوّر تطبيقات ويب متكامل · طالب علوم الحاسوب في جامعة الأزهر',
-          uni: 'جامعة الأزهر',
-          city: 'غزة، فلسطين',
-          email: 'abdallhalghoul200@gmail.com',
-          linkedin: 'linkedin.com/in/abdullah-al-ghoul-a254763a6',
-          status: 'متاح للفرص'
-        },
-        skills: {
-          programming: [
-            { name: 'Java', tier: 3, label: 'متقدم' },
-            { name: 'JavaScript', tier: 3, label: 'متقدم' },
-            { name: 'HTML5 / CSS3', tier: 4, label: 'خبير' },
-            { name: 'C', tier: 3, label: 'متقدم' }
-          ],
-          networking: [
-            { name: 'TCP/IP', tier: 4, label: 'خبير' },
-            { name: 'VLAN', tier: 3, label: 'متقدم' },
-            { name: 'DHCP / DNS / NAT', tier: 3, label: 'متقدم' },
-            { name: 'Cisco Packet Tracer', tier: 3, label: 'متقدم' }
-          ],
-          tools: [
-            { name: 'Git & GitHub', tier: 3, label: 'متقدم' },
-            { name: 'أدوات الذكاء الاصطناعي', tier: 4, label: 'خبير' },
-            { name: 'Windows', tier: 3, label: 'متقدم' },
-            { name: 'Linux (أساسيات)', tier: 2, label: 'متوسط' }
-          ],
-          learning: ['تطوير الواجهات', 'Java OOP', 'هياكل البيانات', 'الخوارزميات', 'مبادئ هندسة البرمجيات']
-        },
-        projects: [
-          { name: 'نيكسورا — منصة تجارة إلكترونية فاخرة', tag: 'مميز · مباشر', stack: 'Next.js 16, React 19, TypeScript, Prisma, PostgreSQL, Stripe, Tailwind CSS v4', desc: 'منصة تجارة إلكترونية فاخرة بحسابات أسعار حصرية على الخادم، وتحقق آمن من مدفوعات Stripe، ولوحة تحليلات إدارية.' },
-          { name: 'موقع البورتفوليو الشخصي', tag: 'مباشر · هذا الموقع', stack: 'HTML5, CSS3, JavaScript, i18n, RTL', desc: 'موقع شخصي ثنائي اللغة، متجاوب وعصري — هذا الموقع بالذات.' },
-          { name: 'تصميم شبكة مؤسسية', tag: 'مكتمل', stack: 'Cisco Packet Tracer, VLAN, DHCP, DNS, NAT, Routing', desc: 'شبكة أعمال مُجزّأة باستخدام VLAN و DHCP و DNS و NAT و Router-on-a-Stick.' },
-          { name: 'مختبر جامعي افتراضي ذكي', tag: 'مقترح', stack: 'RDP, Windows, Azure, Cloud Infra, VPN', desc: 'بيئة سطح مكتب سحابية للطلاب الذين لا يملكون حواسيب للوصول إلى بيئات البرمجة عبر RDP.' },
-          { name: 'مركز الأزهر لتقنية المعلومات', tag: 'مباشر', stack: 'React, Tailwind CSS, Firebase, PWA', desc: 'منصة تعليمية ثنائية اللغة لطلاب IT في الأزهر — محاضرات وموارد ومواد دراسية، مع دعم PWA بدون إنترنت.' },
-          { name: 'مدير المهام', tag: 'مشروع جماعي', stack: 'Java, OOP, File I/O', desc: 'تطبيق إدارة مهام جماعي مع إنشاء، تعيين، تتبع الحالة، ومواعيد نهائية.' },
-          { name: 'نظام إدارة مكتبة', tag: 'مكتمل', stack: 'Java, OOP, Data Structures, File I/O', desc: 'نظام مكتبة بعمليات الإضافة والبحث والاستعارة والإرجاع مع حفظ البيانات.' },
-          { name: 'SmartTimeCoach', tag: 'مشروع شخصي', stack: 'Python, Automation, Scheduling', desc: 'مساعد إنتاجية بلغة Python مع تذكيرات تلقائية للمهام وجداول الدراسة.' }
-        ],
-        certs: [
-          { name: 'تعلّم Git و GitHub', org: 'منصة معارف', date: 'أغسطس 2026', detail: 'دورة عملية على Git و GitHub — إدارة الإصدارات، التفريع والدمج، طلبات السحب، وسير العمل التعاوني.' },
-          { name: 'أساسيات الذكاء الاصطناعي (AI Fundamentals)', org: 'Google · Coursera', date: 'أغسطس 2026', detail: 'دورة Google لأساسيات الذكاء الاصطناعي عبر Coursera — أساسيات تعلم الآلة، الذكاء الاصطناعي المسؤول، وكيف تُبنى منتجات الذكاء الاصطناعي.' },
-          { name: 'AI for All: From Basics to GenAI Practice', org: 'أكاديمية NVIDIA', date: 'مارس 2026', detail: 'مسار عملي من NVIDIA يغطي أساسيات الذكاء الاصطناعي التوليدي وهندسة الأوامر (Prompting) وتطبيقات GenAI العملية.' },
-          { name: 'AI Foundations', org: 'أكاديمية OpenAI', date: 'يوليو 2026', detail: 'دورة OpenAI التأسيسية عن نماذج اللغة الكبيرة — كيف تعمل نماذج GPT، والبرمجة بالأوامر، والاستخدام المسؤول للذكاء الاصطناعي.' },
-          { name: 'Claude 101', org: 'Anthropic', date: 'يوليو 2026', detail: 'مقدمة من Anthropic إلى Claude — قدرات النموذج، تصميم الأوامر الفعّالة، والبناء مع Claude بأمان.' },
-          { name: 'Claude Code 101', org: 'Anthropic', date: 'أغسطس 2026', detail: 'مقدمة إلى Claude Code — استخدام Claude في مهام البرمجة، وفهم توليد الكود، وأفضل الممارسات.' },
-          { name: 'Claude Code in Action', org: 'Anthropic · Coursera', date: 'أغسطس 2026', detail: 'دورة عملية حول تطبيقات Claude Code الواقعية — مشاريع برمجية حقيقية وتقنيات متقدمة.' },
-          { name: 'CS101: Introduction to Programming I', org: 'أكاديمية Saylor', date: 'يناير 2026', detail: 'مقدمة ذاتية التعلّم للبرمجة — المتغيرات، التحكم في التدفق، الدوال، والتفكير الخوارزمي.' },
-          { name: 'ICDL Base Certification', org: 'إدراك', date: 'يناير 2026', detail: 'شهادة مهارات رقمية أساسية تغطي استخدام الحاسوب الأساسي وتحرير المستندات والتعاون عبر الإنترنت.' },
-          { name: 'Critical Thinking in the Age of AI', org: 'HP LIFE', date: '2025', detail: 'دورة من HP LIFE عن تقييم مخرجات الذكاء الاصطناعي، واكتشاف التحيز، وتطبيق التفكير النقدي على المعلومات الحديثة.' },
-          { name: 'Data Science & Analytics', org: 'HP LIFE', date: '2025', detail: 'دورة من HP LIFE مقدمة لتحليل البيانات — جمع البيانات وتفسيرها وعرضها لدعم القرارات.' }
-        ],
-        experience: {
-          technical: 'مشاريع الشبكات ودعم IT (2023 – الآن): تصميم LAN، إعداد Router/DHCP/DNS/NAT، استكشاف أعطال الاتصال، التوثيق التقني، الدعم التقني للمجتمع.',
-          milestones: [
-            '2026 · شهادة NVIDIA للذكاء الاصطناعي',
-            '2026 · مسارات OpenAI و Anthropic (AI Foundations, Claude 101, Claude Code)',
-            '2026 · شهادة ICDL (إدراك)',
-            '2024 · مشاريع الشبكات (VLAN, DHCP/NAT)',
-            '2023 · بداية رحلة علوم الحاسوب (جامعة الأزهر)'
-          ]
-        },
-        recommendations: [
-          { author: 'أ. Abdelbaset R. Almasri', role: 'مدرس علوم الحاسوب · جامعة الأزهر' },
-          { author: 'د. Adel A. Ahmed', role: 'مدرس علوم الحاسوب · جامعة الأزهر' },
-          { author: 'Yazan W. Abo_Elqomboz', role: 'زميل مشروع' }
-        ]
-      }
-    },
-
-    // Intent patterns. Each pattern is {intent, score}.
-    // Scoring: 1 = weak match, 2 = strong, 3 = definitive.
-    PATTERNS: {
-      greeting: [
-        { re: /\b(hi|hello|hey|hiya|howdy|hola|salam|salut)\b/i, score: 2 },
-        { re: /^(مرحبا|أهلا|اهلا|السلام|سلام|هلا|صباح|مساء)/i, score: 2 },
-        { re: /\b(good\s*(morning|evening|afternoon))\b/i, score: 2 }
-      ],
-      who: [
-        { re: /\b(who\s*(are|r)\s*(you|u)|your\s*name|tell\s*me\s*about\s*(yourself|you))\b/i, score: 2 },
-        { re: /\b(about\s*(you|abdullah|him|portfolio))\b/i, score: 2 },
-        { re: /^(من\s*(انت|أنت|أنتم)|عرفني|تعريف|مين)/i, score: 2 }
-      ],
-      skills: [
-        { re: /\b(skills?|expertise|proficien|stack|technolog|what\s*do\s*(you|u|he)\s*know|language|frameworks?)\b/i, score: 2 },
-        { re: /\b(what\s*(can\s*you|are\s*you\s*good\s*at)|strengths?)\b/i, score: 2 },
-        { re: /(مهارات|تقنيات|خبرات|أعرف|يتقن|تقنية|تكنولوجيا|لغات\s*برمجة)/i, score: 2 }
-      ],
-      projects: [
-        { re: /\b(projects?|portfolio\s*work|built|apps?|case\s*studies?)\b/i, score: 2 },
-        { re: /\b(show|list|tell).*(project|work|app)/i, score: 2 },
-        { re: /(مشاريع|أعمال|تطبيقات|ابني|طورت|مشروع)/i, score: 2 }
-      ],
-      certs: [
-        { re: /\b(certificat|cert|credential|nvidia|openai|anthropic|saylor|icdl|hp\s*life)\b/i, score: 3 },
-        { re: /(شهادات|شهادة|معتمدة|مؤهلات|دورات|دورة|اعتمادات)/i, score: 2 }
-      ],
-      experience: [
-        { re: /\b(experience|work\s*history|background|journey|career|years|months|milestones?|achievements?|2026|2025)\b/i, score: 2 },
-        { re: /\b(internship|job|worked\s*at|employed|projects?\s*at)\b/i, score: 1 },
-        { re: /(خبرة|خبرات|عمل|وظيفة|مسيرة|سيرة|المسار|التاريخ\s*الوظيفي|إنجاز|إنجازات|محطات|2026|2025)/i, score: 2 }
-      ],
-      contact: [
-        { re: /\b(contact|reach|email|mail|hire|recruit|opportunit|get\s*in\s*touch|collaborat)\b/i, score: 2 },
-        { re: /\b(phone|whatsapp|telegram|message\s*me|write\s*to)\b/i, score: 2 },
-        { re: /(تواصل|اتصال|ايميل|إيميل|بريد|راسل|توظيف|فرص|تعاون|واتس)/i, score: 2 }
-      ],
-      education: [
-        { re: /\b(university|college|school|al[-\s]?azhar|degree|stud(y|ies|ying)|education|alma\s*mater)\b/i, score: 2 },
-        { re: /(جامعة|كلية|معهد|دراسة|تعليم|بكالوريوس|تخصص|أزهر)/i, score: 2 }
-      ],
-      location: [
-        { re: /\b(where\s*(are|r)\s*(you|u|he)|location|based\s*in|from\s*where|city|country|palestine|gaza)\b/i, score: 2 },
-        { re: /(أين|وين|مدينة|بلد|فلسطين|غزة|الموقع\s*الجغرافي)/i, score: 2 }
-      ],
-      thanks: [
-        { re: /\b(thanks|thank\s*you|thx|ty|appreciate|grateful|helpful)\b/i, score: 2 },
-        { re: /(شكرا|شكراً|ممتن|يعطيك\s*العافية|يسلمو)/i, score: 2 }
-      ],
-      joke: [
-        { re: /\b(joke|funny|make\s*me\s*laugh|humor)\b/i, score: 2 },
-        { re: /(نكتة|نكت|مرح|ضحكني|فكاهة)/i, score: 2 }
-      ],
-      capabilities: [
-        { re: /\b(what\s*can\s*you\s*do|your\s*abilities|help\s*me\s*with|features?)\b/i, score: 2 },
-        { re: /(شو\s*بتقدر|ايش\s*تستطيع|إيش\s*تعرف|إيش\s*تقدر|وش\s*تعرف)/i, score: 2 }
-      ],
-      cv: [
-        { re: /\b(cv|resume|curriculum\s*vitae)\b/i, score: 2 },
-        { re: /(سيرة\s*ذاتية|سيرتي|السيرة)/i, score: 2 }
-      ],
-      feedback: [
-        { re: /\b(recommendations?|references?|testimonials?|endors\w*|feedback|who\s+recommended|what\s+(did|do)\s+(professors?|teachers?)\s+say)\b/i, score: 3 },
-        { re: /(توصية|توصيات|أوصى|أوصوا|الأساتذة|الاساتذة|المدرسين|قالوا عن|انطباع)/i, score: 3 }
-      ]
-    },
-
-    // Response templates per intent, per language.
-    // Each returns { text: '...', chips: [...], suggestions: [...] }
-    RESPOND: {
-      en: {
-        greeting: (ctx) => {
-          const time = new Date().getHours();
-          const tod = time < 12 ? 'morning' : time < 18 ? 'afternoon' : 'evening';
-          return {
-            text: `Good ${tod}! 👋 I'm Abdullah's portfolio assistant — I know everything about his work, skills, and projects.\n\nAsk me anything, or pick a suggestion below.`,
-            suggestions: ['What are his skills?', 'Show me his projects', 'How can I contact him?']
-          };
-        },
-        who: (ctx) => {
-          const k = ctx.kb.who;
-          return {
-            text: `**${k.name}** is a **${k.role}** at **${k.uni}**, based in **${k.city}**.\n\nHe's passionate about software engineering, networking, and AI, and is currently **${k.status}**.`,
-            chips: [k.city, k.uni, 'CS Student'],
-            suggestions: ['What are his skills?', 'Tell me about his projects', 'How do I contact him?']
-          };
-        },
-        skills: (ctx) => {
-          const s = ctx.kb.skills;
-          const tierDot = (t) => '●'.repeat(t) + '○'.repeat(4 - t);
-          const block = (title, items) => `**${title}**\n${items.map(i => `• ${i.name} — ${tierDot(i.tier)}  _(${i.label})_`).join('\n')}`;
-          return {
-            text:
-              `Here's Abdullah's skill set, organized by domain:\n\n` +
-              `${block('Programming', s.programming)}\n\n` +
-              `${block('Networking & Infra', s.networking)}\n\n` +
-              `${block('Tools & Platforms', s.tools)}\n\n` +
-              `**Currently Learning:**\n${s.learning.map(l => `• ${l}`).join('\n')}\n\n` +
-              `_Tier scale: ● = Beginner · ●● = Intermediate · ●●● = Advanced · ●●●● = Expert_`,
-            suggestions: ['What is he best at?', 'Show me projects using these skills', 'Tell me about his networking experience']
-          };
-        },
-        projects: (ctx) => {
-          const list = ctx.kb.projects.map(p => `**${p.name}** _(${p.tag})_\n${p.desc}\n_Stack:_ ${p.stack}`).join('\n\n');
-          return {
-            text: `Abdullah has **${ctx.kb.projects.length}** projects across web, networking, cloud, and Java:\n\n${list}`,
-            suggestions: ['Which is the biggest project?', 'Show me the live portfolio', 'What tech does he use?']
-          };
-        },
-        certs: (ctx) => {
-          const q = (ctx.query || '').toLowerCase();
-          const aliases = [
-            ['nvidia', 'AI for All'], ['ai for all', 'AI for All'], ['genai', 'AI for All'],
-            ['git', 'Learn Git'], ['github', 'Learn Git'], ['m3aarf', 'Learn Git'],
-            ['ai fundamentals', 'AI Fundamentals'], ['google', 'AI Fundamentals'],
-            ['ai foundations', 'AI Foundations'], ['openai', 'AI Foundations'],
-            ['claude', 'Claude 101'], ['anthropic', 'Claude 101'],
-            ['cs101', 'CS101: Introduction to Programming I'], ['saylor', 'CS101: Introduction to Programming I'],
-            ['icdl', 'ICDL Base Certification'], ['edraak', 'ICDL Base Certification'],
-            ['critical thinking', 'Critical Thinking in the Age of AI'], ['hp life', 'HP LIFE'],
-            ['data science', 'Data Science & Analytics']
-          ];
-          const match = aliases.find(([k]) => q.includes(k));
-          if (match) {
-            const c = ctx.kb.certs.find(x => x.name.toLowerCase().includes(match[1].toLowerCase()));
-            if (c) {
-              return {
-                text: `**${c.name}** — ${c.org} _(${c.date})_\n\n${c.detail}`,
-                suggestions: ['Show me the NVIDIA cert', 'Tell me about his learning path', 'What are all his certifications?']
-              };
-            }
-          }
-          const list = ctx.kb.certs.map(c => `• **${c.name}** — ${c.org} _(${c.date})_`).join('\n');
-          return {
-            text: `Abdullah holds **${ctx.kb.certs.length}** verified certifications:\n\n${list}\n\nNVIDIA, OpenAI, and Anthropic tracks lead the AI credentials.`,
-            suggestions: ['Show me the NVIDIA cert', 'Tell me about his learning path', 'What does the AI Foundations cert cover?']
-          };
-        },
-        experience: (ctx) => {
-          const m = ctx.kb.experience.milestones.map(x => `• ${x}`).join('\n');
-          return {
-            text: `**Technical Experience**\n${ctx.kb.experience.technical}\n\n**Milestones:**\n${m}`,
-            suggestions: ['Show me the networking project', 'Why is the 2026 NVIDIA cert important?', 'What is he doing now?']
-          };
-        },
-        contact: (ctx) => {
-          const k = ctx.kb.who;
-          return {
-            text: `You can reach Abdullah via:\n\n• **Email:** ${k.email}\n• **LinkedIn:** ${k.linkedin}\n\nHe's **${k.status}**, so feel free to reach out about internships, junior roles, or collaboration.`,
-            chips: [k.email, 'LinkedIn', 'Open to opportunities'],
-            suggestions: ['Where is he based?', 'Download his CV', 'Show me his best project']
-          };
-        },
-        education: (ctx) => {
-          return {
-            text: `Abdullah is pursuing a **B.Sc. in Computer Science** at **${ctx.kb.who.uni}** (2023 – 2027/2028 expected), based in **${ctx.kb.who.city}**.`,
-            suggestions: ['What does he study?', 'Show me his projects', 'How do I contact him?']
-          };
-        },
-        location: (ctx) => {
-          return {
-            text: `Abdullah is based in **${ctx.kb.who.city}** and studies at **${ctx.kb.who.uni}**.`,
-            suggestions: ['How can I contact him?', 'What is he working on?', 'Tell me about his projects']
-          };
-        },
-        thanks: () => ({
-          text: `You're very welcome! 😊 If you want to go further, the **Contact** section has direct email and LinkedIn. Happy to help with anything else.`,
-          suggestions: ['Show me his best project', 'What are his top skills?', 'Where is he based?']
-        }),
-        joke: () => ({
-          text: `Why do programmers prefer dark mode? — Because light attracts bugs. 🐛\n\n_(Ba-dum-tss.)_ Got more serious questions? Try the suggestions below.`,
-          suggestions: ['What are his skills?', 'Show me projects', 'How do I contact him?']
-        }),
-        capabilities: () => ({
-          text: `I can answer questions about:\n\n• Who Abdullah is and where he's based\n• His skills and tech stack\n• His projects (live + completed)\n• Certifications and learning path\n• Experience and milestones\n• How to get in touch\n• His CV and contact channels\n\nI'm a **local assistant** — everything I know is baked into this page, so I work offline and your questions stay private. 🔒`,
-          suggestions: ['Show me his skills', 'List the projects', 'Contact info']
-        }),
-        cv: (ctx) => {
-          return {
-            text: `Abdullah's CV is available on this site. You can download it from the **hero section** (top of the page) — look for the **Download CV** button.`,
-            suggestions: ['Show me his projects', 'What are his skills?', 'How do I contact him?']
-          };
-        },
-        feedback: (ctx) => {
-          const recs = ctx.kb.recommendations.map(r => `• **${r.author}** — _${r.role}_`).join('\n');
-          return {
-            text: `Here's what people who know Abdullah say about him:\n\n${recs}\n\nYou can read the full recommendations in the **Feedback** section.`,
-            suggestions: ['What are his skills?', 'Show me his projects', 'How do I contact him?']
-          };
-        },
-        fallback: (ctx) => {
-          return {
-            text: `Hmm, I'm not 100% sure what you mean. I can help with questions about **skills**, **projects**, **certifications**, **experience**, and **contact info**.\n\nTry one of these:`,
-            suggestions: ['What are his skills?', 'Show me his projects', 'List his certifications', 'How do I contact him?']
-          };
-        }
-      },
-      ar: {
-        greeting: (ctx) => {
-          const time = new Date().getHours();
-          const tod = time < 12 ? 'صباح الخير' : 'مساء الخير';
-          return {
-            text: `${tod}! 👋 أنا مساعد بورتفوليو عبدالله — أعرف كل شي عن أعماله ومهاراته ومشاريعه.\n\nاسألني أي شي، أو اختار سؤال من الاقتراحات تحت.`,
-            suggestions: ['ما هي مهاراته؟', 'اعرض مشاريعه', 'كيف أتواصل معه؟']
-          };
-        },
-        who: (ctx) => {
-          const k = ctx.kb.who;
-          return {
-            text: `**${k.name}** — **${k.role}** في **${k.uni}**، يقيم في **${k.city}**.\n\nشغوف بهندسة البرمجيات والشبكات والذكاء الاصطناعي، وحالياً **${k.status}**.`,
-            chips: [k.city, k.uni, 'طالب علوم حاسوب'],
-            suggestions: ['ما هي مهاراته؟', 'حدثني عن مشاريعه', 'كيف أتواصل معه؟']
-          };
-        },
-        skills: (ctx) => {
-          const s = ctx.kb.skills;
-          const tierDot = (t) => '●'.repeat(t) + '○'.repeat(4 - t);
-          const block = (title, items) => `**${title}**\n${items.map(i => `• ${i.name} — ${tierDot(i.tier)}  _(${i.label})_`).join('\n')}`;
-          return {
-            text:
-              `هذه مهارات عبدالله، مرتبة حسب المجال:\n\n` +
-              `${block('البرمجة', s.programming)}\n\n` +
-              `${block('الشبكات والبنية التحتية', s.networking)}\n\n` +
-              `${block('الأدوات والمنصات', s.tools)}\n\n` +
-              `**يتعلم حالياً:**\n${s.learning.map(l => `• ${l}`).join('\n')}\n\n` +
-              `_مقياس المستوى: ● مبتدئ · ●● متوسط · ●●● متقدم · ●●●● خبير_`,
-            suggestions: ['ما أقوى مهاراته؟', 'اعرض مشاريعه', 'حدثني عن خبرته في الشبكات']
-          };
-        },
-        projects: (ctx) => {
-          const list = ctx.kb.projects.map(p => `**${p.name}** _(${p.tag})_\n${p.desc}\n_التقنيات:_ ${p.stack}`).join('\n\n');
-          return {
-            text: `عبدالله عنده **${ctx.kb.projects.length}** مشاريع في الويب والشبكات والـ Cloud و Java:\n\n${list}`,
-            suggestions: ['ما أكبر مشروع عنده؟', 'اعرض الموقع المباشر', 'شو التقنيات اللي يستخدمها؟']
-          };
-        },
-        certs: (ctx) => {
-          const q = (ctx.query || '').toLowerCase();
-          const aliases = [
-            ['nvidia', 'AI for All'], ['ai for all', 'AI for All'], ['genai', 'AI for All'],
-            ['git', 'Learn Git'], ['github', 'Learn Git'], ['m3aarf', 'Learn Git'],
-            ['ai fundamentals', 'AI Fundamentals'], ['google', 'AI Fundamentals'],
-            ['ai foundations', 'AI Foundations'], ['openai', 'AI Foundations'],
-            ['claude', 'Claude 101'], ['anthropic', 'Claude 101'],
-            ['cs101', 'CS101: Introduction to Programming I'], ['saylor', 'CS101: Introduction to Programming I'],
-            ['icdl', 'ICDL Base Certification'], ['edraak', 'ICDL Base Certification'],
-            ['critical thinking', 'Critical Thinking in the Age of AI'], ['hp life', 'HP LIFE'],
-            ['data science', 'Data Science & Analytics']
-          ];
-          const match = aliases.find(([k]) => q.includes(k));
-          if (match) {
-            const c = ctx.kb.certs.find(x => x.name.toLowerCase().includes(match[1].toLowerCase()));
-            if (c) {
-              return {
-                text: `**${c.name}** — ${c.org} _(${c.date})_\n\n${c.detail}`,
-                suggestions: ['وريني شهادة NVIDIA', 'حدثني عن مسار التعلم', 'شو كل شهاداته؟']
-              };
-            }
-          }
-          const list = ctx.kb.certs.map(c => `• **${c.name}** — ${c.org} _(${c.date})_`).join('\n');
-          return {
-            text: `عبدالله حاصل على **${ctx.kb.certs.length}** شهادات معتمدة:\n\n${list}\n\nمسارات NVIDIA و OpenAI و Anthropic هي القمة في شهادات الذكاء الاصطناعي.`,
-            suggestions: ['وريني شهادة NVIDIA', 'حدثني عن مسار التعلم', 'شو تغطي شهادة AI Foundations؟']
-          };
-        },
-        experience: (ctx) => {
-          const m = ctx.kb.experience.milestones.map(x => `• ${x}`).join('\n');
-          return {
-            text: `**الخبرة التقنية**\n${ctx.kb.experience.technical}\n\n**الإنجازات:**\n${m}`,
-            suggestions: ['وريني مشروع الشبكات', 'ليش شهادة NVIDIA 2026 مهمة؟', 'شو عم يشتغل هس؟']
-          };
-        },
-        contact: (ctx) => {
-          const k = ctx.kb.who;
-          return {
-            text: `تقدر تتواصل مع عبدالله عبر:\n\n• **الإيميل:** ${k.email}\n• **لينكدإن:** ${k.linkedin}\n\nهو **${k.status}**، فلا تتردد تتواصل معه للتدريب أو وظائف مبتدئة أو تعاون.`,
-            chips: [k.email, 'LinkedIn', 'متاح للفرص'],
-            suggestions: ['وين ساكن؟', 'حمّل سيرته الذاتية', 'وريني أفضل مشروع عنده']
-          };
-        },
-        education: (ctx) => {
-          return {
-            text: `عبدالله يدرس **بكالوريوس علوم الحاسوب** في **${ctx.kb.who.uni}** (2023 – 2027/2028 متوقع)، ومقيم في **${ctx.kb.who.city}**.`,
-            suggestions: ['شو يدرس؟', 'اعرض مشاريعه', 'كيف أتواصل معه؟']
-          };
-        },
-        location: (ctx) => {
-          return {
-            text: `عبدالله مقيم في **${ctx.kb.who.city}** ويدرس في **${ctx.kb.who.uni}**.`,
-            suggestions: ['كيف أتواصل معه؟', 'شو عم يشتغل؟', 'حدثني عن مشاريعه']
-          };
-        },
-        thanks: () => ({
-          text: `العفو! 😊 إذا بدك تكمل، قسم **التواصل** فيه الإيميل ولينكدإن مباشرة. وإذا عندك أسئلة ثانية، أنا هون.`,
-          suggestions: ['وريني أفضل مشروع', 'شو أعلى مهاراته؟', 'وين ساكن؟']
-        }),
-        joke: () => ({
-          text: `ليش المبرمجين بيحبوا الـ Dark Mode؟ — لأن الـ Light بيجذب الـ Bugs. 🐛\n\n_(دق على الطبل.)_ عندك أسئلة جدية؟ جرب الاقتراحات تحت.`,
-          suggestions: ['ما هي مهاراته؟', 'اعرض مشاريعه', 'كيف أتواصل معه؟']
-        }),
-        capabilities: () => ({
-          text: `أقدر أساعدك بأسئلة عن:\n\n• مين عبدالله وين ساكن\n• مهاراته والتقنيات اللي يعرفها\n• مشاريعه (المباشرة والمكتملة)\n• شهاداته ومسار التعلم\n• خبرته والإنجازات\n• كيف تتواصل معه\n• سيرته الذاتية وقنوات التواصل\n\nأنا **مساعد محلي** — كل المعلومات موجودة بالصفحة، فأنا أخدم بدون إنترنت وأسئلتك تبقى خاصة. 🔒`,
-          suggestions: ['وريني مهاراته', 'اعرض المشاريع', 'معلومات التواصل']
-        }),
-        cv: (ctx) => {
-          return {
-            text: `سيرة عبدالله الذاتية موجودة على الموقع. تقدر تحمّلها من قسم **البطل** بأعلى الصفحة — دوّر على زر **Download CV**.`,
-            suggestions: ['اعرض مشاريعه', 'ما هي مهاراته؟', 'كيف أتواصل معه؟']
-          };
-        },
-        feedback: (ctx) => {
-          const recs = ctx.kb.recommendations.map(r => `• **${r.author}** — _${r.role}_`).join('\n');
-          return {
-            text: `هذا اللي قالوه الأشخاص اللي يعرفون عبدالله:\n\n${recs}\n\nتقدر تقرأ التوصيات كاملة في قسم **الآراء**.`,
-            suggestions: ['ما هي مهاراته؟', 'اعرض مشاريعه', 'كيف أتواصل معه؟']
-          };
-        },
-        fallback: (ctx) => {
-          return {
-            text: `همم، ما فهمت قصدك بالضبط. أقدر أساعدك بأسئلة عن **المهارات** و **المشاريع** و **الشهادات** و **الخبرة** و **التواصل**.\n\nجرب واحد من هالاقتراحات:`,
-            suggestions: ['ما هي مهاراته؟', 'اعرض مشاريعه', 'شهاداته', 'كيف أتواصل معه؟']
-          };
-        }
-      }
-    },
-
-    /**
-     * Classify user input to an intent using weighted pattern matching.
-     * Returns the best-matching intent name and confidence score.
-     */
-    classify(text, lang) {
-      if (!text) return { intent: 'fallback', confidence: 0 };
-      const norm = text.trim().toLowerCase();
-      const scores = {};
-      Object.entries(this.PATTERNS).forEach(([intent, patterns]) => {
-        let score = 0;
-        patterns.forEach(p => { if (p.re.test(norm)) score += p.score; });
-        if (score) scores[intent] = score;
-      });
-      const entries = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-      if (!entries.length) return { intent: 'fallback', confidence: 0 };
-      const [topIntent, topScore] = entries[0];
-      // Fallback if top score is too low
-      if (topScore < 1) return { intent: 'fallback', confidence: topScore };
-      return { intent: topIntent, confidence: topScore };
-    },
-
-    /**
-     * Generate a response for the classified intent.
-     * Returns { text, chips?, suggestions? }
-     */
-    respond(text, lang) {
-      const kb = this.KB[lang] || this.KB.en;
-      const { intent, confidence } = this.classify(text, lang);
-      const tpl = this.RESPOND[lang] || this.RESPOND.en;
-      const fn = tpl[intent] || tpl.fallback;
-      try {
-        return { ...fn({ kb, query: text }), intent, confidence };
-      } catch (e) {
-        return { ...tpl.fallback({ kb }), intent: 'fallback', confidence: 0 };
-      }
-    },
-
-    /**
-     * Build context-aware starter suggestions based on the section the
-     * user is currently viewing (or generic if top-of-page).
-     */
-    sectionSuggestions(sectionId, lang) {
-      const en = {
-        home: ['Who is Abdullah?', 'What are his skills?', 'How do I contact him?'],
-        about: ['Tell me about his education', 'What does he study?', 'What is he passionate about?'],
-        skills: ['What is he best at?', 'What is he learning?', 'Show me projects using these skills'],
-        projects: ['Which is the biggest project?', 'What tech does he use?', 'Show me the live portfolio'],
-        certs: ['Tell me about the NVIDIA cert', 'Why AI certifications?', 'Show me the latest cert'],
-        experience: ['What is his work experience?', 'Show me the 2026 milestones', 'What is he doing now?'],
-        feedback: ['Read a recommendation', 'Who recommended him?', 'What do professors say?'],
-        contact: ['How do I email him?', 'Is he open to opportunities?', 'Where is he based?']
-      };
-      const ar = {
-        home: ['مين عبدالله؟', 'ما هي مهاراته؟', 'كيف أتواصل معه؟'],
-        about: ['حدثني عن دراسته', 'شو تخصصه؟', 'شو شغوف فيه؟'],
-        skills: ['شو أقوى مهاراته؟', 'شو عم يتعلم؟', 'وريني مشاريع بتستخدم هاي المهارات'],
-        projects: ['شو أكبر مشروع؟', 'شو التقنيات؟', 'اعرض الموقع المباشر'],
-        certs: ['حدثني عن شهادة NVIDIA', 'ليش شهادات AI؟', 'وريني آخر شهادة'],
-        experience: ['شو خبرته العملية؟', 'وريني إنجازات 2026', 'شو عم يشتغل هس؟'],
-        feedback: ['اقرأ توصية', 'مين أوصى فيه؟', 'شو قالوا الأساتذة؟'],
-        contact: ['كيف أرسل له إيميل؟', 'هل متاح للفرص؟', 'وين ساكن؟']
-      };
-      const table = lang === 'ar' ? ar : en;
-      return table[sectionId] || table.home;
-    },
-
-    /**
-     * Try to detect which section is currently in view by reading the
-     * scrollY against section offsets. Cheap and good-enough.
-     */
-    currentSection() {
-      const sections = ['home', 'about', 'skills', 'projects', 'certs', 'experience', 'feedback', 'contact'];
-      const scroll = window.scrollY + window.innerHeight * 0.35;
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.offsetTop;
-        const bottom = top + el.offsetHeight;
-        if (scroll >= top && scroll < bottom) return id;
-      }
-      return 'home';
-    }
-  };
-
-  // ============== Preloader ==============
-
-  function setupPreloader() {
-    const preloader = $('#preloader');
-    if (!preloader) return;
-
-    function hide() {
-      preloader.classList.add('hidden');
-      setTimeout(() => {
-        preloader.style.display = 'none';
-      }, 500);
-    }
-
-    if (document.readyState === 'complete') {
-      hide();
-    } else {
-      window.addEventListener('load', hide);
-    }
-
-    // Fallback: hide after 3s regardless
-    setTimeout(hide, 3000);
-  }
-
   // ============== Navigation Dots ==============
 
   function setupNavDots() {
@@ -3199,419 +2081,6 @@
     updateActive();
   }
 
-  /**
-   * Setup the AI assistant UI, event handlers, and message flow.
-   */
-  function setupAssistant() {
-    const root = document.getElementById('ai-assistant');
-    if (!root) return;
-    const fab = document.getElementById('ai-fab');
-    const panel = document.getElementById('ai-panel');
-    const list = document.getElementById('ai-messages');
-    const form = document.getElementById('ai-form');
-    const input = document.getElementById('ai-input');
-    const send = document.getElementById('ai-send');
-    const suggestions = document.getElementById('ai-suggestions');
-    const clearBtn = document.getElementById('ai-clear');
-    const minBtn = document.getElementById('ai-minimize');
-
-    const isOpen = () => root.dataset.open === 'true';
-    const setOpen = (v) => {
-      root.dataset.open = v ? 'true' : 'false';
-      panel.hidden = !v;
-      fab.setAttribute('aria-expanded', v ? 'true' : 'false');
-      fab.setAttribute('aria-label', v ? 'Close portfolio assistant' : 'Open portfolio assistant');
-      if (v) {
-        // Refresh Lucide icons inside the now-visible panel
-        if (window.lucide) window.lucide.createIcons({ nameAttr: 'data-lucide' });
-        setTimeout(() => input.focus({ preventScroll: true }), 100);
-        // First-open greeting
-        if (list.children.length === 0) {
-          // Render any persisted memory before the live greeting
-          const mem = loadAIMemory();
-          if (mem.length) renderMemoryMessages(list, state.lang);
-          sendUserMessage('');
-        }
-      }
-    };
-
-    fab.addEventListener('click', () => setOpen(!isOpen()));
-    minBtn.addEventListener('click', () => setOpen(false));
-    clearBtn.addEventListener('click', () => {
-      list.innerHTML = '';
-      renderSuggestions(AI.sectionSuggestions(AI.currentSection(), state.lang));
-      sendUserMessage('');
-    });
-
-    // Close on Escape
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen()) {
-        setOpen(false);
-        fab.focus();
-      }
-    });
-
-    // Quick-open shortcut: "/" focuses the assistant input.
-    // Ignored while the user is typing in any field or editing content.
-    document.addEventListener('keydown', (e) => {
-      const inField = !!(e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]'));
-      if (e.key === '/' && !inField) {
-        e.preventDefault();
-        if (!isOpen()) setOpen(true);
-        setTimeout(() => input.focus({ preventScroll: true }), 50);
-      }
-    });
-
-    function escapeHtml(s) {
-      return String(s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-    function nl2br(s) {
-      return escapeHtml(s).replace(/\n/g, '<br>');
-    }
-    function renderInlineMd(s) {
-      // **bold**, _italic_, `code`, [text](url)
-      let out = nl2br(s);
-      out = out.replace(/`([^`]+)`/g, (_, x) => `<code>${x}</code>`);
-      out = out.replace(/\*\*([^*]+)\*\*/g, (_, x) => `<strong>${x}</strong>`);
-      out = out.replace(/_([^_]+)_/g, (_, x) => `<em>${x}</em>`);
-      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => {
-        const safe = /^https?:|^mailto:|^#/.test(u) ? u : '#';
-        return `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${t}</a>`;
-      });
-      return out;
-    }
-
-    function avatarSvg(role) {
-      const isUser = role === 'user';
-      const icon = isUser ? 'user' : 'bot';
-      return `<div class="ai-msg-avatar" aria-hidden="true"><i data-lucide="${icon}"></i></div>`;
-    }
-
-    function addMessage(role, html) {
-      const div = document.createElement('div');
-      div.className = `ai-msg ${role}`;
-      div.innerHTML = `${avatarSvg(role)}<div class="ai-msg-bubble">${html}</div>`;
-      list.appendChild(div);
-      if (window.lucide) window.lucide.createIcons({ nameAttr: 'data-lucide', attrs: {} });
-      // Smooth scroll with requestAnimationFrame
-      requestAnimationFrame(() => {
-        list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-      });
-    }
-
-    function showTyping() {
-      const div = document.createElement('div');
-      div.className = 'ai-msg assistant ai-typing-msg';
-      div.innerHTML = `${avatarSvg('assistant')}<div class="ai-typing" aria-label="Assistant is typing"><span></span><span></span><span></span></div>`;
-      list.appendChild(div);
-      if (window.lucide) window.lucide.createIcons({ nameAttr: 'data-lucide' });
-      requestAnimationFrame(() => {
-        list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-      });
-      return div;
-    }
-
-    function removeTyping(node) {
-      if (node && node.parentNode) node.parentNode.removeChild(node);
-    }
-
-    function renderChips(arr) {
-      if (!arr || !arr.length) return '';
-      return `<div class="ai-chips">${arr.map(c => `<span>${escapeHtml(c)}</span>`).join('')}</div>`;
-    }
-
-    function renderSuggestions(arr) {
-      if (!suggestions) return;
-      const fragment = document.createDocumentFragment();
-      // Quick action chips (real actions, not queries)
-      const qa = AI_QUICK_ACTIONS[state.lang] || AI_QUICK_ACTIONS.en;
-      qa.forEach(q => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ai-suggestion ai-quick';
-        btn.innerHTML = `<i data-lucide="${q.icon}"></i><span>${q.label}</span>`;
-        btn.addEventListener('click', () => q.action());
-        fragment.appendChild(btn);
-      });
-      // Divider
-      if (arr && arr.length) {
-        const sep = document.createElement('span');
-        sep.className = 'ai-suggestion-sep';
-        sep.textContent = '·';
-        fragment.appendChild(sep);
-      }
-      // Q&A suggestion chips (typed text)
-      (arr || []).forEach(s => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ai-suggestion';
-        btn.textContent = s;
-        btn.addEventListener('click', () => {
-          input.value = s;
-          form.requestSubmit();
-        });
-        fragment.appendChild(btn);
-      });
-      suggestions.innerHTML = '';
-      suggestions.appendChild(fragment);
-      if (window.lucide) window.lucide.createIcons({ nameAttr: 'data-lucide' });
-    }
-
-    function sendUserMessage(text) {
-      const lang = state.lang;
-      const kb = AI.KB[lang] || AI.KB.en;
-      const userText = (text || '').trim();
-
-      // If empty, show the greeting/section starter
-      if (!userText) {
-        const greet = AI.RESPOND[lang]?.greeting || AI.RESPOND.en.greeting;
-        const section = AI.currentSection();
-        const sectionStarters = AI.sectionSuggestions(section, lang);
-        // Use greeting + section-specific tips
-        const greetResp = greet({ kb });
-        const text = greetResp.text + `\n\n_${lang === 'ar' ? 'بناءً على القسم اللي فيه:' : 'Based on the section you\'re in:'} **${section.toUpperCase()}**_${lang === 'ar' ? '، جرّب:' : ', try:'}`;
-        addMessage('assistant', renderInlineMd(text));
-        renderSuggestions(sectionStarters);
-        return;
-      }
-
-      addMessage('user', renderInlineMd(userText));
-      input.value = '';
-      send.disabled = true;
-      // Save user message to memory immediately
-      const mem = loadAIMemory();
-      mem.unshift({ role: 'user', text: userText, t: Date.now() });
-      saveAIMemory(mem);
-      const typing = showTyping();
-
-      // Simulated "thinking" delay for natural feel (very short)
-      const delay = 380 + Math.min(900, userText.length * 6);
-      setTimeout(async () => {
-        removeTyping(typing);
-        // Try the optional LLM endpoint (same-origin /api/chat) first.
-        // If it's missing, unconfigured, or fails, fall back to the built-in rules.
-        // Once the endpoint has proven unavailable, skip the fetch entirely until it
-        // returns a real answer (lazy feature-flag — see chatApiDown above).
-        let r = null;
-        if (!chatApiDown) {
-          try {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 6000);
-            const resp = await fetch('/api/chat', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ message: userText, lang }),
-              signal: ctrl.signal
-            });
-            clearTimeout(timer);
-            const data = await resp.json();
-            if (data && typeof data.text === 'string' && data.text.trim()) {
-              if (data.fallback) chatApiDown = true;
-              else r = { text: data.text.trim(), chips: [] };
-            } else {
-              chatApiDown = true;
-            }
-          } catch (e) {
-            chatApiDown = true; // network / missing endpoint → skip future calls
-          }
-        }
-        if (!r) r = AI.respond(userText, lang);
-
-        const html = renderInlineMd(r.text) + renderChips(r.chips);
-        addMessage('assistant', html);
-        renderSuggestions(r.suggestions || AI.sectionSuggestions(AI.currentSection(), lang));
-        send.disabled = false;
-        input.focus({ preventScroll: true });
-        // Save assistant reply to memory (truncate long replies)
-        const mem2 = loadAIMemory();
-        mem2.unshift({ role: 'assistant', text: r.text.length > 280 ? r.text.slice(0, 280) + '…' : r.text, t: Date.now() });
-        saveAIMemory(mem2);
-      }, delay);
-    }
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const t = input.value;
-      if (!t.trim()) return;
-      sendUserMessage(t);
-    });
-
-    input.addEventListener('input', () => {
-      send.disabled = !input.value.trim();
-    });
-
-    // Refresh suggestions when language changes
-    document.addEventListener('langchange', () => {
-      if (isOpen()) {
-        renderSuggestions(AI.sectionSuggestions(AI.currentSection(), state.lang));
-      }
-    });
-
-    // Refresh suggestions when scrolling between sections
-    let lastSection = AI.currentSection();
-    let scrollRaf = null;
-    let scrollTimeout = null;
-    window.addEventListener('scroll', () => {
-      if (scrollRaf) return;
-      scrollRaf = requestAnimationFrame(() => {
-        scrollRaf = null;
-        const cur = AI.currentSection();
-        if (cur !== lastSection) {
-          lastSection = cur;
-          // Debounce suggestion refresh to avoid rapid updates
-          clearTimeout(scrollTimeout);
-          scrollTimeout = setTimeout(() => {
-            if (isOpen()) {
-              renderSuggestions(AI.sectionSuggestions(cur, state.lang));
-            }
-          }, 150);
-        }
-      });
-    }, { passive: true });
-  }
-
-  // ============== 3D Parallax Project Covers ==============
-
-  /**
-   * Adds a soft 3D tilt to project covers on mouse move (desktop only).
-   * The inner content (gradient, nodes, etc.) drifts slightly to enhance depth.
-   * Respects prefers-reduced-motion and pointer: coarse.
-   */
-  function setupParallaxCovers() {
-    if (window.matchMedia('(hover: none)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const covers = $$('.project-cover');
-    covers.forEach(cover => cover.classList.add('parallax'));
-
-    let raf = null;
-    let lastEvent = null;
-
-    function apply() {
-      raf = null;
-      if (!lastEvent) return;
-      const { cover, rect, x, y } = lastEvent;
-      const px = (x - rect.left) / rect.width;       // 0..1
-      const py = (y - rect.top) / rect.height;
-      const rx = (0.5 - py) * 6;                     // -3..3 deg
-      const ry = (px - 0.5) * 6;
-      cover.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
-    }
-
-    function onMove(e) {
-      const cover = e.currentTarget;
-      const rect = cover.getBoundingClientRect();
-      lastEvent = { cover, rect, x: e.clientX, y: e.clientY };
-      if (!raf) raf = requestAnimationFrame(apply);
-    }
-
-    function onLeave(e) {
-      const cover = e.currentTarget;
-      cover.style.transform = '';
-    }
-
-    covers.forEach(cover => {
-      cover.addEventListener('mousemove', onMove, { passive: true });
-      cover.addEventListener('mouseleave', onLeave, { passive: true });
-    });
-  }
-
-  // ============== AI Conversation Memory ==============
-
-  /**
-   * Persists the last 5 user-assistant exchanges to localStorage so the
-   * conversation is restored on the next visit. Sensitive data (raw email
-   * addresses inside user messages) is lightly redacted.
-   * Storage key: portfolio_ai_memory_v1
-   */
-  const AI_MEMORY_KEY = 'portfolio_ai_memory_v1';
-  const AI_MEMORY_MAX = 5;
-
-  // Lazy /api/chat feature flag: once the LLM endpoint proves unavailable (timeout,
-  // non-200, or fallback:true), skip the round trip and go straight to the local
-  // rules engine; a real text reply resets it, so configuring the LLM recovers.
-  let chatApiDown = false;
-
-  function loadAIMemory() {
-    try {
-      const raw = localStorage.getItem(AI_MEMORY_KEY);
-      if (!raw) return [];
-      const arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr.slice(0, AI_MEMORY_MAX) : [];
-    } catch (e) { return []; }
-  }
-  function saveAIMemory(messages) {
-    try {
-      // Redact sensitive text BEFORE persisting, not just at render time,
-      // so raw emails/numbers never touch localStorage.
-      const safe = messages.slice(0, AI_MEMORY_MAX).map((m) =>
-        m.role === 'user' ? Object.assign({}, m, { text: redact(m.text) }) : m
-      );
-      localStorage.setItem(AI_MEMORY_KEY, JSON.stringify(safe));
-    } catch (e) { /* quota / private mode — ignore */ }
-  }
-  function redact(text) {
-    if (!text) return '';
-    // Strip obvious email addresses and long digit runs
-    return text
-      .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[email]')
-      .replace(/\b\d{6,}\b/g, '[number]');
-  }
-
-  /**
-   * Renders the saved memory as initial messages (assistant label only,
-   * no "online" header) so the user sees prior context on next visit.
-   */
-  function renderMemoryMessages(list, lang) {
-    const memory = loadAIMemory();
-    if (!memory.length) return;
-    memory.forEach(({ role, text, t }) => {
-      const div = document.createElement('div');
-      div.className = `ai-msg ${role} ai-msg-memory`;
-      const icon = role === 'user' ? 'user' : 'bot';
-      const date = new Date(t);
-      const dateStr = isNaN(date.getTime()) ? '' : date.toLocaleString(lang === 'ar' ? 'ar' : 'en', { month: 'short', day: 'numeric' });
-      const safeText = role === 'user' ? redact(text) : text;
-      const who = role === 'user'
-        ? (lang === 'ar' ? 'أنت' : 'You')
-        : (lang === 'ar' ? 'المساعد' : 'Assistant');
-      div.innerHTML = `<div class="ai-msg-avatar" aria-hidden="true"><i data-lucide="${icon}"></i></div>` +
-        `<div class="ai-msg-bubble">` +
-          `<div class="ai-msg-meta">${who}${dateStr ? ' · ' + dateStr : ''}</div>` +
-          `<div class="ai-msg-text">${safeText.replace(/[<>&]/g, c => ({ '<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div>` +
-        `</div>`;
-      list.appendChild(div);
-    });
-    list.scrollTop = list.scrollHeight;
-  }
-
-  // ============== Quick Action Buttons (AI assistant) ==============
-
-  /**
-   * Quick actions inside the AI assistant: "Email me", "Download CV",
-   * "View projects". These are smart shortcuts — they don't generate text,
-   * they trigger real actions.
-   */
-  const AI_QUICK_ACTIONS = {
-    en: [
-      { id: 'email',   label: 'Email me',       icon: 'mail',           action: () => { window.location.href = 'mailto:abdallhalghoul200@gmail.com?subject=Hello%20Abdullah'; } },
-      { id: 'cv',      label: 'Download CV',    icon: 'download',       action: () => { const a = document.createElement('a'); a.href = 'assets/Abdullah_ALGhoul_CV.pdf'; a.download = 'Abdullah_ALGhoul_CV.pdf'; document.body.appendChild(a); a.click(); a.remove(); } },
-      { id: 'linkedin',label: 'LinkedIn',       icon: 'linkedin',       action: () => window.open('https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/', '_blank', 'noopener') },
-      { id: 'projects',label: 'View projects',  icon: 'folder-git-2',   action: () => { document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); } },
-      { id: 'top',     label: 'Back to top',    icon: 'arrow-up',       action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }
-    ],
-    ar: [
-      { id: 'email',   label: 'راسلني',          icon: 'mail',           action: () => { window.location.href = 'mailto:abdallhalghoul200@gmail.com?subject=مرحبا%20عبدالله'; } },
-      { id: 'cv',      label: 'حمّل سيرتي',       icon: 'download',       action: () => { const a = document.createElement('a'); a.href = 'assets/Abdullah_ALGhoul_CV.pdf'; a.download = 'Abdullah_ALGhoul_CV.pdf'; document.body.appendChild(a); a.click(); a.remove(); } },
-      { id: 'linkedin',label: 'لينكدإن',          icon: 'linkedin',       action: () => window.open('https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/', '_blank', 'noopener') },
-      { id: 'projects',label: 'المشاريع',         icon: 'folder-git-2',   action: () => { document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); } },
-      { id: 'top',     label: 'للأعلى',           icon: 'arrow-up',       action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }
-    ]
-  };
-
   // ============== Project Case Studies ==============
 
   /**
@@ -3661,10 +2130,10 @@
         tag: 'Live',
         title: 'AL-Azher IT Hub',
         problem: 'Students needed a centralized platform to organize lectures, resources, and study materials.',
-        solution: 'Developed a bilingual educational platform using React, Tailwind CSS, and Firebase.',
+        solution: 'Built a bilingual learning hub with React, Vite, Tailwind CSS, and Supabase, bringing courses, lectures, and study resources together.',
         result: 'Created an accessible digital hub that improves students\' access to academic resources.',
-        architecture: 'React 18 SPA with Tailwind utility styling, Firebase Firestore real-time sync, offline service worker caching, and Lighthouse 98 performance tuning.',
-        tech: ['React', 'Tailwind CSS', 'Firebase', 'PWA'],
+        architecture: 'React-based frontend built with Vite and Tailwind CSS, backed by Supabase for managed database and storage services.',
+        tech: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
         links: [
           { id: 'live', icon: 'external-link', label: 'Live Site', href: 'https://al-azher-it-hub.vercel.app/' },
           { id: 'github', icon: 'folder-git-2', label: 'GitHub Repository', href: 'https://github.com/Abdullah-AL-Ghoul/al-azher-it-hub' }
@@ -3755,10 +2224,10 @@
         tag: 'مباشر',
         title: 'مركز الأزهر لتقنية المعلومات',
         problem: 'احتاج الطلاب منصة مركزية لتنظيم المحاضرات والموارد والمواد الدراسية.',
-        solution: 'طوّرت منصة تعليمية ثنائية اللغة باستخدام React وTailwind CSS وFirebase.',
+        solution: 'طوّرت مركزًا تعليميًا ثنائي اللغة باستخدام React وVite وTailwind CSS وSupabase، يجمع المساقات والمحاضرات والموارد الدراسية.',
         result: 'أنشأت مركزاً رقمياً سهل الوصول يحسّن وصول الطلاب إلى الموارد الأكاديمية.',
-        architecture: 'تطبيق أحادي الصفحة بـ React 18 مع Tailwind CSS ومزامنة فورية مع Firebase Firestore، مع كاش Service Worker وتجاوز 98 على Lighthouse.',
-        tech: ['React', 'Tailwind CSS', 'Firebase', 'PWA'],
+        architecture: 'واجهة مبنية باستخدام React وVite وTailwind CSS، وتعتمد على Supabase لخدمات قاعدة البيانات والتخزين المُدار.',
+        tech: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
         links: [
           { id: 'live', icon: 'external-link', label: 'الموقع مباشر', href: 'https://al-azher-it-hub.vercel.app/' },
           { id: 'github', icon: 'folder-git-2', label: 'المستودع البرمجي', href: 'https://github.com/Abdullah-AL-Ghoul/al-azher-it-hub' }
@@ -4316,173 +2785,6 @@
     render();
   }
 
-  // ============== Voice (Input + Output) for Assistant ==============
-
-  /**
-   * Adds Web Speech API support to the AI assistant:
-   *  - Microphone button (SpeechRecognition) fills the input from voice and sends it.
-   *  - Speaker button (speechSynthesis) reads the last assistant reply aloud.
-   * Both auto-disable when unsupported; speech follows the active language and
-   * stops cleanly on language switch / panel close.
-   * @returns {void}
-   */
-  function setupVoice() {
-    const micBtn = $('#ai-voice-btn');
-    const speakBtn = $('#ai-speak-btn');
-    if (!micBtn && !speakBtn) return;
-
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const hasSR = !!SR;
-    const hasSS = 'speechSynthesis' in window;
-
-    // ---- Voice input (speech → text) ----
-    let recognition = null;
-    let listening = false;
-    let aborted = false;
-    let finalTranscript = '';
-
-    if (micBtn && hasSR) {
-      micBtn.disabled = false;
-      micBtn.addEventListener('click', () => {
-        if (listening) stopListening();
-        else startListening();
-      });
-    }
-
-    function startListening() {
-      try {
-        recognition = new SR();
-      } catch (e) { return; }
-      listening = true;
-      aborted = false;
-      finalTranscript = '';
-      micBtn.classList.add('listening');
-      micBtn.setAttribute('aria-pressed', 'true');
-      const icon = micBtn.querySelector('[data-icon]');
-      if (icon) icon.setAttribute('data-icon', 'mic-off');
-      if (window.lucide) window.lucide.createIcons({ nameAttr: 'data-lucide' });
-
-      recognition.lang = state.lang === 'ar' ? 'ar-SA' : 'en-US';
-      recognition.interimResults = true;
-      recognition.continuous = false;
-      recognition.maxAlternatives = 1;
-
-      const input = $('#ai-input');
-      recognition.onresult = (e) => {
-        let interim = '';
-        for (let i = e.resultIndex; i < e.results.length; i++) {
-          const t = e.results[i][0].transcript;
-          if (e.results[i].isFinal) finalTranscript += t;
-          else interim += t;
-        }
-        if (input) input.value = (finalTranscript + interim).trim();
-      };
-
-      recognition.onerror = () => {
-        aborted = true;
-        setMicIdle();
-      };
-
-      recognition.onend = () => {
-        setMicIdle();
-        if (aborted) return;
-        const form = $('#ai-form');
-        if (finalTranscript && input && input.value.trim() && form) {
-          form.requestSubmit();
-        }
-      };
-
-      try { recognition.start(); } catch (e) { aborted = true; setMicIdle(); }
-    }
-
-    function setMicIdle() {
-      listening = false;
-      micBtn.classList.remove('listening');
-      micBtn.setAttribute('aria-pressed', 'false');
-      const icon = micBtn.querySelector('[data-icon]');
-      if (icon) icon.setAttribute('data-icon', 'mic');
-      if (window.lucide) window.lucide.createIcons({ nameAttr: 'data-lucide' });
-    }
-
-    function stopListening() {
-      aborted = true;
-      if (recognition) { try { recognition.abort(); } catch (e) { /* ignore */ } }
-      setMicIdle();
-    }
-
-    // ---- Voice output (text → speech) ----
-    if (speakBtn) {
-      if (!hasSS) {
-        speakBtn.disabled = true;
-      } else {
-        speakBtn.addEventListener('click', () => {
-          if (window.speechSynthesis.speaking) {
-            window.speechSynthesis.cancel();
-            setSpeaking(false);
-            return;
-          }
-          const last = lastAssistantText();
-          if (!last) return;
-          speakText(last);
-        });
-      }
-    }
-
-    function stripMarkdown(s) {
-      return String(s || '')
-        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-        .replace(/(\*\*|__|`)/g, '')
-        .replace(/_([^_]+)_/g, '$1')
-        .replace(/[#>*-]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function lastAssistantText() {
-      const msgs = $$('#ai-messages .ai-msg.assistant .ai-msg-bubble');
-      if (!msgs.length) return '';
-      return stripMarkdown(msgs[msgs.length - 1].textContent);
-    }
-
-    function speakText(text) {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = state.lang === 'ar' ? 'ar-SA' : 'en-US';
-      const langPrefix = state.lang === 'ar' ? 'ar' : 'en';
-      const voices = window.speechSynthesis.getVoices();
-      const match = voices.find((v) => (v.lang || '').toLowerCase().startsWith(langPrefix));
-      if (match) u.voice = match;
-      u.rate = 1;
-      u.pitch = 1;
-      u.onend = () => setSpeaking(false);
-      u.onerror = () => setSpeaking(false);
-      window.speechSynthesis.cancel();
-      setSpeaking(true);
-      window.speechSynthesis.speak(u);
-    }
-
-    function setSpeaking(on) {
-      if (!speakBtn) return;
-      speakBtn.classList.toggle('ai-speak-active', on);
-      speakBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      const icon = speakBtn.querySelector('[data-icon]');
-      if (icon) icon.setAttribute('data-icon', on ? 'square' : 'volume-2');
-      if (window.lucide) window.lucide.createIcons({ nameAttr: 'data-lucide' });
-    }
-
-    if (hasSS) {
-      if (window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = () => { /* voices load lazily */ };
-      }
-      if (typeof window.speechSynthesis.getVoices === 'function') window.speechSynthesis.getVoices();
-    }
-
-    document.addEventListener('langchange', () => {
-      if (listening) stopListening();
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-      setSpeaking(false);
-    });
-  }
-
   // ============== Lightweight Accessibility Audit ==============
 
   /**
@@ -4674,406 +2976,6 @@
     }
   }
 
-  // ============== Interactive Project Scope Estimator ==============
-
-  function setupProjectPlanner() {
-    const planner = document.getElementById('project-planner');
-    if (!planner) return;
-
-    let selectedType = 'webapp';
-    const selectedCaps = new Set(['bilingual', 'dashboard']);
-    let selectedPace = 'standard';
-
-    const TYPE_DATA = {
-      webapp: {
-        en: { time: '3–4 Weeks', stack: 'React · Tailwind CSS · Node / Supabase · PostgreSQL' },
-        ar: { time: '3–4 أسابيع', stack: 'React · Tailwind CSS · Node / Supabase · PostgreSQL' }
-      },
-      ai: {
-        en: { time: '2–3 Weeks', stack: 'Python / FastAPI · Gemini/Claude API · Vector DB · Edge Functions' },
-        ar: { time: '2–3 أسابيع', stack: 'Python / FastAPI · Gemini/Claude API · Vector DB · Edge Functions' }
-      },
-      landing: {
-        en: { time: '1–2 Weeks', stack: 'Semantic HTML5 / React · CSS3 Design Tokens · High-Conversion SEO' },
-        ar: { time: '1–2 أسبوع', stack: 'Semantic HTML5 / React · CSS3 Design Tokens · High-Conversion SEO' }
-      },
-      api: {
-        en: { time: '2–3 Weeks', stack: 'PostgreSQL · Node/Express · JWT/RBAC Auth · OpenAPI Specs' },
-        ar: { time: '2–3 أسابيع', stack: 'PostgreSQL · Node/Express · JWT/RBAC Auth · OpenAPI Specs' }
-      }
-    };
-
-    const timeEl = document.getElementById('planner-est-time');
-    const stackEl = document.getElementById('planner-est-stack');
-
-    function update() {
-      const lang = state.lang === 'ar' ? 'ar' : 'en';
-      const typeInfo = TYPE_DATA[selectedType] ? TYPE_DATA[selectedType][lang] : TYPE_DATA.webapp[lang];
-
-      let timeText = typeInfo.time;
-      if (selectedPace === 'fast') {
-        timeText = lang === 'ar' ? '1–2 أسبوع (مكثف)' : '1–2 Weeks (Sprint MVP)';
-      } else if (selectedPace === 'flexible') {
-        timeText = lang === 'ar' ? '4–6 أسابيع (مراحل)' : '4–6 Weeks (Phased)';
-      }
-
-      if (timeEl) timeEl.textContent = timeText;
-      if (stackEl) stackEl.textContent = typeInfo.stack;
-    }
-
-    // Type selection
-    const typeButtons = planner.querySelectorAll('#planner-types .planner-chip');
-    typeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        typeButtons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-checked', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-checked', 'true');
-        selectedType = btn.dataset.type || 'webapp';
-        update();
-      });
-    });
-
-    // Requirements toggles
-    const capButtons = planner.querySelectorAll('#planner-caps .planner-chip');
-    capButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cap = btn.dataset.cap;
-        if (selectedCaps.has(cap)) {
-          selectedCaps.delete(cap);
-          btn.classList.remove('active');
-          btn.setAttribute('aria-pressed', 'false');
-        } else {
-          selectedCaps.add(cap);
-          btn.classList.add('active');
-          btn.setAttribute('aria-pressed', 'true');
-        }
-        update();
-      });
-    });
-
-    // Pace selection
-    const paceButtons = planner.querySelectorAll('#planner-pace .planner-chip');
-    paceButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        paceButtons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-checked', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-checked', 'true');
-        selectedPace = btn.dataset.pace || 'standard';
-        update();
-      });
-    });
-
-    // Proceed button
-    const proceedBtn = document.getElementById('planner-proceed-btn');
-    if (proceedBtn) {
-      proceedBtn.addEventListener('click', () => {
-        const lang = state.lang === 'ar' ? 'ar' : 'en';
-        const activeTypeBtn = planner.querySelector('#planner-types .planner-chip.active');
-        const activePaceBtn = planner.querySelector('#planner-pace .planner-chip.active');
-        const typeLabel = activeTypeBtn ? activeTypeBtn.querySelector('span')?.textContent.trim() : selectedType;
-        const paceLabel = activePaceBtn ? activePaceBtn.querySelector('span')?.textContent.trim() : selectedPace;
-        const capsList = Array.from(planner.querySelectorAll('#planner-caps .planner-chip.active'))
-          .map((b) => b.querySelector('span')?.textContent.trim())
-          .filter(Boolean)
-          .join(', ');
-
-        const estTime = timeEl ? timeEl.textContent : '';
-        const estStack = stackEl ? stackEl.textContent : '';
-
-        const msg = lang === 'ar'
-          ? `مرحباً عبدالله، أود مناقشة مشروع محدد النطاق:\n- نوع المشروع: ${typeLabel}\n- المتطلبات: ${capsList || 'حسب التوصية'}\n- الجدول المستهدف: ${paceLabel}\n- المدة التقديرية: ${estTime}\n- الحزمة المقترحة: ${estStack}\n\nدعنا نحدد الخطوة التالية!`
-          : `Hi Abdullah, I'd like to discuss a project with this estimated scope:\n- Project Type: ${typeLabel}\n- Requirements: ${capsList || 'Standard'}\n- Target Pace: ${paceLabel}\n- Est. Timeline: ${estTime}\n- Recommended Stack: ${estStack}\n\nLet's discuss next steps!`;
-
-        const contactMsgInput = document.getElementById('message') || document.querySelector('textarea[name="message"]');
-        const contactSubjectInput = document.getElementById('subject') || document.querySelector('input[name="subject"]');
-        if (contactMsgInput) {
-          contactMsgInput.value = msg;
-        }
-        if (contactSubjectInput && !contactSubjectInput.value.trim()) {
-          contactSubjectInput.value = lang === 'ar' ? `مشروع جديد: ${typeLabel}` : `Project Inquiry: ${typeLabel}`;
-        }
-
-        // Smooth scroll to contact
-        const contactSection = document.getElementById('contact');
-        if (contactSection) {
-          contactSection.scrollIntoView({ behavior: 'smooth' });
-          if (contactMsgInput) {
-            setTimeout(() => contactMsgInput.focus(), 600);
-          }
-        }
-
-        if (window.PFTrack) {
-          try { window.PFTrack('planner_proceed', selectedType); } catch (e) {}
-        }
-      });
-    }
-
-    // Reset button
-    const resetBtn = document.getElementById('planner-reset-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        typeButtons[0]?.click();
-        paceButtons[0]?.click();
-        capButtons.forEach((b, i) => {
-          if (i < 2 && !b.classList.contains('active')) b.click();
-          if (i >= 2 && b.classList.contains('active')) b.click();
-        });
-        update();
-      });
-    }
-
-    document.addEventListener('langchange', update);
-    update();
-  }
-
-  // ============== Client FAQ Accordion ==============
-
-  function setupFAQAccordion() {
-    const faqList = document.getElementById('freelance-faq-list');
-    if (!faqList) return;
-
-    faqList.addEventListener('click', (e) => {
-      const btn = e.target.closest('.faq-question');
-      if (!btn) return;
-      const item = btn.closest('.faq-item');
-      if (!item) return;
-
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      const answer = item.querySelector('.faq-answer');
-
-      btn.setAttribute('aria-expanded', String(!expanded));
-      item.classList.toggle('open', !expanded);
-      if (answer) {
-        answer.hidden = expanded;
-      }
-    });
-  }
-
-  // ============== Developer Micro-Terminal (>_) ==============
-
-  function setupDeveloperTerminal() {
-    const modal = document.getElementById('terminal-modal');
-    if (!modal) return;
-
-    const output = document.getElementById('terminal-output');
-    const form = document.getElementById('terminal-form');
-    const input = document.getElementById('terminal-input');
-    const openBtn = document.getElementById('terminal-open-btn');
-    let lastFocused = null;
-    let removeTrap = null;
-    const history = [];
-    let histIdx = -1;
-
-    function openTerminal() {
-      lastFocused = document.activeElement;
-      modal.hidden = false;
-      document.body.classList.add('no-scroll');
-      removeTrap = trapFocus(modal);
-      setTimeout(() => {
-        if (input) input.focus();
-      }, 50);
-      if (window.PFTrack) {
-        try { window.PFTrack('terminal_open', 'user'); } catch (e) {}
-      }
-    }
-
-    function closeTerminal() {
-      modal.hidden = true;
-      document.body.classList.remove('no-scroll');
-      if (removeTrap) { removeTrap(); removeTrap = null; }
-      if (lastFocused && lastFocused.focus) lastFocused.focus();
-    }
-
-    if (openBtn) openBtn.addEventListener('click', openTerminal);
-
-    const brandPrompt = document.querySelector('.brand-prompt');
-    if (brandPrompt) {
-      brandPrompt.style.cursor = 'pointer';
-      brandPrompt.setAttribute('title', 'Developer Terminal (>_)');
-      brandPrompt.addEventListener('click', (e) => {
-        e.preventDefault();
-        openTerminal();
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          e.preventDefault();
-          if (modal.hidden) openTerminal(); else closeTerminal();
-        }
-      } else if (e.key === 'Escape' && !modal.hidden) {
-        closeTerminal();
-      }
-    });
-
-    modal.addEventListener('click', (e) => {
-      if (e.target.closest('[data-terminal-close]')) closeTerminal();
-    });
-
-    function print(text, type = 'output') {
-      if (!output) return;
-      const line = document.createElement('div');
-      line.className = `term-line ${type}`;
-      line.innerHTML = text;
-      output.appendChild(line);
-      output.scrollTop = output.scrollHeight;
-    }
-
-    const COMMANDS = {
-      help: () => {
-        return `Available commands:\n` +
-          `  <span class="term-cmd">whoami</span>       - About Abdullah AL-Ghoul\n` +
-          `  <span class="term-cmd">skills</span>       - Top tech stack & proficiency\n` +
-          `  <span class="term-cmd">projects</span>     - Key featured systems & links\n` +
-          `  <span class="term-cmd">philosophy</span>   - Core engineering principles\n` +
-          `  <span class="term-cmd">contact</span>      - Reach out directly (Email, WhatsApp, LinkedIn)\n` +
-          `  <span class="term-cmd">cv</span>           - Download Abdullah's resume / CV\n` +
-          `  <span class="term-cmd">theme &lt;name&gt;</span>  - Switch theme (dark, gold, light, cyberpunk)\n` +
-          `  <span class="term-cmd">lang &lt;ar|en&gt;</span>   - Switch language\n` +
-          `  <span class="term-cmd">clear</span>        - Clear terminal screen\n` +
-          `  <span class="term-cmd">exit</span>         - Close terminal`;
-      },
-      whoami: () => {
-        return `<span class="term-accent">Abdullah AL-Ghoul</span>\n` +
-          `Full-Stack Web Application Developer & CS Student at Al-Azhar University, Gaza.\n` +
-          `Specializes in responsive web apps, clean APIs, and practical AI integrations.\n` +
-          `Status: <span style="color:#22c55e">Open to opportunities</span>`;
-      },
-      skills: () => {
-        return `<span class="term-accent">Core Technologies:</span>\n` +
-          `  • Programming : Java, JavaScript (ES6+), HTML5, CSS3, C, Python\n` +
-          `  • Web & UI    : React, Tailwind CSS, Responsive Design, RTL, PWA\n` +
-          `  • Backend/DB  : Node.js, Express, PostgreSQL, Supabase, Firebase\n` +
-          `  • Networking  : TCP/IP, VLAN, DHCP/NAT, Cisco Packet Tracer\n` +
-          `  • Practices   : Automated Testing, WCAG AA A11y, Git/GitHub, Clean Arch`;
-      },
-      projects: () => {
-        return `<span class="term-accent">Featured Projects:</span>\n` +
-          `  1. <a href="https://nexora-luxury.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">NEXORA</a> — Next.js 16 + React 19 + Stripe + Prisma Luxury Commerce\n` +
-          `  2. <a href="https://al-azher-it-hub.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">AL-Azher IT Hub</a> — React + Tailwind + Firebase (Lighthouse 98)\n` +
-          `  3. <a href="https://abdullah-portfolio26.vercel.app/" target="_blank" style="color:#38bdf8;text-decoration:underline">Portfolio v2.0</a> — Vanilla Web Architecture (100/100 CWV)\n` +
-          `  4. Enterprise Network Design — 5 Segments, VLAN & Router-on-a-Stick\n` +
-          `  5. Smart University Virtual Lab — Cloud VDI proposal over RDP/VPN`;
-      },
-      philosophy: () => {
-        return `<span class="term-accent">Engineering Philosophy:</span>\n` +
-          `  1. Simplicity over Complexity: minimal moving parts, maintainability first.\n` +
-          `  2. Performance by Default: sub-second TTFB, 95+ Lighthouse.\n` +
-          `  3. Clean Contracts & Security: strict schemas, defensive validation.\n` +
-          `  4. Zero Technical Debt: modular boundaries, continuous test gates.`;
-      },
-      principles: () => COMMANDS.philosophy(),
-      contact: () => {
-        return `<span class="term-accent">Direct Contact:</span>\n` +
-          `  • Email    : <a href="mailto:abdallhalghoul200@gmail.com" style="color:#38bdf8">abdallhalghoul200@gmail.com</a>\n` +
-          `  • WhatsApp : <a href="https://wa.me/970592127061" target="_blank" style="color:#22c55e">+970 59-212-7061</a>\n` +
-          `  • LinkedIn : <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" style="color:#38bdf8">linkedin.com/in/abdullah-al-ghoul</a>\n` +
-          `  • Location : Gaza, Palestine`;
-      },
-      cv: () => {
-        const link = document.createElement('a');
-        link.href = '/api/cv-download';
-        link.download = 'Abdullah_ALGhoul_CV.pdf';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        return `<span style="color:#22c55e">✓ CV download initiated: Abdullah_ALGhoul_CV.pdf</span>`;
-      },
-      theme: (arg) => {
-        const t = (arg || '').trim().toLowerCase();
-        if (['dark', 'gold', 'light', 'cyberpunk', 'forest', 'sunset'].includes(t)) {
-          applyTheme(t);
-          return `<span style="color:#22c55e">✓ Theme set to '${t}'</span>`;
-        }
-        return `Usage: theme &lt;dark | gold | light | cyberpunk | forest | sunset&gt;`;
-      },
-      lang: (arg) => {
-        const l = (arg || '').trim().toLowerCase();
-        if (['ar', 'en'].includes(l)) {
-          applyLang(l);
-          return `<span style="color:#22c55e">✓ Language switched to '${l}'</span>`;
-        }
-        return `Usage: lang &lt;ar | en&gt;`;
-      },
-      clear: () => {
-        if (output) output.innerHTML = '';
-        return '';
-      },
-      sudo: () => `Permission denied: Guest user already has root read privileges on this portfolio :)`,
-      exit: () => {
-        closeTerminal();
-        return '';
-      }
-    };
-
-    function execCommand(raw) {
-      const trimmed = (raw || '').trim();
-      if (!trimmed) return;
-      history.push(trimmed);
-      histIdx = history.length;
-
-      print(`&gt; <span class="term-prompt">${trimmed}</span>`, 'user-cmd');
-
-      const parts = trimmed.split(/\s+/);
-      const cmd = parts[0].toLowerCase();
-      const arg = parts.slice(1).join(' ');
-
-      if (cmd in COMMANDS) {
-        const res = COMMANDS[cmd](arg);
-        if (res) print(res, 'output');
-      } else {
-        print(`Command not found: <span style="color:#ef4444">${trimmed}</span>. Type <span class="term-cmd">help</span> for valid commands.`, 'output');
-      }
-    }
-
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!input) return;
-        const val = input.value;
-        input.value = '';
-        execCommand(val);
-      });
-    }
-
-    if (input) {
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowUp') {
-          if (histIdx > 0) {
-            histIdx--;
-            input.value = history[histIdx] || '';
-          }
-          e.preventDefault();
-        } else if (e.key === 'ArrowDown') {
-          if (histIdx < history.length - 1) {
-            histIdx++;
-            input.value = history[histIdx] || '';
-          } else {
-            histIdx = history.length;
-            input.value = '';
-          }
-          e.preventDefault();
-        }
-      });
-    }
-
-    const chips = modal.querySelectorAll('[data-term-quick]');
-    chips.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cmd = btn.dataset.termQuick;
-        if (cmd) execCommand(cmd);
-      });
-    });
-  }
-
   // ============== Recruiter Snapshot Mode ==============
 
   function setupRecruiterMode() {
@@ -5134,33 +3036,19 @@
     setupNavScroll();
     setupScrollProgress();
     setupTyped();
-    setupHeroCursorGlow();
     setupScrollReveal();
+    setupHeroParallax();
     setupBackToTop();
     setupKeyboardShortcuts();
     setupCertModal();
-    setupCertFilters();
-    setupProjectFilters();
     setupRecruiterMode();
     setupTestimonialModal();
-    setupCursor();
-    setupSectionTransitions();
-    setupCursorThemes();
-    setupCounters();
-    setupMagneticButtons();
-    setupAssistant();
-    setupParallaxCovers();
     setupRadarChart();
     setupTimelineModals();
     setupProjectModals();
-    setupProjectPlanner();
     setupSpotlightHover();
     setupEmailCopy();
-    setupFAQAccordion();
-    setupDeveloperTerminal();
     setupNavDots();
-    setupPreloader();
-    setupVoice();
     setupA11yAudit();
 
     // Form submit handler
@@ -5201,3 +3089,5 @@
     init();
   }
 })();
+// Reference-inspired navigation: hidden at top, visible after scrolling.
+(function portfolioReferenceHeader(){const h=document.getElementById('navbar');if(!h)return;const update=()=>h.classList.toggle('visible',window.scrollY>100);window.addEventListener('scroll',update,{passive:true});update();})();

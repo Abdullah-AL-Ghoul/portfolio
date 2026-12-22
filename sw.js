@@ -5,7 +5,7 @@
    for navigations (fresh HTML wins when online).
    ============================================ */
 
-const CACHE = 'abdullah-portfolio-v21';
+const CACHE = 'abdullah-portfolio-v24';
 const MAX_CACHE_ITEMS = 60;
 
 // Core shell — cached at install time for offline first paint.
@@ -34,7 +34,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith('abdullah-portfolio-') && key !== CACHE).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );

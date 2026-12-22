@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="gold" dir="ltr">
+<html lang="en" data-theme="dark" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,17 +16,17 @@
       } catch (e) {}
       try {
         var savedTheme = localStorage.getItem('theme');
-        var theme = savedTheme || 'gold';
-        var colors = { gold: '#101318', dark: '#08090a', light: '#f4f5f9', cyberpunk: '#0a0014', forest: '#0b1410', sunset: '#160c08' };
-        document.documentElement.setAttribute('data-theme', colors[theme] ? theme : 'gold');
+        var theme = savedTheme || 'dark';
+        var colors = { dark: '#08090a', light: '#f4f5f9' };
+        document.documentElement.setAttribute('data-theme', colors[theme] ? theme : 'dark');
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', colors[theme] || '#101318');
       } catch (e) {}
     })();
   </script>
 
-  <title>Abdullah AL-Ghoul · Full-Stack Web Application Developer</title>
-  <meta name="description" content="Portfolio of Abdullah AL-Ghoul — full-stack web application developer at Al-Azhar University building web apps, APIs, and practical AI integrations." />
+  <title>Abdullah AL-Ghoul · Full-Stack Developer &amp; Computer Science Student</title>
+  <meta name="description" content="Portfolio of Abdullah AL-Ghoul, Computer Science student at Al-Azhar University, focused on front-end engineering, full-stack development, and practical AI integrations." />
   <meta name="author" content="Abdullah AL-Ghoul" />
   <meta name="keywords" content="Abdullah Al-Ghoul, Computer Science, Portfolio, Software Engineering, Networking, Gaza, Palestine" />
   <link rel="alternate" hreflang="en" href="https://abdullah-portfolio26.vercel.app/" />
@@ -39,8 +39,8 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Abdullah Ayman AL-Ghoul" />
-  <meta property="og:title" content="Abdullah Ayman AL-Ghoul · Portfolio" />
-  <meta property="og:description" content="Full-Stack Web Application Developer · Software · AI integrations" />
+  <meta property="og:title" content="Abdullah Ayman AL-Ghoul · Full-Stack Developer &amp; Computer Science Student" />
+  <meta property="og:description" content="Computer Science student at Al-Azhar University · Frontend Engineering · Full-Stack Development · AI Engineering" />
   <meta property="og:url" content="https://abdullah-portfolio26.vercel.app/" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ar_PS" />
@@ -48,11 +48,11 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Abdullah Ayman AL-Ghoul — Full-Stack Web Application Developer" />
+  <meta property="og:image:alt" content="Abdullah Ayman AL-Ghoul — Full-Stack Developer &amp; Computer Science Student" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Abdullah Ayman AL-Ghoul" />
-  <meta name="twitter:description" content="Full-Stack Web Application Developer · Software · AI integrations" />
+  <meta name="twitter:description" content="Computer Science student at Al-Azhar University · Frontend Engineering · Full-Stack Development · AI Engineering" />
   <meta name="twitter:image" content="https://abdullah-portfolio26.vercel.app/assets/og-cover.jpg" />
 
   <script type="application/ld+json">
@@ -60,8 +60,8 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Abdullah Ayman AL-Ghoul",
-    "jobTitle": "Full-Stack Web Application Developer",
-    "description": "Full-stack web application developer building responsive bilingual web apps, dependable serverless APIs, and practical AI integrations. Computer Science student at Al-Azhar University.",
+    "jobTitle": "Full-Stack Developer",
+    "description": "Computer Science student at Al-Azhar University focused on front-end engineering, full-stack development, and practical AI integrations.",
     "url": "https://abdullah-portfolio26.vercel.app/",
     "email": "abdallhalghoul200@gmail.com",
     "image": "https://abdullah-portfolio26.vercel.app/assets/profile-600.jpg",
@@ -70,7 +70,7 @@
       "addressLocality": "Gaza",
       "addressCountry": "PS"
     },
-    "alumniOf": {
+    "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Al-Azhar University"
     },
@@ -110,32 +110,6 @@
     "sameAs": [
       "https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/",
       "https://github.com/Abdullah-AL-Ghoul"
-    ],
-    "makesOffer": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Full-Stack Web Applications",
-          "description": "End-to-end web products: responsive bilingual interfaces, managed data storage, and serverless APIs."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Business Dashboards & Admin Panels",
-          "description": "Management systems for real operations — tasks, teams, catalog and lending workflows — on clear object-oriented models."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "AI-Powered Web Applications",
-          "description": "Practical AI applied to web workflows — automation, smart scheduling, and prompt-engineering-driven development."
-        }
-      }
     ]
   }
   </script>
@@ -145,16 +119,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="assets/profile-600.jpg" fetchpriority="high" />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500..700&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500..700&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500..700&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  </noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript></noscript>
 
   <link rel="stylesheet" href="styles.css" />
   <noscript>
     <style>
-      .preloader { display: none !important; }
       .hero-text > *, .hero-visual, .hero-visual .floating-card,
       .reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale {
         opacity: 1 !important; transform: none !important; animation: none !important;
@@ -227,7 +198,7 @@
   <symbol id="i-send-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
-  <symbol id="i-sunset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></symbol>
+
   <symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
   <symbol id="i-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
   <symbol id="i-tree-pine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></symbol>
@@ -241,256 +212,103 @@
   <symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
   <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
 </svg>
-  <!-- Preloader -->
-  <div class="preloader" id="preloader" aria-live="polite" aria-label="Loading">
-    <div class="preloader-inner">
-      <div class="preloader-logo">
-        <span class="preloader-prompt">&gt;_</span>
-        <span class="preloader-name" data-i18n="brand">Abdullah</span>
-      </div>
-      <div class="preloader-bar">
-        <div class="preloader-fill"></div>
-      </div>
-      <div class="preloader-status" data-i18n="preloader.loading">Loading portfolio…</div>
-    </div>
-  </div>
-
-  <!-- Custom Cursor -->
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="navbar" id="navbar">
+  <header class="navbar main-header" id="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand" aria-label="Home">
-        <span class="brand-prompt">&gt;_</span>
-        <span class="brand-name" data-i18n="brand">Abdullah</span>
+      <a href="#home" class="brand logo" aria-label="Home">
+        <span class="brand-prompt">&gt;_</span><span class="brand-name" data-i18n="brand">Abdullah</span>
       </a>
-
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="nav-links main-nav" aria-label="Primary">
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
         <a href="#projects" data-i18n="nav.projects">Projects</a>
-        <a href="#freelance" data-i18n="nav.process">Process &amp; Planner</a>
-        <a href="#services" data-i18n="nav.services" id="nav-services" hidden>Services</a>
         <a href="#certs" data-i18n="nav.certs">Certifications</a>
         <a href="#experience" data-i18n="nav.exp">Experience</a>
+        <a href="#feedback" data-i18n="nav.feedback">Recommendations</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
-
       <div class="nav-actions">
-        <button class="icon-btn recruiter-nav-btn" id="nav-recruiter-btn" aria-pressed="false" aria-label="Toggle Recruiter View" title="Recruiter View" data-i18n-aria="nav.recruiter" data-i18n-title="nav.recruiter">
-          <i data-lucide="briefcase"></i>
-        </button>
-        <button class="icon-btn terminal-nav-btn" id="terminal-open-btn" aria-label="Open developer terminal" title="Developer Terminal (>_)" data-i18n-aria="nav.terminal" data-i18n-title="nav.terminal">
-          <span class="terminal-nav-sym" aria-hidden="true">&gt;_</span>
-        </button>
+        <a class="resume-button" href="/api/cv-download" data-i18n="nav.resume">Resume</a>
         <button class="icon-btn" id="lang-toggle" aria-label="Switch language" title="Switch language" aria-pressed="false" data-i18n-aria="nav.lang" data-i18n-title="nav.lang">
-          <i data-lucide="languages"></i>
-          <span id="lang-label">AR</span>
+          <i data-lucide="languages"></i><span id="lang-label">AR</span>
         </button>
         <div class="theme-picker" id="theme-picker">
           <button class="icon-btn" id="theme-toggle" aria-label="Change theme" aria-haspopup="menu" aria-expanded="false" title="Change theme">
-            <i data-lucide="moon"></i>
+            <span class="theme-icon theme-icon-dark" data-theme-icon="dark" aria-hidden="true"><i data-lucide="moon"></i></span>
+            <span class="theme-icon theme-icon-light" data-theme-icon="light" aria-hidden="true"><i data-lucide="sun"></i></span>
           </button>
+          
           <div class="theme-menu" id="theme-menu" role="menu" hidden>
             <div class="theme-menu-label" data-i18n="theme.label">Theme</div>
             <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false">
-              <span class="theme-dot" style="--swatch:#0b0b16"></span><span data-i18n="theme.dark">Dark</span>
-            </button>
-            <button type="button" role="menuitemradio" data-theme-choice="gold" aria-checked="false">
-              <span class="theme-dot" style="--swatch:#C9A961"></span><span data-i18n="theme.gold">Gold</span>
+              <span class="theme-dot" style="--swatch:#121212"></span><span data-i18n="theme.dark">Dark</span>
             </button>
             <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false">
-              <span class="theme-dot" style="--swatch:#f0f0f8"></span><span data-i18n="theme.light">Light</span>
-            </button>
-            <button type="button" role="menuitemradio" data-theme-choice="cyberpunk" aria-checked="false">
-              <span class="theme-dot" style="--swatch:#ff00aa"></span><span data-i18n="theme.cyberpunk">Cyberpunk</span>
-            </button>
-            <button type="button" role="menuitemradio" data-theme-choice="forest" aria-checked="false">
-              <span class="theme-dot" style="--swatch:#7dcea0"></span><span data-i18n="theme.forest">Forest</span>
-            </button>
-            <button type="button" role="menuitemradio" data-theme-choice="sunset" aria-checked="false">
-              <span class="theme-dot" style="--swatch:#ff8c42"></span><span data-i18n="theme.sunset">Sunset</span>
+              <span class="theme-dot" style="--swatch:#f5f5f5"></span><span data-i18n="theme.light">Light</span>
             </button>
           </div>
         </div>
-        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
-          <i data-lucide="menu"></i>
-        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" id="home">
-      <!-- Animated Background Blobs -->
-      <div class="hero-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="blob blob-cursor" id="hero-cursor-glow" aria-hidden="true"></div>
+  <main id="main" tabindex="-1">
+    <section id="home" class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-background" aria-hidden="true">
+        <span class="shape shape-1"></span>
+        <span class="shape shape-2"></span>
+        <span class="shape shape-3"></span>
       </div>
-
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <span class="status-pill">
-            <span class="dot"></span>
-            <span data-i18n="hero.status">Open to opportunities</span>
-          </span>
-
-          <h1 class="hero-title">
-            <span class="hero-greet" data-i18n="hero.greet">Hi, I'm</span>
-            <span class="accent">Abdullah AL-Ghoul</span>
-            <span class="hero-subtitle">
-              <span data-i18n="hero.role">Full-Stack Web Application Developer</span>
-            </span>
-          </h1>
-
-          <p class="hero-desc" data-i18n="hero.desc">
-            I build web applications end to end — responsive bilingual front ends, dependable APIs, and AI features that do real work.
-          </p>
-
-          <p class="hero-ai">
-            <i data-lucide="sparkles"></i>
-            <span data-i18n="hero.ai">AI integrations are part of the stack — from chat assistants to workflow automation.</span>
-          </p>
-
-          <div class="hero-meta">
-            <span><i data-lucide="map-pin"></i> <span data-i18n="hero.loc">Gaza, Palestine</span></span>
-            <span><i data-lucide="graduation-cap"></i> <span data-i18n="hero.uni">Al-Azhar University</span></span>
-            <button type="button" class="btn-copy-email" id="hero-copy-email" aria-label="Copy email address" title="Click to copy email">
-              <i data-lucide="mail"></i>
-              <span>abdallhalghoul200@gmail.com</span>
-              <i data-lucide="copy" class="copy-icon"></i>
-            </button>
-          </div>
-
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">
-              <i data-lucide="folder-git-2"></i>
-              <span data-i18n="hero.cta1">See my work</span>
-            </a>
-            <a class="btn btn-ghost" href="#contact">
-              <i data-lucide="send"></i>
-              <span data-i18n="hero.cta2">Contact</span>
-            </a>
-            <a class="btn btn-outline" href="/api/cv-download" download>
-              <i data-lucide="download"></i>
-              <span data-i18n="hero.cta3">Download CV</span>
-            </a>
-            <button type="button" class="btn btn-recruiter" id="recruiter-mode-btn" aria-pressed="false" title="Recruiter Highlights View">
-              <i data-lucide="briefcase"></i>
-              <span data-i18n="hero.recruiter_mode">Recruiter View</span>
-            </button>
-          </div>
-
-          <div class="hero-socials">
-            <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            </a>
-            <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="avatar-wrap">
-            <div class="avatar-ring"></div>
-            <img src="assets/profile-600.jpg" alt="Abdullah AL-Ghoul" class="avatar" width="296" height="296" loading="eager" decoding="async" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="avatar-fallback" style="display:none;">
-              <span>&gt;_</span>
+      <div class="container hero-container">
+        <div class="profile-card-container animate-on-scroll">
+          <div class="profile-card glass-card">
+            <div class="profile-header">
+              <div class="avatar-wrapper">
+                <img src="assets/profile-600.jpg" alt="Abdullah AL-Ghoul" class="avatar" width="88" height="88" fetchpriority="high">
+                <span class="status-indicator online" aria-label="Available"></span>
+              </div>
+              <div class="profile-info">
+                <h2>Abdullah AL-Ghoul</h2>
+                <p class="job-title" data-i18n="profile.role">Full-Stack Developer</p>
+              </div>
+            </div>
+            <div class="profile-details">
+              <p><i data-lucide="map-pin" aria-hidden="true"></i><span data-i18n="hero.loc">Gaza, Palestine</span></p>
+              <p><i data-lucide="graduation-cap" aria-hidden="true"></i><span data-i18n="profile.education">B.Sc. Computer Science · Al-Azhar University · Expected 2028</span></p>
+              <p><i data-lucide="code-2" aria-hidden="true"></i><span data-i18n="profile.focus">Web Engineering &amp; AI Integrations</span></p>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="scroll-hint" aria-hidden="true">
-        <i data-lucide="chevron-down"></i>
+        <div class="hero-text-content">
+          <div class="welcome-badge animate-on-scroll" data-i18n="hero.greet">Welcome to my Portfolio</div>
+          <h1 id="hero-title" class="animate-on-scroll">
+            <span data-i18n="hero.title">I build full-stack</span><br>
+            <span class="gradient-text" data-i18n="hero.role">web applications</span>
+          </h1>
+          <p class="animate-on-scroll" data-i18n="hero.desc">I build practical web applications, responsive interfaces, and reliable integrations — combining thoughtful frontend experiences with dependable application services and AI capabilities where they add real value.</p>
+          <div class="hero-buttons animate-on-scroll">
+            <a href="#projects" class="btn btn-primary"><span data-i18n="hero.cta1">View my projects</span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="hero.cta2">Get in touch</a>
+          </div>
+          <div class="social-links animate-on-scroll" aria-label="Social links">
+            <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
       </div>
+      <div class="scroll-down-indicator" aria-hidden="true"></div>
     </section>
 
-    <!-- Tech stack (contemporary infinite marquee ribbon) -->
-    <div class="techstack techstack-marquee" aria-label="Tech stack" role="region">
-      <div class="techstack-track">
-        <div class="techstack-group">
-          <span><i data-lucide="layers"></i> Next.js</span>
-          <span><i data-lucide="layout"></i> React</span>
-          <span><i data-lucide="code-2"></i> TypeScript</span>
-          <span><i data-lucide="file-code"></i> JavaScript</span>
-          <span><i data-lucide="database"></i> PostgreSQL</span>
-          <span><i data-lucide="palette"></i> HTML5 / CSS3</span>
-          <span><i data-lucide="flame"></i> Firebase</span>
-          <span><i data-lucide="code-2"></i> Java</span>
-          <span><i data-lucide="network"></i> TCP/IP</span>
-          <span><i data-lucide="shield"></i> VLAN</span>
-          <span><i data-lucide="server"></i> Cisco Packet Tracer</span>
-          <span><i data-lucide="git-branch"></i> Git & GitHub</span>
-          <span><i data-lucide="sparkles"></i> AI Integration</span>
-          <span><i data-lucide="smartphone"></i> PWA</span>
-        </div>
-        <div class="techstack-group" aria-hidden="true">
-          <span><i data-lucide="layers"></i> Next.js</span>
-          <span><i data-lucide="layout"></i> React</span>
-          <span><i data-lucide="code-2"></i> TypeScript</span>
-          <span><i data-lucide="file-code"></i> JavaScript</span>
-          <span><i data-lucide="database"></i> PostgreSQL</span>
-          <span><i data-lucide="palette"></i> HTML5 / CSS3</span>
-          <span><i data-lucide="flame"></i> Firebase</span>
-          <span><i data-lucide="code-2"></i> Java</span>
-          <span><i data-lucide="network"></i> TCP/IP</span>
-          <span><i data-lucide="shield"></i> VLAN</span>
-          <span><i data-lucide="server"></i> Cisco Packet Tracer</span>
-          <span><i data-lucide="git-branch"></i> Git & GitHub</span>
-          <span><i data-lucide="sparkles"></i> AI Integration</span>
-          <span><i data-lucide="smartphone"></i> PWA</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-divider" aria-hidden="true">
-      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="dividerGrad1" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="var(--bg-elev)" stop-opacity="0"/>
-            <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="var(--bg-elev)" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path fill="url(#dividerGrad1)" d="M0,40 C240,70 480,10 720,35 C960,55 1200,15 1440,40 L1440,70 L0,70 Z"/>
-      </svg>
-    </div>
-
-    <section class="stats">
-      <div class="container stats-grid">
-        <div class="stat reveal-up">
-          <div class="stat-icon"><i data-lucide="badge-check"></i></div>
-          <div class="stat-num">11+</div>
-          <div class="stat-label" data-i18n="stats.certs">Certifications</div>
-        </div>
-        <div class="stat reveal-up">
-          <div class="stat-icon"><i data-lucide="book-open"></i></div>
-          <div class="stat-num">3+</div>
-          <div class="stat-label" data-i18n="stats.years">Years Learning</div>
-        </div>
-        <div class="stat reveal-up">
-          <div class="stat-icon"><i data-lucide="folder-git-2"></i></div>
-          <div class="stat-num">8</div>
-          <div class="stat-label" data-i18n="stats.projects">Projects</div>
-        </div>
-        <div class="stat reveal-up">
-          <div class="stat-icon"><i data-lucide="message-square-quote"></i></div>
-          <div class="stat-num">3</div>
-          <div class="stat-label" data-i18n="stats.recs">Recommendation Letters</div>
-        </div>
-      </div>
-    </section>
+    
 
     <div class="section-divider" aria-hidden="true">
       <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
@@ -505,231 +323,133 @@
       </svg>
     </div>
 
-    <section class="section" id="about">
+    <section class="content-section" id="about">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="01" data-i18n="about.eyebrow">// About</span>
-          <h2 class="section-title" data-i18n="about.title">Who am I?</h2>
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge" data-i18n="about.eyebrow">My personal story</span>
+          <h2 class="section-title" data-i18n="about.title">A little about me</h2>
+          <div class="title-underline" aria-hidden="true"></div>
         </div>
 
         <div class="about-grid">
-          <div class="about-text reveal-left">
-            <p data-i18n="about.p1">
-              I'm Abdullah Al-Ghoul, a Computer Science student who believes technology is one of the most powerful tools for solving real-world problems. I enjoy learning, experimenting, and building practical solutions that combine logic, creativity, and innovation.
-            </p>
-            <p data-i18n="about.p2">
-              My interests span software engineering, networking, cybersecurity, and artificial intelligence. I constantly seek opportunities to improve my skills, explore new concepts, and contribute to meaningful technical projects.
-            </p>
-            <p data-i18n="about.p3">
-              My long-term goal is to become a highly skilled Software Engineer with strong foundations in networking, cybersecurity, and modern software development practices.
-            </p>
-
-            <div class="strengths reveal-up">
-              <span class="chip"><i data-lucide="brain"></i> <span data-i18n="about.s1">Problem Solving</span></span>
-              <span class="chip"><i data-lucide="users"></i> <span data-i18n="about.s2">Teamwork</span></span>
-              <span class="chip"><i data-lucide="message-circle"></i> <span data-i18n="about.s3">Communication</span></span>
-              <span class="chip"><i data-lucide="book-open"></i> <span data-i18n="about.s4">Self-Learning</span></span>
-              <span class="chip"><i data-lucide="lightbulb"></i> <span data-i18n="about.s5">Critical Thinking</span></span>
-              <span class="chip"><i data-lucide="mic"></i> <span data-i18n="about.s6">Public Speaking</span></span>
+          <div class="about-image-wrapper animate-on-scroll">
+            <img src="assets/profile-600.jpg" alt="Abdullah AL-Ghoul" width="600" height="700" loading="lazy" decoding="async">
+            <div class="status-tag">
+              <span class="green-dot" aria-hidden="true"></span>
+              <span data-i18n="about.availability">Available for professional opportunities</span>
             </div>
           </div>
 
-          <aside class="about-card reveal-right">
-            <div class="info-row">
-              <i data-lucide="graduation-cap"></i>
-              <div>
-                <div class="info-label" data-i18n="about.edu">Education</div>
-                <div class="info-value" data-i18n="about.school">B.Sc. Computer Science · Al-Azhar University</div>
-                <div class="info-sub" data-i18n="about.year">2023 – 2027/2028 (expected)</div>
+          <div class="about-text-content animate-on-scroll">
+            <p data-i18n="about.p1">I'm a Computer Science student at Al-Azhar University, focused on building thoughtful web experiences. I enjoy turning ideas into practical products, learning how software systems fit together, and solving real technical problems.</p>
+            <p data-i18n="about.p2">I'm strengthening my front-end foundations while exploring AI engineering in parallel. My next step is expanding into backend development and full-stack systems, with an emphasis on usability, clear architecture, and reliable integrations.</p>
+
+            <div class="info-box-wrapper glass-card">
+              <div class="info-box">
+                <div>
+                  <span class="info-label" data-i18n="about.edu">Education</span>
+                  <p data-i18n="about.school">B.Sc. Computer Science · Al-Azhar University</p>
+                </div>
+                <div>
+                  <span class="info-label" data-i18n="about.year_label">Expected graduation</span>
+                  <p data-i18n="about.year">2023–2028 · Expected</p>
+                </div>
+                <div>
+                  <span class="info-label" data-i18n="about.gpa">Academic GPA</span>
+                  <p>3.68 / 4.00</p>
+                </div>
+                <div>
+                  <span class="info-label" data-i18n="about.loc">Location</span>
+                  <p data-i18n="about.city">Gaza, Palestine</p>
+                </div>
+                <div>
+                  <span class="info-label" data-i18n="about.langs">Languages</span>
+                  <p data-i18n="about.ar">Arabic — Native</p>
+                  <p data-i18n="about.en">English — Upper-intermediate (B2)</p>
+                </div>
+                <div>
+                  <span class="info-label" data-i18n="about.focus">Current Focus</span>
+                  <p data-i18n="about.focusv">Frontend · Full-Stack · AI Engineering</p>
+                </div>
               </div>
+              <a class="btn-download-resume" href="/api/cv-download" data-i18n="about.download_cv">Download CV</a>
             </div>
-            <div class="info-row">
-              <i data-lucide="map-pin"></i>
-              <div>
-                <div class="info-label" data-i18n="about.loc">Location</div>
-                <div class="info-value" data-i18n="about.city">Gaza, Palestine</div>
-              </div>
-            </div>
-            <div class="info-row">
-              <i data-lucide="languages"></i>
-              <div>
-                <div class="info-label" data-i18n="about.langs">Languages</div>
-                <div class="info-value" data-i18n="about.ar">Arabic — Native</div>
-                <div class="info-value" data-i18n="about.en">English — Professional</div>
-              </div>
-            </div>
-            <div class="info-row">
-              <i data-lucide="heart"></i>
-              <div>
-                <div class="info-label" data-i18n="about.focus">Focus Areas</div>
-                <div class="info-value" data-i18n="about.focusv">Software · Networks · Security · AI</div>
-              </div>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="skills">
+    <section class="content-section" id="skills">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="02" data-i18n="skills.eyebrow">// Skills</span>
-          <h2 class="section-title" data-i18n="skills.title">Tech Stack</h2>
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge" data-i18n="skills.eyebrow">Technical toolkit</span>
+          <h2 class="section-title" data-i18n="skills.title">Technologies &amp; Tools</h2>
+          <div class="title-underline" aria-hidden="true"></div>
+          <p class="section-intro" data-i18n="skills.intro">A practical toolkit shaped by projects, coursework, and continuous learning.</p>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-card reveal-scale">
-            <div class="skill-head">
-              <i data-lucide="code-2" aria-hidden="true"></i>
-              <h3 data-i18n="skills.prog">Programming</h3>
-              <span class="skill-meta" data-i18n="skills.meta.prog">4 technologies</span>
+        <div class="skills-wrapper">
+          <div class="skill-card skill-group">
+            <h3 class="skills-subtitle" data-i18n="skills.frontend">Frontend Engineering</h3>
+            <div class="interactive-grid">
+              <span class="grid-item">HTML5</span><span class="grid-item">CSS3</span><span class="grid-item">JavaScript</span>
+              <span class="grid-item">React</span><span class="grid-item">Vite</span><span class="grid-item">Tailwind CSS</span>
             </div>
-            <ul class="skill-list">
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Java</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">JavaScript</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="4">
-                <span class="skill-name">HTML5 / CSS3</span>
-                <span class="skill-tier" aria-label="Expert" data-i18n-aria="tier.expert">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">C</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="skill-card reveal-scale">
-            <div class="skill-head">
-              <i data-lucide="network" aria-hidden="true"></i>
-              <h3 data-i18n="skills.net">Networking &amp; Infra</h3>
-              <span class="skill-meta" data-i18n="skills.meta.net">4 areas</span>
+          </div>
+          <div class="skill-card skill-group">
+            <h3 class="skills-subtitle" data-i18n="skills.backend">Backend &amp; Data</h3>
+            <div class="interactive-grid">
+              <span class="grid-item">Python</span><span class="grid-item">Node.js</span><span class="grid-item">REST APIs</span>
+              <span class="grid-item">Supabase</span><span class="grid-item">PostgreSQL</span>
             </div>
-            <ul class="skill-list">
-              <li class="skill-row" data-tier="4">
-                <span class="skill-name">TCP/IP &amp; Subnetting</span>
-                <span class="skill-tier" aria-label="Expert" data-i18n-aria="tier.expert">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">VLAN &amp; Routing</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">DHCP / DNS / NAT</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Cisco Packet Tracer</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="skill-card reveal-scale">
-            <div class="skill-head">
-              <i data-lucide="wrench" aria-hidden="true"></i>
-              <h3 data-i18n="skills.tools">Tools &amp; Platforms</h3>
-              <span class="skill-meta" data-i18n="skills.meta.tools">4 tools</span>
+          </div>
+          <div class="skill-card skill-group">
+            <h3 class="skills-subtitle" data-i18n="skills.ai">AI &amp; Integrations</h3>
+            <div class="interactive-grid">
+              <span class="grid-item">Gemini API</span><span class="grid-item">OpenAI API</span><span class="grid-item">Claude API</span>
+              <span class="grid-item">Prompt Design</span><span class="grid-item">AI Workflows</span>
             </div>
-            <ul class="skill-list">
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Git &amp; GitHub</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="4">
-                <span class="skill-name">AI Tools &amp; Prompting</span>
-                <span class="skill-tier" aria-label="Expert" data-i18n-aria="tier.expert">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="3">
-                <span class="skill-name">Windows</span>
-                <span class="skill-tier" aria-label="Advanced" data-i18n-aria="tier.advanced">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-              <li class="skill-row" data-tier="2">
-                <span class="skill-name">Linux (basics)</span>
-                <span class="skill-tier" aria-label="Intermediate" data-i18n-aria="tier.intermediate">
-                  <i></i><i></i><i></i><i></i>
-                </span>
-              </li>
-            </ul>
-          </article>
+          </div>
+          <div class="skill-card skill-group">
+            <h3 class="skills-subtitle" data-i18n="skills.networks">Networks &amp; Systems</h3>
+            <div class="interactive-grid">
+              <span class="grid-item">TCP/IP &amp; Subnetting</span><span class="grid-item">VLAN &amp; Routing</span><span class="grid-item">DHCP / DNS / NAT</span>
+              <span class="grid-item">MikroTik</span><span class="grid-item">TP-Link</span><span class="grid-item">Windows Support</span>
+            </div>
+          </div>
+          <div class="skill-card skill-group">
+            <h3 class="skills-subtitle" data-i18n="skills.tools">Software &amp; Developer Tools</h3>
+            <div class="interactive-grid">
+              <span class="grid-item">Java · OOP</span><span class="grid-item">C</span><span class="grid-item">Git</span>
+              <span class="grid-item">GitHub</span><span class="grid-item">Vercel</span><span class="grid-item">VS Code</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="content-section" id="projects">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="03" data-i18n="proj.eyebrow">// Projects</span>
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge" data-index="03" data-i18n="proj.eyebrow">// Projects</span>
           <h2 class="section-title" data-i18n="proj.title">Featured Projects</h2>
+          <div class="title-underline" aria-hidden="true"></div>
           <p class="section-intro" data-i18n="proj.intro">Production-grade web applications, full-stack systems, and engineering case studies built with modern architecture and strict performance standards.</p>
         </div>
 
-        <div class="projects-controls reveal-up">
-          <div class="projects-search-bar" role="search">
-            <label for="project-search-input" class="sr-only" data-i18n="proj.search_label">Search projects by keyword, tech, or name</label>
-            <div class="search-input-wrap">
-              <i data-lucide="search" aria-hidden="true" class="search-icon"></i>
-              <input type="search" id="project-search-input" class="project-search-input" placeholder="Search by technology, keyword, or name (e.g. Next.js, Stripe, Java, React)..." data-i18n-placeholder="proj.search_placeholder" aria-label="Search projects" autocomplete="off" spellcheck="false" />
-              <button type="button" id="project-search-clear" class="search-clear-btn" aria-label="Clear search" data-i18n-aria="proj.clear_search" hidden>
-                <i data-lucide="x" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-
-          <nav class="projects-filters" aria-label="Project categories">
-            <button type="button" class="project-filter-btn active" data-filter="all" aria-selected="true">
-              <i data-lucide="layout-grid" aria-hidden="true"></i>
-              <span data-i18n="proj.f_all">All Projects</span>
-              <span class="filter-count">8</span>
-            </button>
-            <button type="button" class="project-filter-btn" data-filter="fullstack" aria-selected="false">
-              <i data-lucide="layers" aria-hidden="true"></i>
-              <span data-i18n="proj.f_fullstack">Full-Stack &amp; Web</span>
-              <span class="filter-count">3</span>
-            </button>
-            <button type="button" class="project-filter-btn" data-filter="network" aria-selected="false">
-              <i data-lucide="network" aria-hidden="true"></i>
-              <span data-i18n="proj.f_network">Networking &amp; Cloud</span>
-              <span class="filter-count">2</span>
-            </button>
-            <button type="button" class="project-filter-btn" data-filter="software" aria-selected="false">
-              <i data-lucide="cpu" aria-hidden="true"></i>
-              <span data-i18n="proj.f_software">Software &amp; Systems</span>
-              <span class="filter-count">3</span>
-            </button>
-          </nav>
-        </div>
-
         <div class="projects-grid">
-          <article class="project-card featured featured-primary reveal-scale" data-project="p8" data-slug="nexora" data-category="fullstack">
-            <div class="project-cover" data-cover="portfolio">
+          <article class="project-card featured featured-primary reveal-scale project-showcase-grid" data-project="p8" data-slug="nexora" data-category="fullstack">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Next.js 16 / React 19</li>
+                  <li>Stripe Test Mode</li>
+                  <li>Prisma 7 / Postgres</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="portfolio">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
@@ -744,22 +464,20 @@
                   </span>
                 </div>
               </a>
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span class="live-indicator"></span><span data-i18n="proj.p8tag">Featured · Live</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_fullstack">Flagship Full-Stack</span>
               </div>
               <div class="project-icon"><i data-lucide="sparkles" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p8t">NEXORA — Modern Luxury E-Commerce Platform</h3>
-              <p data-i18n="proj.p8d">
+              <div class="description-box glass-card"><p data-i18n="proj.p8d">
                 Full-stack luxury e-commerce platform built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL (Prisma 7), Stripe checkout with webhook idempotency, server-authoritative cart pricing, and role-based admin dashboard.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="zap" aria-hidden="true"></i> <span>Next.js 16 / React 19</span></span>
-                <span class="metric-chip"><i data-lucide="shield-check" aria-hidden="true"></i> <span>Stripe Verified</span></span>
-                <span class="metric-chip"><i data-lucide="database" aria-hidden="true"></i> <span>Prisma 7 / Postgres</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Stripe</span><span>Tailwind CSS</span>
               </div>
@@ -778,8 +496,18 @@
             </div>
           </article>
 
-          <article class="project-card featured featured-primary reveal-scale" data-project="p4" data-slug="alazher" data-category="fullstack">
-            <div class="project-cover" data-cover="edu">
+          <article class="project-card featured featured-primary reveal-scale project-showcase-grid" data-project="p4" data-slug="alazher" data-category="fullstack">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p4t">AL-Azher IT Hub</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p4t">AL-Azher IT Hub</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Bilingual Interface</li>
+                  <li>Supabase Backend</li>
+                  <li>Courses & Resources</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="edu">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
@@ -794,24 +522,22 @@
                   </span>
                 </div>
               </a>
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span class="live-indicator"></span><span data-i18n="proj.p4tag">Live</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_academic">Academic Portal</span>
               </div>
               <div class="project-icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p4t">AL-Azher IT Hub</h3>
-              <p data-i18n="proj.p4d">
-                Bilingual educational platform for Al-Azhar University IT students — lectures, resources, and study materials. Built with React, Tailwind CSS, and Firebase, with PWA support for offline access.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="gauge" aria-hidden="true"></i> <span>Lighthouse 98</span></span>
-                <span class="metric-chip"><i data-lucide="zap" aria-hidden="true"></i> <span>PWA Offline</span></span>
-                <span class="metric-chip"><i data-lucide="sparkles" aria-hidden="true"></i> <span>Sub-1s TTFB</span></span>
-              </div>
+              <div class="description-box glass-card"><p data-i18n="proj.p4d">
+                Bilingual learning platform for Al-Azhar University IT students, built with React, Vite, Tailwind CSS, and Supabase. It brings courses, lectures, and study resources together in one place.
+              </p></div>
+              
               <div class="project-tags">
-                <span>React</span><span>Tailwind CSS</span><span>Firebase</span><span>PWA</span>
+                <span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Supabase</span>
               </div>
               <div class="project-links">
                 <a class="btn btn-sm btn-primary" href="https://al-azher-it-hub.vercel.app/" target="_blank" rel="noopener">
@@ -828,8 +554,18 @@
             </div>
           </article>
 
-          <article class="project-card tier-2 reveal-scale" data-project="p1" data-slug="portfolio" data-category="fullstack">
-            <div class="project-cover" data-cover="portfolio">
+          <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p1" data-slug="portfolio" data-category="fullstack">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p1t">Personal Portfolio Website</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p1t">Personal Portfolio Website</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Bilingual AR / EN</li>
+                  <li>RTL / LTR Support</li>
+                  <li>Responsive Layout</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="portfolio">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
@@ -844,22 +580,20 @@
                   </span>
                 </div>
               </a>
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span class="live-indicator"></span><span data-i18n="proj.p1tag">Live · This Site</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_portfolio">Personal Branding</span>
               </div>
               <div class="project-icon"><i data-lucide="globe" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p1t">Personal Portfolio Website</h3>
-              <p data-i18n="proj.p1d">
+              <div class="description-box glass-card"><p data-i18n="proj.p1d">
                 A responsive, modern, bilingual portfolio showcasing my skills, projects, and educational milestones. Built with semantic HTML, modern CSS, and vanilla JavaScript. Includes dark/light theme and full RTL support.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="gauge" aria-hidden="true"></i> <span>100/100 CWV</span></span>
-                <span class="metric-chip"><i data-lucide="shield-check" aria-hidden="true"></i> <span>Strict A11y</span></span>
-                <span class="metric-chip"><i data-lucide="cpu" aria-hidden="true"></i> <span>Zero Bloat</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>i18n</span><span>RTL</span>
               </div>
@@ -874,8 +608,18 @@
             </div>
           </article>
 
-          <article class="project-card tier-2 reveal-scale" data-project="p2" data-slug="network" data-category="network">
-            <div class="project-cover" data-cover="network">
+          <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p2" data-slug="network" data-category="network">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p2t">Enterprise Network Design</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p2t">Enterprise Network Design</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>5 Segments</li>
+                  <li>Isolated VLAN</li>
+                  <li>DHCP/NAT Sec</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="network">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
@@ -883,22 +627,20 @@
                 <span class="browser-address">cisco.enterprise.lan</span>
               </div>
               <img src="assets/project-network.jpg" alt="Enterprise Network Design topology" class="project-thumb-img" loading="lazy" width="900" height="500" />
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span data-i18n="proj.p2tag">Completed</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_network">Enterprise Infra</span>
               </div>
               <div class="project-icon"><i data-lucide="network" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p2t">Enterprise Network Design</h3>
-              <p data-i18n="proj.p2d">
+              <div class="description-box glass-card"><p data-i18n="proj.p2d">
                 Designed and implemented a segmented business network using VLANs, DHCP, DNS, NAT, subnetting, and Router-on-a-Stick architecture in Cisco Packet Tracer.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="network" aria-hidden="true"></i> <span>5 Segments</span></span>
-                <span class="metric-chip"><i data-lucide="lock" aria-hidden="true"></i> <span>Isolated VLAN</span></span>
-                <span class="metric-chip"><i data-lucide="shield" aria-hidden="true"></i> <span>DHCP/NAT Sec</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Cisco Packet Tracer</span><span>VLAN</span><span>DHCP</span><span>DNS</span><span>NAT</span><span>Routing</span>
               </div>
@@ -913,8 +655,18 @@
             </div>
           </article>
 
-          <article class="project-card tier-2 reveal-scale" data-project="p3" data-slug="virtuallab" data-category="network">
-            <div class="project-cover" data-cover="cloud">
+          <article class="project-card tier-2 reveal-scale project-showcase-grid" data-project="p3" data-slug="virtuallab" data-category="network">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p3t">Smart University Virtual Lab</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p3t">Smart University Virtual Lab</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Azure VDI</li>
+                  <li>RDP / VPN</li>
+                  <li>Mobile Client</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="cloud">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
@@ -922,22 +674,20 @@
                 <span class="browser-address">smart-virtual-lab.io</span>
               </div>
               <img src="assets/project-virtuallab.jpg" alt="Smart University Virtual Lab preview" class="project-thumb-img" loading="lazy" width="900" height="500" />
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span data-i18n="proj.p3tag">Concept Proposal</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_cloud">Cloud VDI</span>
               </div>
               <div class="project-icon"><i data-lucide="cloud" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p3t">Smart University Virtual Lab</h3>
-              <p data-i18n="proj.p3d">
+              <div class="description-box glass-card"><p data-i18n="proj.p3d">
                 Proposed cloud-based virtual desktop infrastructure enabling university students to access a full Windows workstation from mobile devices via RDP. Designed to help students without personal computers access programming environments remotely.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="cloud" aria-hidden="true"></i> <span>Azure VDI</span></span>
-                <span class="metric-chip"><i data-lucide="shield" aria-hidden="true"></i> <span>RDP / VPN</span></span>
-                <span class="metric-chip"><i data-lucide="smartphone" aria-hidden="true"></i> <span>Mobile Client</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>RDP</span><span>Windows</span><span>Azure</span><span>Cloud Infra</span><span>VPN</span>
               </div>
@@ -952,8 +702,17 @@
             </div>
           </article>
 
-          <article class="project-card tier-3 reveal-scale" data-project="p5" data-slug="taskmanager" data-category="software">
-            <div class="project-cover" data-cover="tasks">
+          <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p5" data-slug="taskmanager" data-category="software">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p5t">Task Manager</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p5t">Task Manager</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Java OOP</li>
+                  <li>File I/O</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="tasks">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
@@ -961,21 +720,20 @@
                 <span class="browser-address">task-manager.app</span>
               </div>
               <img src="assets/project-taskmanager.jpg" alt="Task Manager sprint board preview" class="project-thumb-img" loading="lazy" width="900" height="500" />
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span data-i18n="proj.p5tag">Team Project</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_java">Java Desktop</span>
               </div>
               <div class="project-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p5t">Task Manager</h3>
-              <p data-i18n="proj.p5d">
+              <div class="description-box glass-card"><p data-i18n="proj.p5d">
                 Team task management application for organizing and tracking shared tasks with colleagues. Features task creation, assignment, status tracking, and deadline management.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="check-square" aria-hidden="true"></i> <span>Java OOP</span></span>
-                <span class="metric-chip"><i data-lucide="hard-drive" aria-hidden="true"></i> <span>File I/O</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Java</span><span>OOP</span><span>File I/O</span><span>Team Collaboration</span>
               </div>
@@ -987,30 +745,38 @@
             </div>
           </article>
 
-          <article class="project-card tier-3 reveal-scale" data-project="p6" data-slug="library" data-category="software">
-            <div class="project-cover" data-cover="library">
+          <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p6" data-slug="library" data-category="software">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p6t">Library Management System</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p6t">Library Management System</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Data Structs</li>
+                  <li>CRUD Engine</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="library">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
                 <span class="browser-dot green"></span>
                 <span class="browser-address">library-system.internal</span>
               </div>
-              <img src="assets/project-library.jpg" alt="Library Management System terminal preview" class="project-thumb-img" loading="lazy" width="900" height="500" />
+              <img src="assets/project-library.jpg" alt="Library Management System preview" class="project-thumb-img" loading="lazy" width="900" height="500" />
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span data-i18n="proj.p6tag">Completed</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_ds">Data Structures</span>
               </div>
               <div class="project-icon"><i data-lucide="book-marked" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p6t">Library Management System</h3>
-              <p data-i18n="proj.p6d">
+              <div class="description-box glass-card"><p data-i18n="proj.p6d">
                 Java-based library management system for managing books, borrowers, and lending operations. Includes add, search, borrow, return functionality with data persistence.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="database" aria-hidden="true"></i> <span>Data Structs</span></span>
-                <span class="metric-chip"><i data-lucide="layers" aria-hidden="true"></i> <span>CRUD Engine</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Java</span><span>OOP</span><span>Data Structures</span><span>File I/O</span>
               </div>
@@ -1022,8 +788,17 @@
             </div>
           </article>
 
-          <article class="project-card tier-3 reveal-scale" data-project="p7" data-slug="timecoach" data-category="software">
-            <div class="project-cover" data-cover="timer">
+          <article class="project-card tier-3 reveal-scale project-showcase-grid" data-project="p7" data-slug="timecoach" data-category="software">
+            <div class="showcase-card">
+              <div class="showcase-header"><span data-i18n="proj.p7t">SmartTimeCoach</span><span class="showcase-label">PROJECT</span></div>
+              <div class="showcase-content">
+                <div class="text-features">
+                  <h1 data-i18n="proj.p7t">SmartTimeCoach</h1>
+                  <h4 class="feature-title" data-i18n="proj.features">HIGHLIGHTS</h4>
+                  <ul><li>Python Async</li>
+                  <li>Auto Crons</li></ul>
+                </div>
+                <div class="image-gallery"><div class="project-cover" data-cover="timer">
               <div class="browser-chrome" aria-hidden="true">
                 <span class="browser-dot red"></span>
                 <span class="browser-dot yellow"></span>
@@ -1031,21 +806,20 @@
                 <span class="browser-address">smart-time-coach.py</span>
               </div>
               <img src="assets/project-timecoach.jpg" alt="SmartTimeCoach productivity preview" class="project-thumb-img" loading="lazy" width="900" height="500" />
+            </div></div>
+              </div>
             </div>
-            <div class="project-body">
+            <div class="project-body details-column">
               <div class="project-status-row">
                 <div class="project-tag"><span data-i18n="proj.p7tag">Personal Project</span></div>
                 <span class="project-tier-badge" data-i18n="proj.tier_python">Python Automation</span>
               </div>
               <div class="project-icon"><i data-lucide="alarm-clock" aria-hidden="true"></i></div>
               <h3 data-i18n="proj.p7t">SmartTimeCoach</h3>
-              <p data-i18n="proj.p7d">
+              <div class="description-box glass-card"><p data-i18n="proj.p7d">
                 Python productivity assistant with automated reminders that helps manage tasks and study schedules more effectively.
-              </p>
-              <div class="project-metrics">
-                <span class="metric-chip"><i data-lucide="cpu" aria-hidden="true"></i> <span>Python Async</span></span>
-                <span class="metric-chip"><i data-lucide="bell" aria-hidden="true"></i> <span>Auto Crons</span></span>
-              </div>
+              </p></div>
+              
               <div class="project-tags">
                 <span>Python</span><span>Automation</span><span>Scheduling</span>
               </div>
@@ -1058,48 +832,24 @@
           </article>
         </div>
 
-        <!-- Projects Search & Filter Empty State -->
-        <div class="projects-empty-state" id="projects-empty" hidden aria-live="polite">
-          <div class="empty-state-icon"><i data-lucide="search" aria-hidden="true"></i></div>
-          <h3 data-i18n="proj.empty_title">No matching projects found</h3>
-          <p data-i18n="proj.empty_desc">Try searching for another technology or clearing your active filters.</p>
-          <button type="button" class="btn btn-sm btn-outline" id="projects-reset-filters">
-            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-            <span data-i18n="proj.reset_filters">Reset Filters</span>
-          </button>
-        </div>
       </div>
     </section>
     <!-- What I Build — cards rendered by cms.js from /api/content ("services").
          The whole section stays hidden while the services array is empty. -->
-    <section class="section alt" id="services" hidden>
-      <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="04" data-i18n="services.eyebrow">// Services</span>
-          <h2 class="section-title" data-i18n="services.title">What I Build</h2>
-          <p class="section-intro" data-i18n="services.intro">
-            The kind of work I take on — from full web applications to focused features.
-          </p>
-        </div>
-        <div class="services-grid" id="services-grid"></div>
-      </div>
-    </section>
+    
 
-    <section class="section alt" id="certs">
+    <section class="content-section alt" id="certs">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="05" data-i18n="certs.eyebrow">// Certifications</span>
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge" data-index="04" data-i18n="certs.eyebrow">// Certifications</span>
           <h2 class="section-title" data-i18n="certs.title">Verified Credentials</h2>
-          <div class="certs-filters" role="tablist" aria-label="Certifications filters">
-            <button type="button" class="cert-filter-btn active" data-filter="all" data-i18n="certs.f_all">All Credentials</button>
-            <button type="button" class="cert-filter-btn" data-filter="ai" data-i18n="certs.f_ai">AI &amp; Generative AI</button>
-            <button type="button" class="cert-filter-btn" data-filter="software" data-i18n="certs.f_sw">Software Engineering</button>
-            <button type="button" class="cert-filter-btn" data-filter="tools" data-i18n="certs.f_tools">Tools &amp; Foundations</button>
-          </div>
+          <div class="title-underline" aria-hidden="true"></div>
+          
         </div>
 
         <div class="certs-grid">
           <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/google-ai-fundamentals.jpg" data-cert-title="AI Fundamentals" data-cert-org="Google · Coursera">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/google-ai-fundamentals.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain"></i></span>
             <div class="cert-date" data-i18n="certs.c10d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c10o">Google · Coursera</div>
@@ -1107,7 +857,8 @@
             <span class="cert-badge"><i data-lucide="badge-check"></i> <span data-i18n="certs.badge">Verified</span></span>
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
-          <button type="button" class="cert-card reveal-scale" data-category="tools software" data-cert="assets/certs/fa03448a.jpg" data-cert-title="Learn Git & GitHub" data-cert-org="M3aarf Platform">
+          <button type="button" class="cert-card reveal-scale" data-category="tools software" data-cert="assets/certs/ma3aarf-git-github-certificate.jpg" data-cert-title="Learn Git & GitHub" data-cert-org="M3aarf Platform">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/ma3aarf-git-github-certificate.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="folder-git-2"></i></span>
             <div class="cert-date" data-i18n="certs.c11d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c11o">M3aarf Platform</div>
@@ -1116,6 +867,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/nvidia-ai.jpg" data-cert-title="AI for All: From Basics to GenAI Practice" data-cert-org="NVIDIA Academy">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/nvidia-ai.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="cpu"></i></span>
             <div class="cert-date" data-i18n="certs.c1d">Mar 2026</div>
             <div class="cert-org" data-i18n="certs.c1o">NVIDIA Academy</div>
@@ -1124,6 +876,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/openai-ai-foundations.jpg" data-cert-title="AI Foundations" data-cert-org="OpenAI Academy">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/openai-ai-foundations.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
             <div class="cert-date" data-i18n="certs.c2d">Jul 2026</div>
             <div class="cert-org" data-i18n="certs.c2o">OpenAI Academy</div>
@@ -1132,6 +885,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="ai software" data-cert="assets/certs/claude-code-in-action.jpg" data-cert-title="Claude Code in Action" data-cert-org="Anthropic · Coursera">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/claude-code-in-action.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
             <div class="cert-date" data-i18n="certs.c9d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c9o">Anthropic · Coursera</div>
@@ -1140,6 +894,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/anthropic-claude-code-101.png" data-cert-title="Claude Code 101" data-cert-org="Anthropic">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/anthropic-claude-code-101.png" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
             <div class="cert-date" data-i18n="certs.c8d">Aug 2026</div>
             <div class="cert-org" data-i18n="certs.c8o">Anthropic</div>
@@ -1148,6 +903,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/anthropic-claude101.png" data-cert-title="Claude 101" data-cert-org="Anthropic">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/anthropic-claude101.png" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
             <div class="cert-date" data-i18n="certs.c3d">Jul 2026</div>
             <div class="cert-org" data-i18n="certs.c3o">Anthropic</div>
@@ -1156,6 +912,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="software" data-cert="assets/certs/saylor-cs101.jpg" data-cert-title="CS101: Introduction to Programming I" data-cert-org="Saylor Academy">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/saylor-cs101.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
             <div class="cert-date" data-i18n="certs.c4d">Jan 2026</div>
             <div class="cert-org" data-i18n="certs.c4o">Saylor Academy</div>
@@ -1164,6 +921,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="tools" data-cert="assets/certs/icdl.jpg" data-cert-title="ICDL Base Certification" data-cert-org="Edraak">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/icdl.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="monitor-check"></i></span>
             <div class="cert-date" data-i18n="certs.c5d">Jan 2026</div>
             <div class="cert-org" data-i18n="certs.c5o">Edraak</div>
@@ -1172,6 +930,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="ai" data-cert="assets/certs/hp-data-science.jpg" data-cert-title="Data Science & Analytics" data-cert-org="HP LIFE">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-data-science.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
             <div class="cert-date" data-i18n="certs.c7d">2025</div>
             <div class="cert-org" data-i18n="certs.c7o">HP LIFE</div>
@@ -1180,6 +939,7 @@
             <span class="cert-view-hint"><i data-lucide="maximize-2"></i> <span data-i18n="certs.view">View certificate</span></span>
           </button>
           <button type="button" class="cert-card reveal-scale" data-category="ai tools" data-cert="assets/certs/hp-critical-thinking.jpg" data-cert-title="Critical Thinking in the Age of AI" data-cert-org="HP LIFE">
+            <span class="cert-preview-wrap" aria-hidden="true"><img class="cert-preview" src="assets/certs/hp-critical-thinking.jpg" alt="" loading="lazy" decoding="async"></span>
             <span class="cert-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span>
             <div class="cert-date" data-i18n="certs.c6d">2025</div>
             <div class="cert-org" data-i18n="certs.c6o">HP LIFE</div>
@@ -1191,20 +951,16 @@
       </div>
     </section>
 
-    <section class="section" id="experience">
+    <section class="content-section" id="experience">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="06" data-i18n="exp.eyebrow">// Experience</span>
-          <h2 class="section-title" data-i18n="exp.title">Experience &amp; Milestones</h2>
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge" data-index="05" data-i18n="exp.eyebrow">// Experience</span>
+          <h2 class="section-title" data-i18n="exp.title">Experience &amp; Education</h2>
+          <div class="title-underline" aria-hidden="true"></div>
         </div>
-
-        <div class="exp-grid">
-          <div class="exp-card reveal-right stagger-container">
-            <h3 data-i18n="exp.techh" class="stagger-item">Technical Experience</h3>
-            <div class="timeline">
-              <div class="t-item stagger-item">
-                <div class="t-marker"></div>
-                <div class="t-body">
+        <div class="timeline"><div class="t-item timeline-item stagger-item">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.t1">Networking &amp; IT Support Projects</h4>
                   <span class="t-period" data-i18n="exp.t1per">2023 – Present</span>
                   <ul>
@@ -1216,15 +972,9 @@
                   </ul>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div class="exp-card reveal-left stagger-container">
-            <h3 data-i18n="exp.milestone" class="stagger-item">Milestones</h3>
-            <div class="timeline">
-              <div class="t-item stagger-item" data-milestone="m1">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m1">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m1">2026 · NVIDIA AI Certification</h4>
                   <span class="t-period" data-i18n="exp.m1sub">Generative AI · NVIDIA Academy</span>
                   <button type="button" class="t-open" data-tl-open="m1" aria-label="View details" title="View details">
@@ -1232,9 +982,9 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m1b">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m1b">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m1b">2026 · OpenAI & Anthropic AI Tracks</h4>
                   <span class="t-period" data-i18n="exp.m1bsub">AI Foundations · Claude 101 · Claude Code 101 · Claude Code in Action</span>
                   <button type="button" class="t-open" data-tl-open="m1b" aria-label="View details" title="View details">
@@ -1242,9 +992,9 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m2">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m2">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m2">2026 · ICDL Certification</h4>
                   <span class="t-period" data-i18n="exp.m2sub">Edraak · Word, Excel, Internet Security</span>
                   <button type="button" class="t-open" data-tl-open="m2" aria-label="View details" title="View details">
@@ -1252,9 +1002,9 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m3">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m3">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m3">2024 · Networking Projects</h4>
                   <span class="t-period" data-i18n="exp.m3sub">VLAN, DHCP/NAT segments</span>
                   <button type="button" class="t-open" data-tl-open="m3" aria-label="View details" title="View details">
@@ -1262,27 +1012,25 @@
                   </button>
                 </div>
               </div>
-              <div class="t-item stagger-item" data-milestone="m4">
-                <div class="t-marker"></div>
-                <div class="t-body">
+<div class="t-item timeline-item stagger-item" data-milestone="m4">
+                <div class="t-marker timeline-dot"></div>
+                <div class="t-body timeline-content glass-card">
                   <h4 data-i18n="exp.m4">2023 · CS Journey Begins</h4>
                   <span class="t-period" data-i18n="exp.m4sub">Al-Azhar University</span>
                   <button type="button" class="t-open" data-tl-open="m4" aria-label="View details" title="View details">
                     <i data-lucide="chevron-right"></i>
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
+              </div></div>
       </div>
     </section>
 
-    <section class="section alt" id="feedback">
+    <section class="content-section alt" id="feedback">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="07" data-i18n="test.eyebrow">// Feedback</span>
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge" data-index="06" data-i18n="test.eyebrow">// Feedback</span>
           <h2 class="section-title" data-i18n="test.title">Recommendations</h2>
+          <div class="title-underline" aria-hidden="true"></div>
         </div>
 
         <div class="testimonials-grid">
@@ -1340,283 +1088,18 @@
     <!-- Work with me — profile cards rendered by cms.js from /api/content
          ("professional_profiles"). Hidden while the profiles array is empty. -->
     <!-- Work with me — Conversion-focused value proposition & client engagement -->
-    <section class="section alt" id="freelance">
+    
+
+    <section class="content-section" id="contact">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="eyebrow" data-index="08" data-i18n="freelance.eyebrow">// Work with me</span>
-          <h2 class="section-title" data-i18n="freelance.title">Solving Real Engineering Challenges</h2>
-          <p class="section-intro" data-i18n="freelance.intro">
-            From technical bottlenecks to scalable production systems — I build dependable web applications, custom APIs, and practical AI integrations tailored to your goals.
-          </p>
-        </div>
-
-        <!-- Problem-Solving Capabilities (3 Pillars) -->
-        <div class="freelance-pillars reveal-up">
-          <article class="freelance-pillar">
-            <div class="pillar-icon">
-              <i data-lucide="shield-check" aria-hidden="true"></i>
-            </div>
-            <div class="pillar-content">
-              <span class="pillar-num">01</span>
-              <h3 data-i18n="freelance.p1_t">Clean Architecture &amp; Scale</h3>
-              <p data-i18n="freelance.p1_d">
-                Structured database design, resilient API endpoints, and clean modular code built to grow with your users without accumulating technical debt.
-              </p>
-            </div>
-          </article>
-
-          <article class="freelance-pillar">
-            <div class="pillar-icon">
-              <i data-lucide="sparkles" aria-hidden="true"></i>
-            </div>
-            <div class="pillar-content">
-              <span class="pillar-num">02</span>
-              <h3 data-i18n="freelance.p2_t">Modern Web &amp; Practical AI</h3>
-              <p data-i18n="freelance.p2_d">
-                Fast, responsive bilingual user experiences (LTR &amp; RTL) integrated with cutting-edge AI models to automate workflows and drive real business outcomes.
-              </p>
-            </div>
-          </article>
-
-          <article class="freelance-pillar">
-            <div class="pillar-icon">
-              <i data-lucide="zap" aria-hidden="true"></i>
-            </div>
-            <div class="pillar-content">
-              <span class="pillar-num">03</span>
-              <h3 data-i18n="freelance.p3_t">Direct Delivery &amp; Reliability</h3>
-              <p data-i18n="freelance.p3_d">
-                Clear milestone updates, rigorously tested deliverables, proactive communication, and dedicated post-launch support with zero guesswork.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <!-- 4-Step Working Process -->
-        <div class="freelance-process reveal-up">
-          <div class="process-head">
-            <span class="process-kicker" data-i18n="freelance.proc_kicker">Process</span>
-            <h3 data-i18n="freelance.proc_title">How We Turn Your Idea Into Reality</h3>
-          </div>
-          <div class="process-steps">
-            <div class="process-step">
-              <span class="step-num">01</span>
-              <h4 data-i18n="freelance.s1_t">Scope &amp; Architecture</h4>
-              <p data-i18n="freelance.s1_d">We analyze requirements, identify technical challenges, and define a clear milestone roadmap.</p>
-            </div>
-            <div class="process-step">
-              <span class="step-num">02</span>
-              <h4 data-i18n="freelance.s2_t">Interactive Prototype</h4>
-              <p data-i18n="freelance.s2_d">Rapid UI scaffolding and data contract alignment so you see and test the vision early.</p>
-            </div>
-            <div class="process-step">
-              <span class="step-num">03</span>
-              <h4 data-i18n="freelance.s3_t">Sprint Build &amp; Testing</h4>
-              <p data-i18n="freelance.s3_d">Production-grade implementation with automated checks, security rules, and performance audits.</p>
-            </div>
-            <div class="process-step">
-              <span class="step-num">04</span>
-              <h4 data-i18n="freelance.s4_t">Deploy &amp; Handover</h4>
-              <p data-i18n="freelance.s4_d">Seamless cloud deployment, documentation, 100% code ownership, and continued support.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Project Planner & Scope Estimator -->
-        <div class="project-planner reveal-up" id="project-planner">
-          <div class="planner-head">
-            <span class="planner-kicker" data-i18n="planner.kicker">// Interactive Scope Estimator</span>
-            <h3 class="planner-title" data-i18n="planner.title">Calculate Your Project Timeline &amp; Architecture</h3>
-            <p class="planner-desc" data-i18n="planner.desc">Select your desired project type, core features, and target schedule to see an estimated sprint roadmap.</p>
-          </div>
-
-          <div class="planner-body">
-            <!-- Step 1: Type -->
-            <div class="planner-group">
-              <label class="planner-label" data-i18n="planner.l_type">1. Project Type</label>
-              <div class="planner-options" role="radiogroup" aria-label="Project Type" id="planner-types">
-                <button type="button" class="planner-chip active" data-type="webapp" data-time="3–4 Weeks" data-stack="React · Tailwind · Node/Supabase" aria-checked="true">
-                  <i data-lucide="layout" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_webapp">Full-Stack Web App</span>
-                </button>
-                <button type="button" class="planner-chip" data-type="ai" data-time="2–3 Weeks" data-stack="Python / Node · LLM API · Vector DB" aria-checked="false">
-                  <i data-lucide="sparkles" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_ai">AI Agent / Workflow</span>
-                </button>
-                <button type="button" class="planner-chip" data-type="landing" data-time="1–2 Weeks" data-stack="Semantic HTML5 / React · CSS3 · High-SEO" aria-checked="false">
-                  <i data-lucide="globe" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_landing">Modern Landing / Corporate</span>
-                </button>
-                <button type="button" class="planner-chip" data-type="api" data-time="2–3 Weeks" data-stack="PostgreSQL · REST/GraphQL API · Auth" aria-checked="false">
-                  <i data-lucide="database" aria-hidden="true"></i>
-                  <span data-i18n="planner.t_api">Backend API &amp; Database</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 2: Capabilities / Add-ons -->
-            <div class="planner-group">
-              <label class="planner-label" data-i18n="planner.l_caps">2. Key Requirements</label>
-              <div class="planner-options" role="group" aria-label="Key Requirements" id="planner-caps">
-                <button type="button" class="planner-chip toggle-chip active" data-cap="bilingual" aria-pressed="true">
-                  <i data-lucide="languages" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_bilingual">Bilingual AR/EN &amp; RTL</span>
-                </button>
-                <button type="button" class="planner-chip toggle-chip active" data-cap="dashboard" aria-pressed="true">
-                  <i data-lucide="sliders" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_dashboard">Custom Admin / CMS</span>
-                </button>
-                <button type="button" class="planner-chip toggle-chip" data-cap="auth" aria-pressed="false">
-                  <i data-lucide="shield-check" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_auth">Auth &amp; User Roles</span>
-                </button>
-                <button type="button" class="planner-chip toggle-chip" data-cap="speed" aria-pressed="false">
-                  <i data-lucide="gauge" aria-hidden="true"></i>
-                  <span data-i18n="planner.c_speed">95+ Lighthouse Performance</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 3: Speed / Urgency -->
-            <div class="planner-group">
-              <label class="planner-label" data-i18n="planner.l_speed">3. Target Pace</label>
-              <div class="planner-options" role="radiogroup" aria-label="Pace" id="planner-pace">
-                <button type="button" class="planner-chip active" data-pace="standard" data-pace-label="Standard Agile Sprints" aria-checked="true">
-                  <i data-lucide="calendar" aria-hidden="true"></i>
-                  <span data-i18n="planner.p_std">Standard Sprints (2–4 wks)</span>
-                </button>
-                <button type="button" class="planner-chip" data-pace="fast" data-pace-label="Fast-Track MVP Sprint" aria-checked="false">
-                  <i data-lucide="zap" aria-hidden="true"></i>
-                  <span data-i18n="planner.p_fast">Fast-Track MVP (1–2 wks)</span>
-                </button>
-                <button type="button" class="planner-chip" data-pace="flexible" data-pace-label="Milestone-Based Roadmap" aria-checked="false">
-                  <i data-lucide="clock" aria-hidden="true"></i>
-                  <span data-i18n="planner.p_flex">Phased Roadmap (4+ wks)</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Output Result Summary Box -->
-            <div class="planner-result">
-              <div class="planner-result-main">
-                <div class="result-metric">
-                  <span class="metric-label" data-i18n="planner.res_est">Estimated Sprint</span>
-                  <span class="metric-val" id="planner-est-time">3–4 Weeks</span>
-                </div>
-                <div class="result-metric">
-                  <span class="metric-label" data-i18n="planner.res_stack">Recommended Stack</span>
-                  <span class="metric-val stack-val" id="planner-est-stack">React · Tailwind · Node/Supabase</span>
-                </div>
-              </div>
-              <div class="planner-deliverables">
-                <span class="deliv-item"><i data-lucide="check" aria-hidden="true"></i> <span data-i18n="planner.deliv1">100% Code Ownership</span></span>
-                <span class="deliv-item"><i data-lucide="check" aria-hidden="true"></i> <span data-i18n="planner.deliv2">Automated Tests</span></span>
-                <span class="deliv-item"><i data-lucide="check" aria-hidden="true"></i> <span data-i18n="planner.deliv3">Live Milestone Demos</span></span>
-              </div>
-              <div class="planner-actions">
-                <button type="button" class="btn btn-primary" id="planner-proceed-btn">
-                  <i data-lucide="arrow-right" aria-hidden="true"></i>
-                  <span data-i18n="planner.proceed">Proceed With This Scope</span>
-                </button>
-                <button type="button" class="btn btn-ghost" id="planner-reset-btn" data-i18n="planner.reset">Reset</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Direct CTA & Guarantees Box -->
-        <div class="freelance-cta-banner reveal-up">
-          <div class="cta-banner-content">
-            <h3 data-i18n="freelance.cta_h">Have a project or problem to solve?</h3>
-            <p data-i18n="freelance.cta_p">Let's discuss how we can build it together with high precision and fast turnaround.</p>
-            <div class="cta-banner-actions">
-              <a href="#contact" class="btn btn-primary" data-i18n="freelance.cta_btn">
-                <i data-lucide="message-square" aria-hidden="true"></i>
-                <span>Discuss Your Project</span>
-              </a>
-              <a href="https://wa.me/972594165609?text=Hello%20Abdullah%2C%20I%20have%20a%20project%20inquiry" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="freelance.cta_wa">
-                <i data-lucide="message-circle" aria-hidden="true"></i>
-                <span>WhatsApp Message</span>
-              </a>
-            </div>
-          </div>
-          <div class="cta-banner-badges">
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g1">100% Code Ownership</span>
-            </div>
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g2">Clean Architecture &amp; Tests</span>
-            </div>
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g3">Responsive &amp; Bilingual (AR/EN)</span>
-            </div>
-            <div class="guarantee-badge">
-              <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span data-i18n="freelance.g4">Post-Launch Support</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Client FAQ Accordion -->
-        <div class="freelance-faq reveal-up">
-          <div class="faq-head">
-            <span class="faq-kicker" data-i18n="faq.kicker">// Client FAQ</span>
-            <h3 class="faq-title" data-i18n="faq.title">Frequently Asked Questions</h3>
-            <p class="faq-desc" data-i18n="faq.desc">Straightforward answers about collaboration, code ownership, and delivery guarantees.</p>
-          </div>
-          <div class="faq-accordion" id="freelance-faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
-                <span class="faq-q-text" data-i18n="faq.q1">How do we communicate and track sprint progress?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-1" class="faq-answer" hidden>
-                <p data-i18n="faq.a1">We work in agile sprints with scheduled milestone reviews and live staging preview links. Direct communication happens via WhatsApp, Slack, or Email with guaranteed sub-24h response times.</p>
-              </div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
-                <span class="faq-q-text" data-i18n="faq.q2">Who owns the code and intellectual property?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-2" class="faq-answer" hidden>
-                <p data-i18n="faq.a2">You own 100% of all intellectual property, source repositories, documentation, and database configurations. No lock-in, no hidden proprietary licenses.</p>
-              </div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
-                <span class="faq-q-text" data-i18n="faq.q3">How do you ensure high quality, security, and performance?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-3" class="faq-answer" hidden>
-                <p data-i18n="faq.a3">Every deliverable is backed by automated test suites, WCAG AA accessibility compliance, strict input validation, and Lighthouse 95+ performance optimization.</p>
-              </div>
-            </div>
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
-                <span class="faq-q-text" data-i18n="faq.q4">What support is included after the project is launched?</span>
-                <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-              </button>
-              <div id="faq-ans-4" class="faq-answer" hidden>
-                <p data-i18n="faq.a4">Every launch includes a dedicated warranty period for bug fixes and adjustments, along with full deployment documentation and flexible ongoing maintenance arrangements.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Professional Platform Profiles (dynamic from CMS) -->
-        <div class="profiles-grid" id="profiles-grid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info reveal-left">
-          <span class="eyebrow" data-index="09" data-i18n="contact.eyebrow">// Contact</span>
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge" data-i18n="contact.eyebrow">// Contact</span>
           <h2 class="section-title" data-i18n="contact.title">Let's Connect</h2>
+          <div class="title-underline" aria-hidden="true"></div>
+        </div>
+        <div class="contact-grid">
+        <div class="contact-info-wrapper glass-card contact-info reveal-left">
+          <h3 data-i18n="contact.info">Contact Information</h3>
           <p data-i18n="contact.desc">
             Have an opportunity, scholarship, or a project to discuss? I'd love to hear from you.
           </p>
@@ -1638,6 +1121,10 @@
               <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener">linkedin.com/in/abdullah-al-ghoul-a254763a6</a>
             </li>
             <li>
+              <i data-lucide="message-circle"></i>
+              <a href="https://wa.me/970592127061" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </li>
+            <li>
               <i data-lucide="map-pin"></i>
               <span data-i18n="contact.loc">Gaza, Palestine</span>
             </li>
@@ -1645,6 +1132,7 @@
         </div>
 
         <form class="contact-form reveal-right" id="contact-form" action="#" method="POST" novalidate>
+          <h3 class="contact-form-title" data-i18n="form.title">Send Me a Message</h3>
           <div class="field">
             <label for="name" data-i18n="form.name">Name</label>
             <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="form-status" />
@@ -1680,30 +1168,38 @@
           </button>
           <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
         </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="reveal-up">
-        <div class="brand">
-          <span class="brand-prompt">&gt;_</span>
-          <span data-i18n="brand">Abdullah</span>
+  <footer class="footer main-footer">
+    <div class="container footer-container">
+      <div class="footer-column footer-about reveal-up">
+        <div class="footer-logo"><span>&gt;_ Abdullah</span></div>
+        <p data-i18n="footer.tag">Building with curiosity, learning with intent.</p>
+        <p class="footer-location" data-i18n="contact.loc">Gaza, Palestine</p>
+      </div>
+      <div class="footer-column footer-links reveal-up">
+        <h4 class="footer-title" data-i18n="footer.quick">Quick Links</h4>
+        <ul>
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#certs" data-i18n="nav.certs">Certifications</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column footer-connect reveal-up">
+        <h4 class="footer-title" data-i18n="footer.connect">Connect with me</h4>
+        <div class="footer-socials">
+          <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+          <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+          <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-lucide="code-2"></i></a>
         </div>
-        <p class="footer-tag" data-i18n="footer.tag">Building with curiosity, learning with intent.</p>
       </div>
-
-      <div class="footer-socials reveal-up">
-        <a href="mailto:abdallhalghoul200@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
-        <a href="https://www.linkedin.com/in/abdullah-al-ghoul-a254763a6/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="https://github.com/Abdullah-AL-Ghoul" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
-      </div>
-
+    </div>
+    <div class="footer-bottom">
       <p class="footer-copy">© <span id="year"></span> Abdullah Ayman AL-Ghoul · <span data-i18n="footer.rights">All rights reserved</span></p>
     </div>
   </footer>
@@ -1784,7 +1280,7 @@
           <h3 id="cert-modal-title">Certificate</h3>
           <p id="cert-modal-org" class="cert-modal-org"></p>
         </div>
-        <a class="btn btn-sm btn-outline" id="cert-modal-download" href="#" download>
+        <a class="btn btn-sm btn-outline" id="cert-modal-download" download>
           <i data-lucide="download"></i> <span data-i18n="certs.download">Download</span>
         </a>
       </div>
@@ -1799,52 +1295,7 @@
     </div>
   </div>
 
-  <!-- Developer Micro-Terminal Modal -->
-  <div class="terminal-modal" id="terminal-modal" role="dialog" aria-modal="true" aria-label="Developer Terminal" hidden>
-    <div class="terminal-backdrop" data-terminal-close></div>
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-controls" aria-hidden="true">
-          <button type="button" class="term-btn term-close" data-terminal-close aria-label="Close terminal"></button>
-          <span class="term-btn term-min"></span>
-          <span class="term-btn term-max"></span>
-        </div>
-        <div class="terminal-title">abdullah@engineer:~ (Micro-CLI)</div>
-        <button type="button" class="terminal-close-btn" data-terminal-close aria-label="Close terminal">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-      <div class="terminal-body" id="terminal-output" tabindex="0">
-        <div class="term-line welcome">
-          <span class="term-accent">Welcome to Abdullah AL-Ghoul's Developer Terminal v2.0.</span><br/>
-          Type <span class="term-cmd">help</span> to view available commands, or try <span class="term-cmd">skills</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">whoami</span>.
-        </div>
-      </div>
-      <form class="terminal-input-row" id="terminal-form">
-        <span class="term-prompt">&gt;_</span>
-        <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command (e.g. help, skills, contact)..." aria-label="Terminal command input" />
-        <button type="submit" class="terminal-submit-btn" aria-label="Execute command">
-          <i data-lucide="corner-down-left"></i>
-        </button>
-      </form>
-      <div class="terminal-quick-chips">
-        <button type="button" data-term-quick="help">help</button>
-        <button type="button" data-term-quick="whoami">whoami</button>
-        <button type="button" data-term-quick="skills">skills</button>
-        <button type="button" data-term-quick="projects">projects</button>
-        <button type="button" data-term-quick="philosophy">philosophy</button>
-        <button type="button" data-term-quick="contact">contact</button>
-        <button type="button" data-term-quick="clear">clear</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ====== Floating WhatsApp contact (V3.4) ====== -->
-  <a class="whatsapp-fab" id="whatsapp-fab" href="https://wa.me/970592127061?text=Hi%20Abdullah%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-i18n-aria="whatsapp.aria" aria-label="Chat with me on WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="whatsapp-fab-label" aria-hidden="true" data-i18n="whatsapp.label">Let's Talk</span>
-  </a>
-
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
     <i data-lucide="arrow-up"></i>
   </button>
